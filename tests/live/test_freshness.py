@@ -1,6 +1,10 @@
 import datetime as dt
+import io
+import json
+import zipfile
 
-from src.live.freshness import ANGEL_KEYS, MOSL_KEYS, archive_due, assess, assess_archive, lake_ends, report_md
+from src.live.freshness import (ANGEL_KEYS, MOSL_KEYS, archive_due, archive_reason, assess, assess_archive,
+                                daily_runs_today, lake_ends, report_md)
 
 
 def _rows(through, mcx_through):
@@ -93,3 +97,84 @@ def test_report_has_archive_row_and_publish_rows_unchanged():
     assert "| GROWW | 2026-11-09 | ok |  |" in md
     assert report_md(a, "2026-11-10 06:15") == md.replace(
         "| GROWW IR archive | captured 2026-11-09 | stale | latest capture 2026-11-09; expected 2026-11-10 |\n", "")
+
+
+# Why the capture is missing: today's daily.yml runs (artifact groww-ir-status, or the step the job failed at)
+
+def _run(created, id=1, **kw):
+    return {**dict(id=id, created_at=created, event="schedule", status="completed", conclusion="success"), **kw}
+
+
+def test_reason_quotes_the_archive_steps_error():
+    st = dict(ok=False, stage="parse", error="chart id(s) missing: ['mf_sip']", snapshot_date="2026-11-18")
+    r = archive_reason([_run("2026-11-17T20:31:05Z", ir_status=st), _run("2026-11-17T23:02:00Z", ir_status=st)])
+    assert r == ("daily run 02:01 IST (schedule): parse failed: chart id(s) missing: ['mf_sip']; "
+                 "daily run 04:32 IST (schedule): parse failed: chart id(s) missing: ['mf_sip']")
+
+
+def test_reason_names_the_step_the_job_stopped_at_and_a_run_still_going():
+    r = archive_reason([_run("2026-11-17T20:31:05Z", conclusion="failure", failed_step="Parity gate"),
+                        dict(created_at="2026-11-17T23:02:00Z", event="schedule", status="in_progress")])
+    assert "02:01 IST (schedule): archive step did not run; the job failed at 'Parity gate'" in r
+    assert r.endswith("04:32 IST (schedule): still in_progress")
+
+
+def test_reason_when_no_daily_run_today():
+    assert archive_reason([]).startswith("no daily run started since 00:00 IST today")
+
+
+def test_report_has_the_reason_line():
+    a = assess(_runs("2026-11-09"), lake_ends(_rows("2026-11-09", "2026-11-09")), NSE, TUE)
+    arc = dict(assess_archive("2026-11-09", TUE), reason="daily run 02:01 IST (schedule): fetch failed: HTTP 403")
+    assert report_md(a, "x", arc).endswith("\nGroww IR archive, why: daily run 02:01 IST (schedule): fetch failed: HTTP 403\n")
+
+
+class _Resp:
+    def __init__(self, status=200, js=None, content=b""):
+        self.status_code, self._js, self.content = status, js, content
+
+    def json(self):
+        return self._js
+
+
+class _GH:
+    """Fake api.github.com: two runs today; the first kept its status artifact, the second stopped at the parity gate."""
+    def __init__(self, status_json):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("status.json", json.dumps(status_json))
+        self.zip, self.calls = buf.getvalue(), []
+
+    def get(self, url, params, headers, timeout):
+        self.calls.append((url, dict(params), dict(headers)))
+        base = "https://api.github.com/repos/o/r/actions"
+        if url == f"{base}/workflows/daily.yml/runs":
+            return _Resp(js={"workflow_runs": [_run("2026-11-17T23:02:00Z", id=2, conclusion="failure"),
+                                               _run("2026-11-17T20:31:05Z")]})  # newest first, as GitHub lists them
+        if url == f"{base}/runs/1/artifacts":
+            return _Resp(js={"artifacts": [{"name": "groww-ir-status", "expired": False,
+                                            "archive_download_url": f"{base}/artifacts/9/zip"}]})
+        if url == f"{base}/runs/2/artifacts":
+            return _Resp(js={"artifacts": []})
+        if url == f"{base}/runs/2/jobs":
+            return _Resp(js={"jobs": [{"steps": [{"name": "Check secrets are present", "conclusion": "success"},
+                                                 {"name": "Parity gate", "conclusion": "failure"},
+                                                 {"name": "Archive Groww's investor-relations page", "conclusion": "skipped"}]}]})
+        if url == f"{base}/artifacts/9/zip":
+            return _Resp(content=self.zip)
+        return _Resp(status=404)
+
+
+def test_daily_runs_today_reads_runs_artifacts_and_jobs(monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "ghs_TEST_ONLY")
+    st = dict(ok=False, stage="fetch", error="GET https://groww.in/investor-relations returned HTTP 403")
+    gh = _GH(st)
+    runs = daily_runs_today(dt.date(2026, 11, 18), session=gh, repo="o/r")
+    assert [r["id"] for r in runs] == [1, 2]                                   # oldest first
+    assert runs[0]["ir_status"] == st and runs[1]["failed_step"] == "Parity gate"
+    url, params, headers = gh.calls[0]
+    assert params == {"created": "2026-11-17T18:30:00Z..2026-11-18T18:30:00Z", "per_page": 3}   # 18 Nov IST
+    assert headers["Authorization"] == "Bearer ghs_TEST_ONLY"
+    assert archive_reason(runs) == ("daily run 02:01 IST (schedule): fetch failed: GET https://groww.in/investor-relations "
+                                    "returned HTTP 403; daily run 04:32 IST (schedule): archive step did not run; "
+                                    "the job failed at 'Parity gate'")

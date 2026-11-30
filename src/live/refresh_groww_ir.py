@@ -4,6 +4,7 @@
     python3 -m src.live.refresh_groww_ir --write             # upsert into sb_broker_daily (needs SUPABASE_SERVICE_KEY)
     python3 -m src.live.refresh_groww_ir --html FILE         # parse a saved page instead of fetching (dry run / fixture)
     python3 -m src.live.refresh_groww_ir --fixture PATH      # also write the parsed rows as an engine fixture
+    python3 -m src.live.refresh_groww_ir --status-file PATH  # also record the outcome (stage, error) as JSON
 
 Why: https://groww.in/investor-relations embeds seven charts in <script id="__NEXT_DATA__"> (props.pageProps.
 initialChartConfigs): users, customer assets (total, MF, stocks), MF SIP inflows, stocks turnover, equity-derivatives
@@ -20,6 +21,11 @@ follow the one before, a non-numeric value, a unit string that is not "Rs Mn", o
 raise PageChanged: the job fails and prints a GitHub error annotation. A blocked fetch (HTTP 403 etc.) does the same.
 The raw HTML is saved first (--raw-dir, default out/groww_ir/; git-ignored, uploaded as a workflow artifact), so a failed
 parse leaves the page to look at.
+
+Failure reason (--status-file). daily.yml runs this step continue-on-error, and it failed unnoticed 18-27 Nov 2026. With
+--status-file the run records its outcome as JSON on every exit, a crash included: {"ok", "stage" (fetch, parse, write or
+done), "error", "snapshot_date", "fetched_at", "rows_written", "finished_at"}. daily.yml keeps it as the artifact
+groww-ir-status, and the 06:15 IST freshness check quotes the error when today's capture is missing.
 
 Which trading day the QTD point runs through is not on the page. After parsing, the run infers it from exchange turnover
 (src.engine.groww_ir.infer_covered_through) and stores it in covers_through on the QTD rows when the inference is clear.
@@ -317,8 +323,31 @@ def main(argv=None):
     ap.add_argument('--exchange', default='auto', help="exchange turnover: 'db', a fixture path, or auto (db if "
                     "SUPABASE_SERVICE_KEY is set, else " + DEFAULT_EXCHANGE + ')')
     ap.add_argument('--fixture', help='also write the parsed rows (with covers_through) as an engine fixture JSON')
+    ap.add_argument('--status-file', help='write the outcome (ok, stage, error, ...) as JSON here, on every exit')
     args = ap.parse_args(sys.argv[1:] if argv is None else argv)
+    st = {'ok': False, 'stage': 'fetch', 'error': None, 'snapshot_date': None, 'fetched_at': None, 'rows_written': 0}
+    try:
+        rc = _run(args, st)
+    except Exception as e:                                               # recorded, then raised as before
+        st['error'] = f'{type(e).__name__}: {e}'
+        raise
+    else:
+        st['ok'] = rc == 0
+        return rc
+    finally:
+        if args.status_file:
+            write_status(args.status_file, st)
 
+
+def write_status(path, st):
+    st = dict(st, finished_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'))
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    with open(path, 'w') as fh:
+        json.dump(st, fh, indent=1)
+        fh.write('\n')
+
+
+def _run(args, st):
     try:
         if args.html:
             html = open(args.html, encoding='utf-8').read()
@@ -329,6 +358,7 @@ def main(argv=None):
         else:
             html, fetched_at = fetch()
     except FetchFailed as e:
+        st['error'] = str(e)
         print(f'FETCH FAILED: {e}')
         _annotate('error', 'groww.in not fetched', str(e))
         return 1
@@ -336,12 +366,15 @@ def main(argv=None):
     raw_path = os.path.join(args.raw_dir, f'investor-relations_{fetched_at.astimezone(IST).date().isoformat()}.html')
     with open(raw_path, 'w', encoding='utf-8') as fh:
         fh.write(html)
+    st['stage'], st['fetched_at'] = 'parse', fetched_at.isoformat(timespec='seconds')
     try:
         rows, meta = parse_page(html, fetched_at)
     except PageChanged as e:
+        st['error'] = str(e)
         print(f'PAGE STRUCTURE CHANGED: {e}\n(raw page saved to {raw_path})')
         _annotate('error', 'groww.in page structure changed', str(e))
         return 1
+    st['snapshot_date'] = meta['snapshot_date']
     if meta['missing_optional']:
         _annotate('warning', 'groww.in chart(s) gone', f'not on the page any more, not archived: {meta["missing_optional"]}')
 
@@ -368,10 +401,13 @@ def main(argv=None):
             fh.write('\n')
         print(f'fixture written: {args.fixture}')
     if not args.write:
+        st['stage'] = 'done'
         print('dry run: nothing written (pass --write to upsert into sb_broker_daily)')
         return 0
+    st['stage'] = 'write'
     from .db import SupabaseWriter
     n = SupabaseWriter().upsert('sb_broker_daily', rows, PK)
+    st['stage'], st['rows_written'] = 'done', n
     print(f'upserted {n} rows into sb_broker_daily')
     return 0
 
