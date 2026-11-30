@@ -329,12 +329,10 @@ def _on_or_before(series, day):
 
 
 def gap_anchors(ir, q):
-    """[(day, Rs Cr)] of the open quarter q, in date order: the previous quarter's end level (on that quarter's last
-    calendar day), then every archived QTD level dated in q. These are the levels g-k fills between."""
-    levels, archive = ir.book_levels_cr(), ir.book_archive_cr()
-    p = prev_quarter(q)
-    out = [(quarter_bounds(p)[1], levels[p])] if p in levels else []
-    return out + sorted((d, v) for d, v in archive.items() if quarter_of(d) == q)
+    """[(day, Rs Cr)] of the open quarter q, in date order: every archived QTD level dated in q. These are the levels
+    g-k fills between. The previous quarter-end level is NOT an anchor (AB, 30 Nov 2026: November gaps only; the first
+    capture of Q3 FY27, 30 Oct, looks off, so October keeps the latest level until Q3's disclosed revenue ties it)."""
+    return sorted((d, v) for d, v in ir.book_archive_cr().items() if quarter_of(d) == q)
 
 
 def gap_fill(anchors, industry, d):
@@ -364,7 +362,7 @@ def own_book_path(ir, days, industry=None):
     """{day: (Rs Cr, how)} for the given trading days, by the rule (first match):
       archived      the day has an archived QTD level (sb_broker_daily, keyed by the day it runs through);
       gap_*         (g-k only: `industry` given, {day: industry MTF book Rs Cr}) the day is in the open quarter and lies
-                    between two anchors (previous quarter-end level, archived levels): see gap_fill;
+                    between two archived levels: see gap_fill;
       latest        the day is in the page's open (QTD) quarter: the latest level, held flat;
       interpolated  the day is in a closed quarter: linear in calendar days between the two quarter-end levels.
     Raises IRError if a quarter-end level the rule needs is missing."""

@@ -42,7 +42,7 @@ DESCRIPTIONS = {
     'i': "MTF from Groww's own book: daily revenue = Groww MTF net book (IR page: quarter-end levels, interpolated; "
          "latest level in the open quarter) x 14.95% / FY trading days; reported quarters still tie to disclosed revenue",
     'k': "MTF book gaps (AB, 30 Nov 2026): an open-quarter day with no IR capture that lies between two captured levels "
-         "(or the previous quarter-end level and a capture) takes Groww's share of the industry MTF book, linear "
+         "takes Groww's share of the industry MTF book, linear "
          "between the two, x that day's industry book, instead of the latest level held flat",
 }
 

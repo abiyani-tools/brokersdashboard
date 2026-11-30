@@ -162,8 +162,8 @@ def test_h_backtest_numbers_and_the_plain_conclusion():
 def test_cli_signed_off_extras_are_the_default_and_others_never_published(monkeypatch):
     from src.live import cli
     monkeypatch.delenv('GROWW_EXTRA', raising=False)
-    assert cli.SIGNED_OFF_EXTRA == 'i'                        # AB, 31 Oct 2026: g-i on, g-h off
-    assert cli.parse([])['groww_extra'] == 'i'
+    assert cli.SIGNED_OFF_EXTRA == 'ik'                       # AB: g-i on (31 Oct 2026), g-k on (30 Nov 2026), g-h off
+    assert cli.parse([])['groww_extra'] == 'ik'
     assert cli.parse(['--groww-extra', 'none'])['groww_extra'] == ''
     assert cli.parse(['--groww-extra', 'ih'])['groww_extra'] == 'hi'
     assert cli.parse(['--groww-extra=h'])['groww_extra'] == 'h'

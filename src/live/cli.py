@@ -37,7 +37,7 @@ DEFAULT_MOSL_SHARED = 'snapshot/db_snapshot_2026-11-03.json'
 DEFAULT_MOSL_FACTS = 'snapshot/mosl_facts_reviewed_2026-11-03.json'
 DEFAULT_MOSL_LAKE = 'snapshot/mosl_lake_2026-11-03.json'
 EXTRA_ENV = 'GROWW_EXTRA'          # same as --groww-extra; the flag wins
-SIGNED_OFF_EXTRA = 'i'             # optional Groww IR switches AB signed off (31 Oct 2026: g-i on, g-h off); published
+SIGNED_OFF_EXTRA = 'ik'            # optional Groww IR switches AB signed off (31 Oct 2026: g-i on, g-h off; 30 Nov 2026: g-k on, November gaps only); published
 REFUSED_EXIT = 2
 
 
