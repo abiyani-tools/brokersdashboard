@@ -5,11 +5,18 @@ name: freshness
 # not capture groww.in/investor-relations today: the latest GROWW snapshot_date in sb_broker_daily (the IST date of the
 # fetch) must be today, Tue-Sat (daily.yml captures at 02:00 and 04:30 IST). Added after the archive step, which is
 # continue-on-error, failed unnoticed 18-27 Nov 2026. Both checks are rows in the job summary table.
-# Read only: sb_runs, sb_broker_daily (one row) and the public ExchangesDash JSON. Needs SUPABASE_URL, SUPABASE_SERVICE_KEY.
+# When the archive is stale it also says why, from today's daily.yml runs (GitHub API with the job's token, actions: read):
+# the archive step's own outcome (artifact groww-ir-status: stage and error), the step the job failed at before it, a run
+# still going, or no daily run today.
+# Read only: sb_runs, sb_broker_daily (one row), the public ExchangesDash JSON and this repo's daily.yml runs.
+# Needs SUPABASE_URL, SUPABASE_SERVICE_KEY.
 on:
   workflow_dispatch:
   schedule:
     - cron: '45 0 * * 2-6'     # 06:15 IST, Tue-Sat
+permissions:
+  contents: read
+  actions: read                # today's daily.yml runs and their groww-ir-status artifact
 jobs:
   check:
     runs-on: ubuntu-latest

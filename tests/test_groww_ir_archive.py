@@ -310,3 +310,46 @@ def test_a_required_chart_missing_still_fails_even_without_sip():
 def test_the_full_page_reports_no_missing_chart():
     _, meta = parse()
     assert meta['missing_optional'] == []
+
+
+# --status-file: the outcome is recorded on every exit (daily.yml keeps it as the artifact groww-ir-status)
+
+def test_status_file_records_a_clean_run(tmp_path):
+    sf = tmp_path / 'st' / 'status.json'
+    assert R.main(['--html', PAGE, '--fetched-at', '2026-10-31T05:46:00Z', '--raw-dir', str(tmp_path),
+                   '--exchange', EXCHANGE, '--status-file', str(sf)]) == 0
+    st = json.loads(sf.read_text())
+    assert st['ok'] is True and st['stage'] == 'done' and st['error'] is None
+    assert st['snapshot_date'] == '2026-10-31' and st['rows_written'] == 0 and st['finished_at']
+
+
+def test_status_file_records_a_page_change(tmp_path):
+    bad, sf = tmp_path / 'p.html', tmp_path / 'status.json'
+    bad.write_text('<html>blocked</html>')
+    assert R.main(['--html', str(bad), '--fetched-at', '2026-10-31T05:46:00Z', '--raw-dir', str(tmp_path / 'raw'),
+                   '--status-file', str(sf)]) == 1
+    st = json.loads(sf.read_text())
+    assert st['ok'] is False and st['stage'] == 'parse' and '__NEXT_DATA__' in st['error']
+    assert st['fetched_at'] == '2026-10-31T05:46:00+00:00'
+
+
+def test_status_file_records_a_blocked_fetch(monkeypatch, tmp_path):
+    sf = tmp_path / 'status.json'
+    real = R.fetch
+    monkeypatch.setattr(R, 'fetch', lambda: real(_Session(_Resp(403, 'Forbidden'))))
+    assert R.main(['--raw-dir', str(tmp_path), '--status-file', str(sf)]) == 1
+    st = json.loads(sf.read_text())
+    assert st['stage'] == 'fetch' and 'HTTP 403' in st['error'] and st['ok'] is False
+
+
+def test_status_file_records_a_write_crash_and_the_step_still_fails(monkeypatch, tmp_path):
+    class Boom:
+        def upsert(self, *a):
+            raise RuntimeError('POST sb_broker_daily failed: HTTP 404 relation does not exist')
+    monkeypatch.setattr('src.live.db.SupabaseWriter', Boom)
+    sf = tmp_path / 'status.json'
+    with pytest.raises(RuntimeError):
+        R.main(['--html', PAGE, '--fetched-at', '2026-10-31T05:46:00Z', '--raw-dir', str(tmp_path),
+                '--exchange', EXCHANGE, '--write', '--status-file', str(sf)])
+    st = json.loads(sf.read_text())
+    assert st['ok'] is False and st['stage'] == 'write' and 'HTTP 404' in st['error'] and st['rows_written'] == 0
