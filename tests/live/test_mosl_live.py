@@ -443,4 +443,6 @@ def test_angel_and_groww_dry_run_output_is_byte_identical_to_before_mosl(monkeyp
     # (96 of 1,302 rows, all Q3 FY27 / October / FY 2027 / as-of); was 60a939b9... and 1cb10c58... Angel One's are unchanged.
     assert got == {'summary_rows.json': 'ab06a0b196b3c03dac61e636c7f72dac', 'report.md': 'c586391fe3aacaf5d0673ed9cca799c4',
                    'groww/summary_rows.json': 'f93fb8fb428964befb4a20b8760b09f6',
-                   'groww/report.md': '3d33abc27cd3e67b7ef682ba6c2dd8d3'}
+                   'groww/report.md': '996bccadf872b11fa5e1a4f1e1e620a3'}
+    # groww/report.md moved on 30 Nov 2026 with g-k signed off (was 3d33abc2...): only the switch letters in two lines
+    # ('g-abcdefgijk', 'IR switches ik'); g-k is a no-op on this fixture (one IR capture), the summary rows are unchanged.

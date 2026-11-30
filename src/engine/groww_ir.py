@@ -320,15 +320,56 @@ def qtd_share_ratio(ir, turnover, segment, q, last_reported):
 
 
 # ── g-i: Groww's own MTF book, day by day ──
-def own_book_path(ir, days):
+def _on_or_before(series, day):
+    """series' value on `day`, else on its last date before `day`; None if it has none."""
+    if day in series:
+        return series[day]
+    prior = [d for d in series if d < day]
+    return series[max(prior)] if prior else None
+
+
+def gap_anchors(ir, q):
+    """[(day, Rs Cr)] of the open quarter q, in date order: every archived QTD level dated in q. These are the levels
+    g-k fills between. The previous quarter-end level is NOT an anchor (AB, 30 Nov 2026: November gaps only; the first
+    capture of Q3 FY27, 30 Oct, looks off, so October keeps the latest level until Q3's disclosed revenue ties it)."""
+    return sorted((d, v) for d, v in ir.book_archive_cr().items() if quarter_of(d) == q)
+
+
+def gap_fill(anchors, industry, d):
+    """(Rs Cr, how) for a day d strictly between two anchors, or None when d is not bracketed.
+
+    gap_industry  Groww's share of the industry MTF book is linear in calendar days between the two anchors, and the
+                  day's level = that share x the industry book on d:
+                      s_a = level_a / industry(a),  s_b = level_b / industry(b)
+                      s(d) = s_a + (s_b - s_a) x (d - a) / (b - a);   level(d) = s(d) x industry(d)
+                  industry(x) is the book on x or its last trading day before x. Both anchors are met exactly.
+    gap_linear    the industry book is missing on d or at an anchor: level linear in calendar days between the anchors."""
+    before = [(a, v) for a, v in anchors if a < d]
+    after = [(b, v) for b, v in anchors if b > d]
+    if not before or not after:
+        return None
+    (a, va), (b, vb) = before[-1], after[0]
+    w = (dt.date.fromisoformat(d) - dt.date.fromisoformat(a)).days / \
+        (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+    ia, ib, idd = (_on_or_before(industry, x) for x in (a, b, d)) if industry else (None, None, None)
+    if not (ia and ib and idd) or d not in industry:
+        return va + (vb - va) * w, 'gap_linear'
+    sa, sb = va / ia, vb / ib
+    return (sa + (sb - sa) * w) * idd, 'gap_industry'
+
+
+def own_book_path(ir, days, industry=None):
     """{day: (Rs Cr, how)} for the given trading days, by the rule (first match):
       archived      the day has an archived QTD level (sb_broker_daily, keyed by the day it runs through);
+      gap_*         (g-k only: `industry` given, {day: industry MTF book Rs Cr}) the day is in the open quarter and lies
+                    between two archived levels: see gap_fill;
       latest        the day is in the page's open (QTD) quarter: the latest level, held flat;
       interpolated  the day is in a closed quarter: linear in calendar days between the two quarter-end levels.
     Raises IRError if a quarter-end level the rule needs is missing."""
     levels = ir.book_levels_cr()
     archive = ir.book_archive_cr()
     latest = ir.book_latest()
+    anchors = gap_anchors(ir, latest[0]) if (industry is not None and latest is not None) else []
     out = {}
     for d in days:
         if d in archive:
@@ -336,7 +377,8 @@ def own_book_path(ir, days):
             continue
         q = quarter_of(d)
         if latest is not None and q == latest[0]:
-            out[d] = (latest[1], 'latest')
+            filled = gap_fill(anchors, industry, d) if anchors else None
+            out[d] = filled if filled else (latest[1], 'latest')
             continue
         if q not in levels:
             raise IRError(f'MTF book: no quarter-end level for {q} (day {d}); the IR page has {sorted(levels)[:1]}..'

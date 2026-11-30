@@ -1,5 +1,5 @@
 """Groww parity -> live switches g-a ... g-g and g-j (docs/GROWW_LIVE_SPEC.md), applied in order a -> g, j, and the
-two optional IR switches g-h and g-i (EXTRA, off in the published chain; they read the archived investor-relations page).
+three optional IR switches g-h, g-i and g-k (EXTRA, off in the published chain; they read the archived investor-relations page).
 
 Same discipline as Angel's switches (src/engine/switches.py):
 - a switch is a named, independent addition; with none on, Groww is the workbook (262 / 262 cells);
@@ -22,9 +22,10 @@ from collections import namedtuple
 from .inputs import quarter_seq
 
 ORDER = 'abcdefgj'                    # the published chain (g-j added 25 Nov 2026, after g-g)
-EXTRA = 'hi'                          # g-h, g-i: read the IR archive; off until AB signs off
+EXTRA = 'hik'                         # g-h, g-i, g-k: read the IR archive; off until AB signs off
 ALL = ORDER + EXTRA
-REQUIRES = {'h': 'de', 'i': 'f'}      # h replaces g-e's carried shares (needs d, e); i builds on g-f's MTF basis
+REQUIRES = {'h': 'de', 'i': 'f', 'k': 'i'}   # h replaces g-e's carried shares (needs d, e); i builds on g-f's
+                                             # MTF basis; k changes g-i's book path
 
 DESCRIPTIONS = {
     'a': 'Facts from filings: mix on consolidated total income, MTF revenue = MTF mix x total income',
@@ -40,6 +41,9 @@ DESCRIPTIONS = {
          "(Groww QTD share of NSE+BSE turnover / its share in the last reported quarter), take rate carried",
     'i': "MTF from Groww's own book: daily revenue = Groww MTF net book (IR page: quarter-end levels, interpolated; "
          "latest level in the open quarter) x 14.95% / FY trading days; reported quarters still tie to disclosed revenue",
+    'k': "MTF book gaps (AB, 30 Nov 2026): an open-quarter day with no IR capture that lies between two captured levels "
+         "takes Groww's share of the industry MTF book, linear "
+         "between the two, x that day's industry book, instead of the latest level held flat",
 }
 
 HERE = os.path.dirname(__file__)
