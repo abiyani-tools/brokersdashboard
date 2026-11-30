@@ -433,9 +433,10 @@ def run(I, G, angel=None):
     if G.on('i'):                                   # every equity day of the calendar from the book's first day
         mtf_days = sorted(d for d, r in I.cal.items() if r['is_equity_day'] and d >= min(book))
         try:
-            own = IR.own_book_path(G.ir, mtf_days)
+            # g-k: open-quarter days between two archived levels follow the industry book instead of the latest level
+            own = IR.own_book_path(G.ir, mtf_days, industry=book if G.on('k') else None)
         except IR.IRError as e:
-            raise GS.SwitchError(f'switch g-i: {e}')
+            raise GS.SwitchError(f'switch g-{"k" if G.on("k") else "i"}: {e}')
     mtf_q = mtf_parameters(I, G, last_q, book, fy_days, mtf_days, own)
     if G.on('d'):
         mkt_q = defaultdict(float)

@@ -27,7 +27,7 @@ def ir_rows():
 
 # ── wiring ──
 def test_published_chain_is_unchanged_and_extras_are_separate():
-    assert GS.ORDER == 'abcdefgj' and GS.EXTRA == 'hi' and GS.ALL == 'abcdefgjhi'
+    assert GS.ORDER == 'abcdefgj' and GS.EXTRA == 'hik' and GS.ALL == 'abcdefgjhik'
     from src.live.groww_run import SWITCHES
     assert SWITCHES == 'abcdefgj'
     assert GS.cumulative('h') == (frozenset('abcdefgj'), frozenset('abcdefgjh'))

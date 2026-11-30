@@ -45,7 +45,7 @@ def parse(argv):
     """-> dict(db, publish, broker, snapshot, reviewed, groww_snapshot, groww_facts, groww_extra, groww_ir,
     groww_exchange, mosl_snapshot, mosl_facts, mosl_lake, mosl_shared). Positional: snapshot, facts.
 
-    groww_extra: the optional Groww IR switches ('h', 'i', 'hi'); default SIGNED_OFF_EXTRA (env GROWW_EXTRA overrides,
+    groww_extra: the optional Groww IR switches (letters from 'h', 'i', 'k'); default SIGNED_OFF_EXTRA (env GROWW_EXTRA overrides,
     'none' turns them all off)."""
     opts = dict(db=False, publish=False, broker=ANGEL, groww_snapshot=DEFAULT_GROWW_SNAPSHOT,
                 groww_facts=DEFAULT_GROWW_FACTS, groww_extra=os.environ.get(EXTRA_ENV, SIGNED_OFF_EXTRA),
@@ -78,8 +78,8 @@ def parse(argv):
         i += 1
     raw = opts['groww_extra'].lower().replace(',', '')
     extra = '' if raw in ('', 'none', 'off') else ''.join(sorted(set(raw)))
-    if set(extra) - {'h', 'i'}:
-        sys.exit(f"--groww-extra {opts['groww_extra']!r}: expected h, i or hi")
+    if set(extra) - {'h', 'i', 'k'}:
+        sys.exit(f"--groww-extra {opts['groww_extra']!r}: expected letters from h, i, k (e.g. i, hi, ik)")
     opts['groww_extra'] = extra
     opts['snapshot'] = args[0] if args else DEFAULT_SNAPSHOT
     opts['reviewed'] = args[1] if len(args) > 1 else DEFAULT_REVIEWED

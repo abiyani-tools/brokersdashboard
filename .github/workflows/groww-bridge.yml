@@ -1,0 +1,39 @@
+name: groww-bridge
+# Live before -> after bridge for an optional Groww IR switch (src/live/groww_live_bridge.py): the database snapshot is
+# run twice and compared; NOTHING is published. Default g-i -> g-ik (g-k, MTF book gaps, AB 30 Nov 2026).
+# Also runs on pull requests that change the Groww MTF book path, so the bridge is on the PR before sign-off.
+# Needs SUPABASE_URL, SUPABASE_SERVICE_KEY (read only here).
+on:
+  workflow_dispatch:
+    inputs:
+      before: { description: 'Optional Groww switches before (e.g. i)', required: false, default: 'i' }
+      after: { description: 'Optional Groww switches after (e.g. ik)', required: false, default: 'ik' }
+  pull_request:
+    paths:
+      - 'src/engine/groww_ir.py'
+      - 'src/engine/groww.py'
+      - 'src/live/groww_live_bridge.py'
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      BEFORE: ${{ inputs.before || 'i' }}
+      AFTER: ${{ inputs.after || 'ik' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - name: Check secrets are present
+        run: test -n "$SUPABASE_URL" && test -n "$SUPABASE_SERVICE_KEY"
+      - name: Bridge (dry run, nothing published)
+        run: python -m src.live.groww_live_bridge --before "$BEFORE" --after "$AFTER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: groww-bridge
+          path: out/bridge/
+          if-no-files-found: ignore
+          retention-days: 90
