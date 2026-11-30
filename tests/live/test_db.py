@@ -75,6 +75,16 @@ def test_every_sb_table_has_its_primary_key_order():
         assert PK_ORDER.get(t), t
 
 
+def test_db_reader_latest_reads_one_row(monkeypatch):
+    monkeypatch.setenv(KEY_ENV, SECRET)
+    s = FakeSession([{"snapshot_date": "2026-11-30"}])
+    assert SupabaseReader(session=s).latest("sb_broker_daily", "snapshot_date", broker_id="GROWW") == "2026-11-30"
+    url, params, headers = s.calls[0]
+    assert url.endswith("/rest/v1/sb_broker_daily") and len(s.calls) == 1
+    assert params == {"select": "snapshot_date", "order": "snapshot_date.desc", "limit": "1", "broker_id": "eq.GROWW"}
+    assert SupabaseReader(session=FakeSession([])).latest("sb_broker_daily", "snapshot_date") is None
+
+
 def test_db_reader_error_does_not_echo_headers(monkeypatch):
     monkeypatch.setenv(KEY_ENV, SECRET)
     r = SupabaseReader(session=FakeSession([{"message": "permission denied"}], status=401))
