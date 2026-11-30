@@ -1,12 +1,22 @@
-"""Freshness check (06:15 IST): is every broker's latest published run as of the last trading day?
+"""Freshness check (06:15 IST): is every broker's latest published run as of the last trading day, and did the Groww IR
+archive capture the page today?
 
-Target: AB wants day D's ADR published by 06:00 IST on D+1. The target day is the last date in ExchangesDash's NSE file
-(the file only has trading days, so holidays and weekends need no list). Each broker's latest 'success' live run in
-sb_runs is compared with it. When a broker is behind, the cause is named:
+1. Published runs. Target: AB wants day D's ADR published by 06:00 IST on D+1. The target day is the last date in
+ExchangesDash's NSE file (the file only has trading days, so holidays and weekends need no list). Each broker's latest
+'success' live run in sb_runs is compared with it. When a broker is behind, the cause is named:
   - upstream: an input series in the lake ends before the target (e.g. MCX contracts, filled a day late), or
   - pipeline: the lake has every series through the target but no run published it (run late, crashed or blocked).
 If the NSE file itself ends before the previous weekday, that is reported too (a holiday, or NSE data not in yet).
-Read only: sb_runs (brokers-dashboard) and the public ExchangesDash JSON. Exit 1 when any broker is behind.
+
+2. Groww IR archive. groww.in/investor-relations keeps no daily history, so a day the page is not captured is lost for
+good. The archive step in daily.yml is continue-on-error and failed unnoticed 18-27 Nov 2026 (the job stayed green and
+the published runs stayed current). refresh_groww_ir.py dates each capture by the IST date of the fetch
+(snapshot_date = fetched_at in IST), and daily.yml captures at 02:00 and 04:30 IST Tue-Sat. So on day T the latest
+snapshot_date for GROWW in sb_broker_daily must be T (on a Sunday or Monday, when no daily run is scheduled, the
+Saturday before). Older, or no Groww rows at all: stale, with the last capture date in the error.
+
+Read only: sb_runs, sb_broker_daily (one row) and the public ExchangesDash JSON. Exit 1 when any broker is behind or the
+archive is stale.
 
     python -m src.live.freshness            # needs SUPABASE_URL / SUPABASE_SERVICE_KEY
 """
@@ -66,11 +76,36 @@ def assess(runs: list[dict], ends: dict[str, str], nse_dates: list[str], today: 
     return out
 
 
-def report_md(a: dict, now: str) -> str:
+def archive_due(today: dt.date) -> dt.date:
+    """The day the latest Groww IR capture should be dated on `today` (IST): today Tue-Sat, else the Saturday before."""
+    d = today
+    while d.weekday() not in (1, 2, 3, 4, 5):      # daily.yml captures Tue-Sat IST (Mon-Fri UTC crons)
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def assess_archive(latest_snapshot, today: dt.date, read_error: str | None = None) -> dict:
+    """latest_snapshot: max(snapshot_date) of GROWW rows in sb_broker_daily (None if none); today: IST date of the check."""
+    expected = archive_due(today).isoformat()
+    latest = str(latest_snapshot)[:10] if latest_snapshot else None
+    if read_error:
+        return dict(latest=latest, expected=expected, status="stale", cause=f"sb_broker_daily not read: {read_error}")
+    if latest is None:
+        return dict(latest=None, expected=expected, status="stale",
+                    cause=f"no GROWW rows in sb_broker_daily; expected {expected}")
+    if latest >= expected:
+        return dict(latest=latest, expected=expected, status="ok", cause=None)
+    return dict(latest=latest, expected=expected, status="stale", cause=f"latest capture {latest}; expected {expected}")
+
+
+def report_md(a: dict, now: str, archive: dict | None = None) -> str:
     lines = [f"## Freshness check, {now} IST: target day {a['target']}", "",
              "| Broker | Published as of | Status | Cause |", "|---|---|---|---|"]
     for b, r in a["brokers"].items():
         lines.append(f"| {b} | {r['as_of'] or 'none'} | {r['status']} | {r['cause'] or ''} |")
+    if archive is not None:
+        lines.append(f"| GROWW IR archive | captured {archive['latest'] or 'never'} | {archive['status']} | "
+                     f"{archive['cause'] or 'expected ' + archive['expected']} |")
     if a["nse_note"]:
         lines += ["", a["nse_note"]]
     return "\n".join(lines) + "\n"
@@ -84,9 +119,14 @@ def main(argv=None) -> int:
     rows = lake_rows(data, shas, now.isoformat())
     special = {r["date"] for r in data["nse"].get("special_sessions", [])} if isinstance(data["nse"], dict) else set()
     nse_dates = [r["date"] for r in _rows(data["nse"]) if r["date"] not in special]   # Muhurat etc. not targeted
-    runs = SupabaseReader().table("sb_runs")
+    reader = SupabaseReader()
+    runs = reader.table("sb_runs")
     a = assess(runs, lake_ends(rows), nse_dates, now.date())
-    md = report_md(a, now.strftime("%Y-%m-%d %H:%M"))
+    try:
+        arc = assess_archive(reader.latest("sb_broker_daily", "snapshot_date", broker_id="GROWW"), now.date())
+    except Exception as e:                       # a failed read is reported as stale, after the publish table
+        arc = assess_archive(None, now.date(), read_error=f"{type(e).__name__}: {e}")
+    md = report_md(a, now.strftime("%Y-%m-%d %H:%M"), arc)
     print(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
@@ -94,9 +134,11 @@ def main(argv=None) -> int:
     behind = {b: r for b, r in a["brokers"].items() if r["status"] != "ok"}
     for b, r in behind.items():
         print(f"::error title={b} not published for {a['target']}::as of {r['as_of']}; {r['cause']}")
+    if arc["status"] != "ok":
+        print(f"::error title=Groww IR archive stale::{arc['cause']}")
     if a["nse_note"]:
         print(f"::warning title=NSE file behind::{a['nse_note']}")
-    return 1 if behind else 0
+    return 1 if behind or arc["status"] != "ok" else 0
 
 
 if __name__ == "__main__":

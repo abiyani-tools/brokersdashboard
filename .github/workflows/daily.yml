@@ -21,7 +21,8 @@ name: daily
 # Schedule (AB, 10 Nov 2026): day D's ADR must be published by 06:00 IST on D+1. ExchangesDash's files for D land
 # ~01:00-03:30 IST on D+1 (19:47 IST was before them, and GitHub started that run 5-8 h late). Two tries, 02:00 and
 # 04:30 IST, Tue-Sat IST (= Mon-Fri UTC); a second run that finds no new day republishes the same as-of date.
-# The 'freshness' workflow checks at 06:15 IST and fails, with the cause, if any broker is behind.
+# The 'freshness' workflow checks at 06:15 IST and fails, with the cause, if any broker is behind or the Groww IR
+# archive has no capture dated today.
 on:
   workflow_dispatch:
   schedule:

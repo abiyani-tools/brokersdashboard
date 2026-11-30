@@ -1,7 +1,11 @@
 name: freshness
 # 06:15 IST check (src/live/freshness.py): is every broker's latest published run as of the last NSE trading day?
 # Fails, with an error annotation per broker naming the cause (upstream series late, or our run not published), so
-# GitHub emails AB. Read only: sb_runs and the public ExchangesDash JSON. Needs SUPABASE_URL, SUPABASE_SERVICE_KEY.
+# GitHub emails AB. Also fails ("Groww IR archive stale", naming the last capture date) when the Groww IR archive did
+# not capture groww.in/investor-relations today: the latest GROWW snapshot_date in sb_broker_daily (the IST date of the
+# fetch) must be today, Tue-Sat (daily.yml captures at 02:00 and 04:30 IST). Added after the archive step, which is
+# continue-on-error, failed unnoticed 18-27 Nov 2026. Both checks are rows in the job summary table.
+# Read only: sb_runs, sb_broker_daily (one row) and the public ExchangesDash JSON. Needs SUPABASE_URL, SUPABASE_SERVICE_KEY.
 on:
   workflow_dispatch:
   schedule:
@@ -18,5 +22,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r requirements.txt
-      - name: Published runs are as of the last trading day
+      - name: Published runs are as of the last trading day; Groww IR archive captured today
         run: python -m src.live.freshness

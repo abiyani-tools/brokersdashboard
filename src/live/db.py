@@ -96,6 +96,18 @@ class SupabaseReader:
                 return rows
             start += self.page_size
 
+    def latest(self, name: str, column: str, **eq):
+        """The largest value of `column` among the rows matching **eq (None if there are none): one row, not the table."""
+        params = {"select": column, "order": f"{column}.desc", "limit": "1"}
+        params.update({k: f"eq.{v}" for k, v in eq.items()})
+        headers = self._headers()
+        headers["Range-Unit"], headers["Range"] = "items", "0-0"
+        resp = self._session.get(f"{self.url}/rest/v1/{name}", params=params, headers=headers, timeout=60)
+        if resp.status_code not in (200, 206):
+            raise RuntimeError(f"GET {name} failed: HTTP {resp.status_code} {resp.text[:200]}")
+        page = resp.json()
+        return page[0][column] if page else None
+
 
 class CachingReader:
     """Reads each (table, filter) once: the Angel run and the Groww run share the calendar and exchange data."""
