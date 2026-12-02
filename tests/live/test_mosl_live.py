@@ -441,8 +441,10 @@ def test_angel_and_groww_dry_run_output_is_byte_identical_to_before_mosl(monkeyp
     got = {f: digest(f) for f in ('summary_rows.json', 'report.md', 'groww/summary_rows.json', 'groww/report.md')}
     # Groww pins moved on 25 Nov 2026 with g-j (published chain abcdefgj): the open quarter's cash rows x 6.53525 / 6.85224
     # (96 of 1,302 rows, all Q3 FY27 / October / FY 2027 / as-of); was 60a939b9... and 1cb10c58... Angel One's are unchanged.
-    assert got == {'summary_rows.json': 'ab06a0b196b3c03dac61e636c7f72dac', 'report.md': 'c586391fe3aacaf5d0673ed9cca799c4',
-                   'groww/summary_rows.json': 'f93fb8fb428964befb4a20b8760b09f6',
-                   'groww/report.md': '996bccadf872b11fa5e1a4f1e1e620a3'}
+    # All four moved on 2 Dec 2026 with the Week table's 'Last 10 trading days' and 'Latest Mon–Fri average' rows: rows added
+    # only (Angel One 14, Groww 12), none changed, and the reports' row counts; was ab06a0b1..., c586391f..., f93fb8fb..., 996bccad...
+    assert got == {'summary_rows.json': '14fdf8e9b4add80164c1094e2f10eace', 'report.md': '2b865df7d0e71ee4c29876bad77f61b3',
+                   'groww/summary_rows.json': '549898245904fee0af25c346b001b06b',
+                   'groww/report.md': 'a4a64cd6c8b604ab8b523ba866c8df4a'}
     # groww/report.md moved on 30 Nov 2026 with g-k signed off (was 3d33abc2...): only the switch letters in two lines
     # ('g-abcdefgijk', 'IR switches ik'); g-k is a no-op on this fixture (one IR capture), the summary rows are unchanged.
