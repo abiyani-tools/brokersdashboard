@@ -83,7 +83,7 @@ Parameters that moved:
 | Cash | model gross brokerage Rs Cr | Q3 FY 2027 | 233.81 | 221.24 | -5.377% |
 | F&O | gross Rs per contract | Q1 FY 2025 | 0.7498 | 0.7382 | -1.544% |
 
-Week / weekday tables (as of the last date) that changed: 75 rows over all panels; the Consolidated panel:
+Week / weekday tables (as of the last date) that changed: 81 rows over all panels; the Consolidated panel:
 
 | Panel | Table | Row | Before | After |
 |---|---|---|---:|---:|
@@ -92,6 +92,8 @@ Week / weekday tables (as of the last date) that changed: 75 rows over all panel
 | Consolidated | Week | Previous 5 trading days | 9.998240 | 9.977988 |
 | Consolidated | Week | Last 45 trading days | 9.189508 | 9.219741 |
 | Consolidated | Week | Last 20 trading days | 9.699266 | 9.696069 |
+| Consolidated | Week | Last 10 trading days | 9.886610 | 9.999649 |
+| Consolidated | Week | Latest Mon–Fri average | 10.069555 | 10.315886 |
 | Consolidated | Weekday | Monday | 10.577803 | 10.175587 |
 | Consolidated | Weekday | Monday | vs 10 | 10.577803 | 10.175587 |
 | Consolidated | Weekday | Average of last 3 Mondays | 9.257750 | 9.094611 |

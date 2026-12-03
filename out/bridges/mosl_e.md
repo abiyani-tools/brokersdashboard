@@ -78,7 +78,7 @@ Parameters that moved:
 | Commodities | net / gross | Q3 FY 2027 | — | 0.5944 |  |
 | Commodities | share | Q3 FY 2027 | — | 0.0785 |  |
 
-Week / weekday tables (as of the last date) that changed: 125 rows over all panels; the Consolidated panel:
+Week / weekday tables (as of the last date) that changed: 135 rows over all panels; the Consolidated panel:
 
 | Panel | Table | Row | Before | After |
 |---|---|---|---:|---:|
@@ -87,6 +87,8 @@ Week / weekday tables (as of the last date) that changed: 125 rows over all pane
 | Consolidated | Week | Previous 5 trading days | 9.977988 | 9.687363 |
 | Consolidated | Week | Last 45 trading days | 9.219741 | 9.308542 |
 | Consolidated | Week | Last 20 trading days | 9.696069 | 9.717806 |
+| Consolidated | Week | Last 10 trading days | 9.999649 | 9.856229 |
+| Consolidated | Week | Latest Mon–Fri average | 10.315886 | 10.285449 |
 | Consolidated | Weekday | Monday | 10.175587 | 9.959778 |
 | Consolidated | Weekday | Monday | vs 10 | 10.175587 | 9.959778 |
 | Consolidated | Weekday | Average of last 3 Mondays | 9.094611 | 9.153329 |

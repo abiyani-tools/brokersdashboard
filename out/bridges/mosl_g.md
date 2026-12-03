@@ -103,7 +103,7 @@ Still "insufficient data" after m-g (live rows):
 - MTF Q4 FY 2024: insufficient data: MTF Q4 FY 2024: MTF series starts 2024-10-01, after Q4 FY 2024 began
 - Q1 FY 2024 (the base of Q2 FY24's QoQ): 6 panels, e.g. insufficient data: F&O Q1 FY 2024: calendar starts 2023-06-01, after Q1 FY 2024 began
 
-FY25+ cells (every FY / quarter / month / week row of FY 2025 onward, all panels): 152 change from "insufficient data" to a value, 1414 are unchanged, 0 change a value that was already there (asserted 0).
+FY25+ cells (every FY / quarter / month / week row of FY 2025 onward, all panels): 152 change from "insufficient data" to a value, 1426 are unchanged, 0 change a value that was already there (asserted 0).
 
 | Period | Row | Field | Panels (insufficient data -> value) |
 |---|---|---|---|
