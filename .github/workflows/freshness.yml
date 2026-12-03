@@ -1,9 +1,9 @@
 name: freshness
-# 06:15 IST check (src/live/freshness.py): is every broker's latest published run as of the last NSE trading day?
+# 08:00 IST check (src/live/freshness.py): is every broker's latest published run as of the last NSE trading day?
 # Fails, with an error annotation per broker naming the cause (upstream series late, or our run not published), so
 # GitHub emails AB. Also fails ("Groww IR archive stale", naming the last capture date) when the Groww IR archive did
 # not capture groww.in/investor-relations today: the latest GROWW snapshot_date in sb_broker_daily (the IST date of the
-# fetch) must be today, Tue-Sat (daily.yml captures at 02:00 and 04:30 IST). Added after the archive step, which is
+# fetch) must be today, Tue-Sat (daily.yml captures at 06:20 and 07:35 IST). Added after the archive step, which is
 # continue-on-error, failed unnoticed 18-27 Nov 2026. Both checks are rows in the job summary table.
 # When the archive is stale it also says why, from today's daily.yml runs (GitHub API with the job's token, actions: read):
 # the archive step's own outcome (artifact groww-ir-status: stage and error), the step the job failed at before it, a run
@@ -13,7 +13,7 @@ name: freshness
 on:
   workflow_dispatch:
   schedule:
-    - cron: '45 0 * * 2-6'     # 06:15 IST, Tue-Sat
+    - cron: '30 2 * * 2-6'     # 08:00 IST, Tue-Sat (after daily.yml's 06:20 and 07:35 IST runs)
 permissions:
   contents: read
   actions: read                # today's daily.yml runs and their groww-ir-status artifact
