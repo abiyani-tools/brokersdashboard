@@ -25,7 +25,7 @@ parse leaves the page to look at.
 Failure reason (--status-file). daily.yml runs this step continue-on-error, and it failed unnoticed 18-27 Nov 2026. With
 --status-file the run records its outcome as JSON on every exit, a crash included: {"ok", "stage" (fetch, parse, write or
 done), "error", "snapshot_date", "fetched_at", "rows_written", "finished_at"}. daily.yml keeps it as the artifact
-groww-ir-status, and the 06:15 IST freshness check quotes the error when today's capture is missing.
+groww-ir-status, and the 08:00 IST freshness check quotes the error when today's capture is missing.
 
 Which trading day the QTD point runs through is not on the page. After parsing, the run infers it from exchange turnover
 (src.engine.groww_ir.infer_covered_through) and stores it in covers_through on the QTD rows when the inference is clear.

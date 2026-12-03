@@ -17,20 +17,23 @@ name: daily
 # "Running the archive from AB's Mac". Groww's switch g-i (signed off) reads this archive; g-h is off.
 # Failure reason (30 Nov 2026): the step writes its outcome (stage fetch / parse / write, and the error) to
 # out/groww_ir_status/status.json on every exit; the failure step quotes it in the job summary, and it is kept as the
-# artifact groww-ir-status, which the 06:15 IST freshness check reads when today's capture is missing.
+# artifact groww-ir-status, which the 08:00 IST freshness check reads when today's capture is missing.
 # Industry MTF book: the `nse` rows of the owner's public dashboard/data/mtf_daily.json; also their view
 # codex_public_nse_mtf_daily with their read-only key (secret NSE_LAKE_ANON_KEY), which has answered 401 since 2 Nov 2026.
 # GITHUB_TOKEN (the job's own token) lifts GitHub's 60-an-hour limit on the refresh's commits lookups (403 on 4 Nov 2026).
-# Schedule (AB, 10 Nov 2026): day D's ADR must be published by 06:00 IST on D+1. ExchangesDash's files for D land
-# ~01:00-03:30 IST on D+1 (19:47 IST was before them, and GitHub started that run 5-8 h late). Two tries, 02:00 and
-# 04:30 IST, Tue-Sat IST (= Mon-Fri UTC); a second run that finds no new day republishes the same as-of date.
-# The 'freshness' workflow checks at 06:15 IST and fails, with the cause, if any broker is behind or the Groww IR
+# Schedule (AB, 3 Dec 2026): two tries after ExchangesDash's MCX contract count for day D lands, 06:20 and 07:35 IST
+# on D+1, Tue-Sat IST (= Tue-Sat UTC). MCX's bhavcopy only reaches the owner's mcx_commodity_daily from 05:30 IST; their
+# 00:30 UTC (06:00 IST) slot then publishes the count, else their MCX-only 01:45 UTC (07:15 IST) slot does. The earlier
+# 02:00 / 04:30 IST runs (10 Nov) always ran before it, so every run stayed a day behind (1 Dec on 3 Dec). A run that
+# finds no new day republishes the same as-of date. Friday's count comes with the owner's Saturday 00:30 UTC MCX slot,
+# so the Saturday runs cover Friday. GitHub may start these late; an on-time trigger is still open (PLAN 4.1).
+# The 'freshness' workflow checks at 08:00 IST and fails, with the cause, if any broker is behind or the Groww IR
 # archive has no capture dated today.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 20 * * 1-5'    # 02:00 IST, Tue-Sat
-    - cron: '0 23 * * 1-5'     # 04:30 IST, Tue-Sat
+    - cron: '50 0 * * 2-6'     # 06:20 IST, Tue-Sat
+    - cron: '5 2 * * 2-6'      # 07:35 IST, Tue-Sat
 jobs:
   run:
     runs-on: ubuntu-latest

@@ -54,7 +54,7 @@ def test_monday_targets_friday_and_flags_missing_nse():
     assert assess(_runs("2026-11-06"), {}, NSE, dt.date(2026, 11, 9))["nse_note"] is None
 
 
-# Groww IR archive: snapshot_date is the IST date of the fetch; daily.yml captures 02:00 / 04:30 IST Tue-Sat.
+# Groww IR archive: snapshot_date is the IST date of the fetch; daily.yml captures 06:20 / 07:35 IST Tue-Sat.
 
 def test_archive_captured_today_is_ok():
     a = assess_archive("2026-11-10", TUE)

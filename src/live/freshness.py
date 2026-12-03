@@ -1,7 +1,8 @@
-"""Freshness check (06:15 IST): is every broker's latest published run as of the last trading day, and did the Groww IR
+"""Freshness check (08:00 IST): is every broker's latest published run as of the last trading day, and did the Groww IR
 archive capture the page today?
 
-1. Published runs. Target: AB wants day D's ADR published by 06:00 IST on D+1. The target day is the last date in
+1. Published runs. Target: AB wants day D's ADR published by 06:00 IST on D+1; since MCX's contract count only lands at
+06:00-07:15 IST on D+1, daily.yml runs at 06:20 and 07:35 IST and this check at 08:00 IST (3 Dec 2026). The target day is the last date in
 ExchangesDash's NSE file (the file only has trading days, so holidays and weekends need no list). Each broker's latest
 'success' live run in sb_runs is compared with it. When a broker is behind, the cause is named:
   - upstream: an input series in the lake ends before the target (e.g. MCX contracts, filled a day late), or
@@ -11,7 +12,7 @@ If the NSE file itself ends before the previous weekday, that is reported too (a
 2. Groww IR archive. groww.in/investor-relations keeps no daily history, so a day the page is not captured is lost for
 good. The archive step in daily.yml is continue-on-error and failed unnoticed 18-27 Nov 2026 (the job stayed green and
 the published runs stayed current). refresh_groww_ir.py dates each capture by the IST date of the fetch
-(snapshot_date = fetched_at in IST), and daily.yml captures at 02:00 and 04:30 IST Tue-Sat. So on day T the latest
+(snapshot_date = fetched_at in IST), and daily.yml captures at 06:20 and 07:35 IST Tue-Sat. So on day T the latest
 snapshot_date for GROWW in sb_broker_daily must be T (on a Sunday or Monday, when no daily run is scheduled, the
 Saturday before). Older, or no Groww rows at all: stale, with the last capture date in the error. When stale, the check
 also says why: it reads today's daily.yml runs from the GitHub API (GITHUB_TOKEN, actions: read) and, for each, the
@@ -89,7 +90,7 @@ def assess(runs: list[dict], ends: dict[str, str], nse_dates: list[str], today: 
 def archive_due(today: dt.date) -> dt.date:
     """The day the latest Groww IR capture should be dated on `today` (IST): today Tue-Sat, else the Saturday before."""
     d = today
-    while d.weekday() not in (1, 2, 3, 4, 5):      # daily.yml captures Tue-Sat IST (Mon-Fri UTC crons)
+    while d.weekday() not in (1, 2, 3, 4, 5):      # daily.yml captures Tue-Sat IST (Tue-Sat UTC crons)
         d -= dt.timedelta(days=1)
     return d
 
