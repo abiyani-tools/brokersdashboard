@@ -1,0 +1,1198 @@
+[
+ {
+  "panel": "aic",
+  "chart_key": "m1_backtest",
+  "payload": {
+   "rows": [
+    {
+     "bill_fy": "FY25",
+     "avg_holders": 29.1691923875,
+     "share": 0.743976590961,
+     "k_prev": 1.0413676931,
+     "pred_folios": 22.5989247426,
+     "actual_folios": 22.76,
+     "folio_error": -0.00707712027021,
+     "pred_aic_folio_part": 248.588172169,
+     "residual_prev": 40.5,
+     "pred_aic": 289.088172169,
+     "reported_aic": 326,
+     "aic_error": -0.113226465739,
+     "variant_a_pred": 21.7465302923,
+     "variant_a_error": -0.0445285460327
+    },
+    {
+     "bill_fy": "FY26",
+     "avg_holders": 39.41368155,
+     "share": 0.784301342526,
+     "k_prev": 1.04879010683,
+     "pred_folios": 32.4204130575,
+     "actual_folios": 33.26,
+     "folio_error": -0.0252431431904,
+     "pred_aic_folio_part": 356.624543632,
+     "residual_prev": 75.64,
+     "pred_aic": 432.264543632,
+     "reported_aic": 456,
+     "aic_error": -0.0520514394027,
+     "variant_a_pred": 30.7535217349,
+     "variant_a_error": -0.0753601402621,
+     "variant_b_pred": 32.1229313431,
+     "variant_b_error": -0.0341872717041
+    },
+    {
+     "bill_fy": "FY27",
+     "avg_holders": 43.723095325,
+     "share": 0.798677361768,
+     "k_prev": 1.07595047883,
+     "pred_folios": 37.5728862394,
+     "actual_folios": 38.73,
+     "folio_error": -0.0298764203608,
+     "pred_aic_folio_part": 413.301748634,
+     "residual_prev": 90.14,
+     "pred_aic": 503.441748634,
+     "reported_aic": 514,
+     "aic_error": -0.0205413450707,
+     "variant_a_pred": 36.8965824384,
+     "variant_a_error": -0.0473384343306,
+     "variant_b_pred": 39.6771140661,
+     "variant_b_error": 0.0244542748805
+    }
+   ],
+   "mae_folios": 0.0207322279405,
+   "mae_aic": 0.0619397500707,
+   "note": "k held at the last calibration (variant c)",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "6_Method2 rows 27-39 and 44-49",
+    "1_Inputs C6:C9 (billed folios), F14:F17 (reported AIC), F21:F24 (residual)",
+    "data/extracted/cdsl_input_confirmations.json (billed_folios facts, CDSL concalls)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_trended_k",
+  "payload": {
+   "rows": [
+    {
+     "bill_fy": "FY26",
+     "pred_folios": 32.6514915905,
+     "actual_folios": 33.26,
+     "error": -0.018295502391
+    },
+    {
+     "bill_fy": "FY27",
+     "pred_folios": 38.5459060656,
+     "actual_folios": 38.73,
+     "error": -0.00475326450702
+    }
+   ],
+   "rule": "pred = avg holders x share x k(t-1) x (k(t-1) / k(t-2))",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "9_PL_Model!A71 (quotes -1.8% and -0.5%)",
+    "6_Method2 rows 13, 18-21"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_regression",
+  "payload": {
+   "points": [
+    {
+     "date": "2022-03-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.301945599611,
+     "y_holder_growth_qoq": 0.102915513024
+    },
+    {
+     "date": "2022-06-30",
+     "x_nifty500_trailing_return_to_prior_qe": 0.209587695006,
+     "y_holder_growth_qoq": 0.0645526628132
+    },
+    {
+     "date": "2022-09-30",
+     "x_nifty500_trailing_return_to_prior_qe": -0.00638287607943,
+     "y_holder_growth_qoq": 0.0218459886539
+    },
+    {
+     "date": "2022-12-31",
+     "x_nifty500_trailing_return_to_prior_qe": -0.0148345972304,
+     "y_holder_growth_qoq": 0.00973479353445
+    },
+    {
+     "date": "2023-03-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.0301843133594,
+     "y_holder_growth_qoq": 0.0142056032895
+    },
+    {
+     "date": "2023-06-30",
+     "x_nifty500_trailing_return_to_prior_qe": -0.0226023028635,
+     "y_holder_growth_qoq": -0.00432822891266
+    },
+    {
+     "date": "2023-09-30",
+     "x_nifty500_trailing_return_to_prior_qe": 0.227259655426,
+     "y_holder_growth_qoq": 0.0685076443765
+    },
+    {
+     "date": "2023-12-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.166106403855,
+     "y_holder_growth_qoq": 0.056266691897
+    },
+    {
+     "date": "2024-03-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.257643772837,
+     "y_holder_growth_qoq": 0.119687484184
+    },
+    {
+     "date": "2024-06-30",
+     "x_nifty500_trailing_return_to_prior_qe": 0.391355866423,
+     "y_holder_growth_qoq": 0.0697855604736
+    },
+    {
+     "date": "2024-09-30",
+     "x_nifty500_trailing_return_to_prior_qe": 0.373079732197,
+     "y_holder_growth_qoq": 0.10343573058
+    },
+    {
+     "date": "2024-12-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.402056370933,
+     "y_holder_growth_qoq": 0.0535443880255
+    },
+    {
+     "date": "2025-03-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.151640704817,
+     "y_holder_growth_qoq": 0.024694726963
+    },
+    {
+     "date": "2025-06-30",
+     "x_nifty500_trailing_return_to_prior_qe": 0.0535370017008,
+     "y_holder_growth_qoq": -0.000966279044243
+    },
+    {
+     "date": "2025-09-30",
+     "x_nifty500_trailing_return_to_prior_qe": 0.0468756233461,
+     "y_holder_growth_qoq": 0.00694884397123
+    },
+    {
+     "date": "2025-12-31",
+     "x_nifty500_trailing_return_to_prior_qe": -0.0623257387029,
+     "y_holder_growth_qoq": 0.0126978994769
+    },
+    {
+     "date": "2026-03-31",
+     "x_nifty500_trailing_return_to_prior_qe": 0.0668658437391,
+     "y_holder_growth_qoq": -0.00347187675454
+    },
+    {
+     "date": "2026-06-30",
+     "x_nifty500_trailing_return_to_prior_qe": -0.0380279809087,
+     "y_holder_growth_qoq": 0.0350966037016
+    },
+    {
+     "date": "2026-09-30",
+     "x_nifty500_trailing_return_to_prior_qe": -0.026317683722,
+     "y_holder_growth_qoq": -0.000952535579463
+    }
+   ],
+   "a": 0.0128896407149,
+   "b": 0.203097947634,
+   "r2": 0.647165075016,
+   "n": 19,
+   "x_label": "Nifty 500 return over the 4 quarters to the prior quarter-end",
+   "y_label": "Holder growth, quarter on quarter (market-wide, quarter-end holders)",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "9a_PL_Drivers B7:B9",
+    "8a_Mkt_Data rows 8-50 (AP, AQ)",
+    "4_Market_Folios G (shareholder_db_master.xlsx, cleaned)",
+    "data/extracted/cdsl_market_series.json (nifty500_close, niftyindices.com)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_correlations",
+  "payload": {
+   "rows": [
+    {
+     "label": "Correlation: organic holder growth vs Nifty 500 return in the SAME quarter",
+     "value": 0.0238205711147,
+     "cell": "8_Mkt_Summary!B5",
+     "where": "8b row 5"
+    },
+    {
+     "label": "Correlation: organic holder growth vs Nifty 500 return over the 4 quarters to the PRIOR quarter-end",
+     "value": 0.57281121229,
+     "cell": "8_Mkt_Summary!B6",
+     "where": "8b row 10"
+    },
+    {
+     "label": "same, excluding the COVID boom (Mar-20 to Dec-21)",
+     "value": 0.707098986031,
+     "cell": "8_Mkt_Summary!B7",
+     "where": "8b row 15"
+    },
+    {
+     "label": "same, Mar-22 onward",
+     "value": 0.823919944931,
+     "cell": "8_Mkt_Summary!B8",
+     "where": "8b row 16"
+    }
+   ],
+   "note": "cached workbook values: evidence only, not model inputs",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "8_Mkt_Summary B5:B8 (cached values)",
+    "8b_Mkt_Results rows 5, 10, 15, 16"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_k_by_year",
+  "payload": {
+   "rows": [
+    {
+     "avg_fy": "FY23",
+     "avg_holders_cr": 26.1558622875,
+     "billed_folios_cr": 19.5,
+     "m": 0.745530764219,
+     "share": 0.715915011725,
+     "k": 1.0413676931
+    },
+    {
+     "avg_fy": "FY24",
+     "avg_holders_cr": 29.1691923875,
+     "billed_folios_cr": 22.76,
+     "m": 0.780275288313,
+     "share": 0.743976590961,
+     "k": 1.04879010683
+    },
+    {
+     "avg_fy": "FY25",
+     "avg_holders_cr": 39.41368155,
+     "billed_folios_cr": 33.26,
+     "m": 0.843869405039,
+     "share": 0.784301342526,
+     "k": 1.07595047883
+    },
+    {
+     "avg_fy": "FY26",
+     "avg_holders_cr": 43.723095325,
+     "billed_folios_cr": 38.73,
+     "m": 0.885801879124,
+     "share": 0.798677361768,
+     "k": 1.10908599833
+    },
+    {
+     "avg_fy": "FY27",
+     "avg_holders_cr": 45.1913432,
+     "billed_folios_cr": null,
+     "m": null,
+     "share": 0.803155299306,
+     "k": null
+    }
+   ],
+   "k_growth_last": 0.0307965098343,
+   "note": "FY27 holds only the to-date average and share (bill not yet raised)",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "6_Method2 rows 13, 18-21",
+    "5_CDSL_Share C62:C66"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_nowcast_fy28",
+  "payload": {
+   "folios": 40.2550158191,
+   "aic": 530.77517401,
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "7_FY28_Estimate B5:B8",
+    "6_Method2!G13"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m2_backtest",
+  "payload": {
+   "bases": {
+    "monthly": {
+     "backtest": [
+      {
+       "rule": "a_last",
+       "bill_fy": "FY25",
+       "k": 2.66302492318,
+       "avg": 970.328373333,
+       "folios": 25.8400864186,
+       "actual_folios": 22.76,
+       "folio_error": 0.13532892876,
+       "aic": 324.740950604,
+       "reported_aic": 326.0,
+       "aic_error": -0.00386211471073
+      },
+      {
+       "rule": "a_last",
+       "bill_fy": "FY26",
+       "k": 2.34559769924,
+       "avg": 1359.13771667,
+       "folios": 31.8799030117,
+       "actual_folios": 33.26,
+       "folio_error": -0.0414941968832,
+       "aic": 426.318933128,
+       "reported_aic": 456.0,
+       "aic_error": -0.0650900589291
+      },
+      {
+       "rule": "a_last",
+       "bill_fy": "FY27",
+       "k": 2.4471397999,
+       "avg": 1658.82775875,
+       "folios": 40.5938342962,
+       "actual_folios": 38.73,
+       "folio_error": 0.0481237876622,
+       "aic": 536.672177258,
+       "reported_aic": 514.0,
+       "aic_error": 0.0441092942758
+      },
+      {
+       "rule": "b_mean",
+       "bill_fy": "FY26",
+       "k": 2.50431131121,
+       "avg": 1359.13771667,
+       "folios": 34.0370395734,
+       "actual_folios": 33.26,
+       "folio_error": 0.0233625848897,
+       "aic": 450.047435308,
+       "reported_aic": 456.0,
+       "aic_error": -0.0130538699391
+      },
+      {
+       "rule": "b_mean",
+       "bill_fy": "FY27",
+       "k": 2.48525414077,
+       "avg": 1658.82775875,
+       "folios": 41.2260855627,
+       "actual_folios": 38.73,
+       "folio_error": 0.0644483749717,
+       "aic": 543.626941189,
+       "reported_aic": 514.0,
+       "aic_error": 0.0576399634031
+      },
+      {
+       "rule": "c_trend",
+       "bill_fy": "FY26",
+       "k": 2.0281704753,
+       "avg": 1359.13771667,
+       "folios": 27.5656298881,
+       "actual_folios": 33.26,
+       "folio_error": -0.171207760429,
+       "aic": 378.861928769,
+       "reported_aic": 456.0,
+       "aic_error": -0.169162436909
+      },
+      {
+       "rule": "c_trend",
+       "bill_fy": "FY27",
+       "k": 2.54868190056,
+       "avg": 1658.82775875,
+       "folios": 42.2782428487,
+       "actual_folios": 38.73,
+       "folio_error": 0.0916148424654,
+       "aic": 555.200671336,
+       "reported_aic": 514.0,
+       "aic_error": 0.0801569481236
+      }
+     ],
+     "avg_accounts_lakh": {
+      "FY23": 732.25,
+      "FY24": 970.328373333,
+      "FY25": 1359.13771667,
+      "FY26": 1658.82775875
+     },
+     "k_folios_per_account": {
+      "FY23": 2.66302492318,
+      "FY24": 2.34559769924,
+      "FY25": 2.4471397999,
+      "FY26": 2.33478128128
+     }
+    },
+    "quarter_end": {
+     "backtest": [
+      {
+       "rule": "a_last",
+       "bill_fy": "FY25",
+       "k": 2.57595772787,
+       "avg": 1011.802945,
+       "folios": 26.0636161526,
+       "actual_folios": 22.76,
+       "folio_error": 0.145150094577,
+       "aic": 327.199777678,
+       "reported_aic": 326.0,
+       "aic_error": 0.0036802996268
+      },
+      {
+       "rule": "a_last",
+       "bill_fy": "FY26",
+       "k": 2.24944986694,
+       "avg": 1405.87849,
+       "folios": 31.6245318226,
+       "actual_folios": 33.26,
+       "folio_error": -0.0491722242139,
+       "aic": 423.509850049,
+       "reported_aic": 456.0,
+       "aic_error": -0.0712503288397
+      },
+      {
+       "rule": "a_last",
+       "bill_fy": "FY27",
+       "k": 2.36578055903,
+       "avg": 1691.730185,
+       "folios": 40.022623828,
+       "actual_folios": 38.73,
+       "folio_error": 0.0333752602109,
+       "aic": 530.388862108,
+       "reported_aic": 514.0,
+       "aic_error": 0.0318849457347
+      },
+      {
+       "rule": "b_mean",
+       "bill_fy": "FY26",
+       "k": 2.41270379741,
+       "avg": 1405.87849,
+       "folios": 33.9196837152,
+       "actual_folios": 33.26,
+       "folio_error": 0.0198341465771,
+       "aic": 448.756520867,
+       "reported_aic": 456.0,
+       "aic_error": -0.0158848226608
+      },
+      {
+       "rule": "b_mean",
+       "bill_fy": "FY27",
+       "k": 2.39706271795,
+       "avg": 1691.730185,
+       "folios": 40.5518335529,
+       "actual_folios": 38.73,
+       "folio_error": 0.0470393377976,
+       "aic": 536.210169082,
+       "reported_aic": 514.0,
+       "aic_error": 0.0432104456847
+      },
+      {
+       "rule": "c_trend",
+       "bill_fy": "FY26",
+       "k": 1.92294200601,
+       "avg": 1405.87849,
+       "folios": 27.0342280376,
+       "actual_folios": 33.26,
+       "folio_error": -0.187184965796,
+       "aic": 373.016508414,
+       "reported_aic": 456.0,
+       "aic_error": -0.181981341197
+      },
+      {
+       "rule": "c_trend",
+       "bill_fy": "FY27",
+       "k": 2.48211125112,
+       "avg": 1691.730185,
+       "folios": 41.9906252605,
+       "actual_folios": 38.73,
+       "folio_error": 0.084188620203,
+       "aic": 552.036877865,
+       "reported_aic": 514.0,
+       "aic_error": 0.0740017079087
+      }
+     ],
+     "avg_accounts_lakh": {
+      "FY23": 757.0,
+      "FY24": 1011.802945,
+      "FY25": 1405.87849,
+      "FY26": 1691.730185
+     },
+     "k_folios_per_account": {
+      "FY23": 2.57595772787,
+      "FY24": 2.24944986694,
+      "FY25": 2.36578055903,
+      "FY26": 2.28937216723
+     }
+    }
+   },
+   "note": "monthly basis = 12-interval average; quarter_end basis = mean of Jun, Sep, Dec, Mar",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_market_series.json (cdsl_bo_lakh monthly, SEBI bulletin and cdslindia.com)",
+    "1_Inputs billed folios and reported AIC",
+    "AIC_method1_backtest.csv (workbook naming)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m2_k_by_year",
+  "payload": {
+   "rows": [
+    {
+     "avg_fy": "FY23",
+     "k_monthly": 2.66302492318,
+     "k_quarter_end": 2.57595772787
+    },
+    {
+     "avg_fy": "FY24",
+     "k_monthly": 2.34559769924,
+     "k_quarter_end": 2.24944986694
+    },
+    {
+     "avg_fy": "FY25",
+     "k_monthly": 2.4471397999,
+     "k_quarter_end": 2.36578055903
+    },
+    {
+     "avg_fy": "FY26",
+     "k_monthly": 2.33478128128,
+     "k_quarter_end": 2.28937216723
+    }
+   ],
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_market_series.json (cdsl_bo_lakh)",
+    "1_Inputs billed folios"
+   ]
+  }
+ },
+ {
+  "panel": "ipo",
+  "chart_key": "ipo_calibration",
+  "payload": {
+   "rows": [
+    {
+     "quarter": "Q1FY24",
+     "main_board_ipos": 4,
+     "bo_lakh": 882,
+     "revenue": 10,
+     "demerger": 0,
+     "revenue_ex_demerger": 10,
+     "ipos_x_accounts": 3.528,
+     "fitted": 12.7972057898,
+     "actual": 10
+    },
+    {
+     "quarter": "Q2FY24",
+     "main_board_ipos": 23,
+     "bo_lakh": 962,
+     "revenue": 26,
+     "demerger": 3.1990832115,
+     "revenue_ex_demerger": 22.8009167885,
+     "ipos_x_accounts": 22.126,
+     "fitted": 26.6850184082,
+     "actual": 22.8009167885
+    },
+    {
+     "quarter": "Q3FY24",
+     "main_board_ipos": 28,
+     "bo_lakh": 1047,
+     "revenue": 31,
+     "demerger": 0,
+     "revenue_ex_demerger": 31,
+     "ipos_x_accounts": 29.316,
+     "fitted": 32.0540566234,
+     "actual": 31
+    },
+    {
+     "quarter": "Q4FY24",
+     "main_board_ipos": 21,
+     "bo_lakh": 1156,
+     "revenue": 26,
+     "demerger": 0,
+     "revenue_ex_demerger": 26,
+     "ipos_x_accounts": 24.276,
+     "fitted": 28.2905027145,
+     "actual": 26
+    },
+    {
+     "quarter": "Q1FY25",
+     "main_board_ipos": 13,
+     "bo_lakh": 1255,
+     "revenue": 26,
+     "demerger": 0,
+     "revenue_ex_demerger": 26,
+     "ipos_x_accounts": 16.315,
+     "fitted": 22.3457303597,
+     "actual": 26
+    },
+    {
+     "quarter": "Q2FY25",
+     "main_board_ipos": 26,
+     "bo_lakh": 1373,
+     "revenue": 52,
+     "demerger": 0,
+     "revenue_ex_demerger": 52,
+     "ipos_x_accounts": 35.698,
+     "fitted": 36.8197314341,
+     "actual": 52
+    },
+    {
+     "quarter": "Q3FY25",
+     "main_board_ipos": 30,
+     "bo_lakh": 1465,
+     "revenue": 58,
+     "demerger": 0,
+     "revenue_ex_demerger": 58,
+     "ipos_x_accounts": 43.95,
+     "fitted": 42.9818042229,
+     "actual": 58
+    },
+    {
+     "quarter": "Q4FY25",
+     "main_board_ipos": 10,
+     "bo_lakh": 1529,
+     "revenue": 25,
+     "demerger": 2.06710649479,
+     "revenue_ex_demerger": 22.9328935052,
+     "ipos_x_accounts": 15.29,
+     "fitted": 21.5803250509,
+     "actual": 22.9328935052
+    },
+    {
+     "quarter": "Q1FY26",
+     "main_board_ipos": 9,
+     "bo_lakh": 1586,
+     "revenue": 21,
+     "demerger": 0,
+     "revenue_ex_demerger": 21,
+     "ipos_x_accounts": 14.274,
+     "fitted": 20.821640374,
+     "actual": 21
+    },
+    {
+     "quarter": "Q2FY26",
+     "main_board_ipos": 46,
+     "bo_lakh": 1651,
+     "revenue": 62,
+     "demerger": 0,
+     "revenue_ex_demerger": 62,
+     "ipos_x_accounts": 75.946,
+     "fitted": 66.8743976489,
+     "actual": 62
+    },
+    {
+     "quarter": "Q3FY26",
+     "main_board_ipos": 39,
+     "bo_lakh": 1727,
+     "revenue": 59,
+     "demerger": 4.90181260379,
+     "revenue_ex_demerger": 54.0981873962,
+     "ipos_x_accounts": 67.353,
+     "fitted": 60.4576875818,
+     "actual": 54.0981873962
+    },
+    {
+     "quarter": "Q4FY26",
+     "main_board_ipos": 15,
+     "bo_lakh": 1801,
+     "revenue": 17,
+     "demerger": 0,
+     "revenue_ex_demerger": 17,
+     "ipos_x_accounts": 27.015,
+     "fitted": 30.3358150471,
+     "actual": 17
+    },
+    {
+     "quarter": "Q1FY27",
+     "main_board_ipos": 8,
+     "bo_lakh": 1859,
+     "revenue": 27,
+     "demerger": 7.15579084838,
+     "revenue_ex_demerger": 19.8442091516,
+     "ipos_x_accounts": 14.872,
+     "fitted": 21.2681890323,
+     "actual": 19.8442091516
+    },
+    {
+     "quarter": "Q2FY27",
+     "main_board_ipos": 63,
+     "bo_lakh": 1934,
+     "revenue": 102,
+     "demerger": 0.217468754082,
+     "revenue_ex_demerger": 101.782531246,
+     "ipos_x_accounts": 121.842,
+     "fitted": 101.1466338,
+     "actual": 101.782531246
+    }
+   ],
+   "intercept": 10.1627180537,
+   "slope": 0.746736886673,
+   "rsq": 0.908415030197,
+   "steyx": 7.87902692951,
+   "n": 14,
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "10_IPO_CA rows 48-61 and C63:C67",
+    "data/extracted/cdsl_market_series.json (ipo_mainboard_count, SEBI bulletin)"
+   ]
+  }
+ },
+ {
+  "panel": "online",
+  "chart_key": "online_calibration",
+  "payload": {
+   "rows": [
+    {
+     "quarter": "Q2FY25",
+     "accounts": 1754.37476,
+     "net_new": 131.43073,
+     "online_income": 74,
+     "fitted": 73.9643870925,
+     "actual": 74
+    },
+    {
+     "quarter": "Q3FY25",
+     "accounts": 1853.03315,
+     "net_new": 98.65839,
+     "online_income": 56,
+     "fitted": 56.3716740153,
+     "actual": 56
+    },
+    {
+     "quarter": "Q4FY25",
+     "accounts": 1924.36605,
+     "net_new": 71.3329,
+     "online_income": 42,
+     "fitted": 41.7029166038,
+     "actual": 42
+    },
+    {
+     "quarter": "Q1FY26",
+     "accounts": 1991.41448,
+     "net_new": 67.04843,
+     "online_income": 36,
+     "fitted": 39.4029449998,
+     "actual": 36
+    },
+    {
+     "quarter": "Q2FY26",
+     "accounts": 2070.59626,
+     "net_new": 79.18178,
+     "online_income": 46,
+     "fitted": 45.9163201575,
+     "actual": 46
+    },
+    {
+     "quarter": "Q3FY26",
+     "accounts": 2159.31288,
+     "net_new": 88.71662,
+     "online_income": 49,
+     "fitted": 51.03477384,
+     "actual": 49
+    },
+    {
+     "quarter": "Q4FY26",
+     "accounts": 2245.13336,
+     "net_new": 85.82048,
+     "online_income": 49,
+     "fitted": 49.4800798495,
+     "actual": 49
+    },
+    {
+     "quarter": "Q1FY27",
+     "accounts": 2315.46418,
+     "net_new": 70.33082,
+     "online_income": 45,
+     "fitted": 41.1649841303,
+     "actual": 45
+    },
+    {
+     "quarter": "Q2FY27",
+     "accounts": 2405.90792,
+     "net_new": 90.44374,
+     "online_income": 54,
+     "fitted": 51.9619193112,
+     "actual": 54
+    }
+   ],
+   "intercept": 3.41028194096,
+   "slope": 0.536815896492,
+   "rsq": 0.962351461426,
+   "steyx": 2.237556264,
+   "n": 9,
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "11_Online_Data rows 34-42 and C44:C47",
+    "data/extracted/cdsl_market_series.json (cdsl_bo_lakh, nsdl_accounts_lakh)"
+   ]
+  }
+ },
+ {
+  "panel": "txn",
+  "chart_key": "txn_calibration",
+  "payload": {
+   "rows": [
+    {
+     "quarter": "Q3FY25",
+     "charges": 59,
+     "debits": 168.571428571,
+     "accounts_mn": 146.5,
+     "debits_per_account": 1.1506582155,
+     "yoy": null
+    },
+    {
+     "quarter": "Q4FY25",
+     "charges": 49,
+     "debits": 140.0,
+     "accounts_mn": 152.9,
+     "debits_per_account": 0.915631131458,
+     "yoy": null
+    },
+    {
+     "quarter": "Q1FY26",
+     "charges": 62,
+     "debits": 177.142857143,
+     "accounts_mn": 158.6,
+     "debits_per_account": 1.11691587101,
+     "yoy": null
+    },
+    {
+     "quarter": "Q2FY26",
+     "charges": 59,
+     "debits": 168.571428571,
+     "accounts_mn": 165.1,
+     "debits_per_account": 1.02102621788,
+     "yoy": null
+    },
+    {
+     "quarter": "Q3FY26",
+     "charges": 60,
+     "debits": 171.428571429,
+     "accounts_mn": 172.7,
+     "debits_per_account": 0.992637935313,
+     "yoy": -0.137330336726
+    },
+    {
+     "quarter": "Q4FY26",
+     "charges": 59,
+     "debits": 168.571428571,
+     "accounts_mn": 180.1,
+     "debits_per_account": 0.935987943206,
+     "yoy": 0.0222325465444
+    },
+    {
+     "quarter": "Q1FY27",
+     "charges": 66,
+     "debits": 188.571428571,
+     "accounts_mn": 185.9,
+     "debits_per_account": 1.01437024514,
+     "yoy": -0.0918114143921
+    },
+    {
+     "quarter": "Q2FY27",
+     "charges": 68,
+     "debits": 194.285714286,
+     "accounts_mn": 193.4,
+     "debits_per_account": 1.00457970158,
+     "yoy": -0.016107829562
+    }
+   ],
+   "rs_per_debit": 3.5,
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "12_Txn_Charges rows 26-33",
+    "9_PL_Model rows 24 and 62 (actual quarters)"
+   ]
+  }
+ },
+ {
+  "panel": "costs",
+  "chart_key": "costs_v2",
+  "payload": {
+   "levers": {
+    "sebi_pct_aic": 0.02,
+    "dp_pct_aic": 0.052,
+    "ipf_ratio": 0.046,
+    "kyc_pct_online": 0.175,
+    "evoting_cost_pct": 0.22,
+    "ecas_cost_pct": 0.16,
+    "sms_rs_per_account": 0.68,
+    "esign_cr_year": 14.5,
+    "csr_pct": 0.02,
+    "impairment_pct_oprev": 0.015,
+    "capex_cr_year": 120.0,
+    "associate_profit_year": 0.0,
+    "g_employee": 0.1625,
+    "g_employee_basis": {
+     "last_two_quarters": [
+      "Q1FY27",
+      "Q2FY27"
+     ],
+     "same_quarters_year_before": [
+      "Q1FY26",
+      "Q2FY26"
+     ]
+    },
+    "it_growth": {
+     "H2FY27": 0.369863013699,
+     "FY28": 0.319863013699,
+     "FY29": 0.269863013699,
+     "FY30": 0.219863013699
+    },
+    "admin_growth": {
+     "H2FY27": 0.108333333333,
+     "FY28": 0.108333333333,
+     "FY29": 0.108333333333,
+     "FY30": 0.108333333333
+    },
+    "fixed_fy26": 79.2166,
+    "residual_year": 0.1777,
+    "dep_fy26": 66.1936,
+    "capex_fy26": 120.6992,
+    "dep_delta": 0.224287522153,
+    "fixed_phasing_by_quarter_no": {
+     "1": 0.223529411765,
+     "2": 0.247058823529,
+     "3": 0.254901960784,
+     "4": 0.274509803922
+    },
+    "pbt_hist": {
+     "FY21": 259.5234,
+     "FY22": 409.9592,
+     "FY23": 369.5777,
+     "FY24": 557.0947,
+     "FY25": 692.2625,
+     "FY26": 613.089
+    }
+   },
+   "ipf_ratio_by_year": [
+    {
+     "fy": "FY21",
+     "ipf": 8.23,
+     "pbt": 259.5234,
+     "other_income": 56.917,
+     "ratio": 0.0406206319248,
+     "standalone_ratio": 0.0500000607534
+    },
+    {
+     "fy": "FY22",
+     "ipf": 13.601,
+     "pbt": 409.9592,
+     "other_income": 54.5688,
+     "ratio": 0.0382705891887,
+     "standalone_ratio": 0.0500001654296
+    },
+    {
+     "fy": "FY23",
+     "ipf": 12.5511,
+     "pbt": 369.5777,
+     "other_income": 65.8483,
+     "ratio": 0.0413232963289,
+     "standalone_ratio": 0.0500001991865
+    },
+    {
+     "fy": "FY24",
+     "ipf": 18.5431,
+     "pbt": 557.0947,
+     "other_income": 95.0473,
+     "ratio": 0.0401324626002,
+     "standalone_ratio": 0.0500001348214
+    },
+    {
+     "fy": "FY25",
+     "ipf": 25.9411,
+     "pbt": 692.2625,
+     "other_income": 116.9787,
+     "ratio": 0.0450927003333,
+     "standalone_ratio": 0.0567434822134
+    },
+    {
+     "fy": "FY26",
+     "ipf": 23.7528,
+     "pbt": 613.089,
+     "other_income": 93.5766,
+     "ratio": 0.0457213340817,
+     "standalone_ratio": 0.0507429711111
+    }
+   ],
+   "capex_consolidated": {
+    "FY21": 18.0785,
+    "FY22": 25.239,
+    "FY23": 205.5892,
+    "FY24": 73.4554,
+    "FY25": 155.7533,
+    "FY26": 120.6992
+   },
+   "capex_standalone": {
+    "FY21": 15.994,
+    "FY22": 23.0802,
+    "FY23": 192.9292,
+    "FY24": 65.5256,
+    "FY25": 74.5598,
+    "FY26": 91.3237
+   },
+   "depreciation_fit": {
+    "rows": [
+     {
+      "fy": "FY24",
+      "dep": 27.2337,
+      "dep_prev": 19.4804,
+      "capex_prev_ex_bldg": 32.611,
+      "capex_ex_bldg": 73.4554,
+      "bracket": 33.5528,
+      "delta": 0.231077585179,
+      "dep_pred": 27.0058743733,
+      "diff": -0.227825626695
+     },
+     {
+      "fy": "FY25",
+      "dep": 48.9843,
+      "dep_prev": 27.2337,
+      "capex_prev_ex_bldg": 73.4554,
+      "capex_ex_bldg": 155.7533,
+      "bracket": 87.37065,
+      "delta": 0.248946299472,
+      "dep_pred": 46.8298465974,
+      "diff": -2.15445340258
+     },
+     {
+      "fy": "FY26",
+      "dep": 66.1936,
+      "dep_prev": 48.9843,
+      "capex_prev_ex_bldg": 155.7533,
+      "capex_ex_bldg": 120.6992,
+      "bracket": 89.24195,
+      "delta": 0.192838681808,
+      "dep_pred": 69.0001558376,
+      "diff": 2.80655583763
+     }
+    ],
+    "delta": 0.224287522153
+   },
+   "csr_basis": [
+    {
+     "basis": "consolidated PBT before associate",
+     "fy": "FY24",
+     "preceding": [
+      "FY21",
+      "FY22",
+      "FY23"
+     ],
+     "avg": 346.353433333,
+     "csr_2pct": 6.92706866667,
+     "spent": 7.0008,
+     "required": null
+    },
+    {
+     "basis": "consolidated PBT before associate",
+     "fy": "FY25",
+     "preceding": [
+      "FY22",
+      "FY23",
+      "FY24"
+     ],
+     "avg": 445.543866667,
+     "csr_2pct": 8.91087733333,
+     "spent": 8.8653,
+     "required": 8.6042
+    },
+    {
+     "basis": "consolidated PBT before associate",
+     "fy": "FY26",
+     "preceding": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "avg": 539.644966667,
+     "csr_2pct": 10.7928993333,
+     "spent": 10.4295,
+     "required": 10.2614
+    },
+    {
+     "basis": "standalone PBT",
+     "fy": "FY24",
+     "preceding": [
+      "FY21",
+      "FY22",
+      "FY23"
+     ],
+     "avg": 296.067133333,
+     "csr_2pct": 5.92134266667,
+     "spent": 7.0008,
+     "required": null
+    },
+    {
+     "basis": "standalone PBT",
+     "fy": "FY25",
+     "preceding": [
+      "FY22",
+      "FY23",
+      "FY24"
+     ],
+     "avg": 384.876566667,
+     "csr_2pct": 7.69753133333,
+     "spent": 8.8653,
+     "required": 8.6042
+    },
+    {
+     "basis": "standalone PBT",
+     "fy": "FY26",
+     "preceding": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "avg": 470.271933333,
+     "csr_2pct": 9.40543866667,
+     "spent": 10.4295,
+     "required": 10.2614
+    }
+   ],
+   "ar_components": {
+    "FY25": {
+     "employee": 121.9256,
+     "it": 113.1596,
+     "sebi_fee": 6.6265,
+     "ipf": 25.9411,
+     "dp_incentive": 17.0472,
+     "fixed": 73.2038,
+     "kyc": 37.1404,
+     "evoting_cost": 7.9045,
+     "ecas_cost": 9.5306,
+     "sms": 17.1783,
+     "esign": 9.7599,
+     "csr": 8.8653,
+     "depreciation": 48.9843,
+     "impairment": 9.6314,
+     "residual": 0.1115,
+     "associate": 2.6375
+    },
+    "FY26": {
+     "employee": 156.5354,
+     "it": 162.2206,
+     "sebi_fee": 9.0494,
+     "ipf": 23.7528,
+     "dp_incentive": 23.7423,
+     "fixed": 79.2166,
+     "kyc": 31.4366,
+     "evoting_cost": 8.2563,
+     "ecas_cost": 7.9742,
+     "sms": 11.3468,
+     "esign": 14.5379,
+     "csr": 10.4295,
+     "depreciation": 66.1936,
+     "impairment": 20.5408,
+     "residual": 0.1777,
+     "associate": -4.1035
+    }
+   },
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26 notes, pages in each fact)",
+    "data/extracted/cdsl_pl_history.json (deck quarterly lines, AR annual P&L)",
+    "out/checks/cdsl_cost_evidence_audit.md section 1c (cash-flow capex lines and pages)",
+    "docs/CDSL_DASHBOARD_SPEC.md section 3.5 (Tusk defaults) and section 9 (AB D1-D4)"
+   ]
+  }
+ }
+]

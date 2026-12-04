@@ -32,12 +32,15 @@ BROKER_SELECTIONS = {
     'ANGELONE': PARITY_SELECTIONS,
     'GROWW': {'default': ('FY 2027', 'Q3 FY 2027', 'FY 2027 October')},
 }
-SEGMENT_PANELS = ('F&O', 'Cash', 'Commodities', 'MTF', 'MTF (net)')
+SEGMENT_PANELS = ('F&O', 'Cash', 'Commodities', 'MTF', 'MTF (net)', 'Transaction charges')
 PANELS = ('Consolidated', 'Broking', 'MTF', 'F&O', 'Cash', 'Commodities')
 
 
 def panels_of(segs):
-    """The panels to show: the six workbook panels, plus 'MTF (net)' under switch g."""
+    """The panels to show: the six workbook panels, plus 'MTF (net)' under switch g. A non-broker (CDSL: one
+    'Transaction charges' segment, no F&O) shows its own segments only."""
+    if 'F&O' not in segs:
+        return tuple(segs)
     return PANELS + (('MTF (net)',) if 'MTF (net)' in segs else ())
 
 

@@ -200,3 +200,41 @@ def summary_rows(run_id, stats, as_of):
 def period_summary_rows(run_id, rows, broker=BROKER):
     """Live E3 rows (summary_periods.period_rows) for sb_summary_cells. value is NULL when note says why."""
     return [dict(run_id=run_id, broker_id=broker, **r) for r in rows]
+
+
+def cdsl_daily_rows(run_id, daily, broker='CDSL'):
+    """CDSL daily rows: segment 'txn', revenue Rs Mn / 10, orders_mn = the day's estimated demat debits (mn)."""
+    return [dict(run_id=run_id, broker_id=broker, trade_date=d, segment='txn', orders_mn=r['debits_mn'],
+                 revenue_cr=r['rev_mn'] / 10, regime=_db_regime(r['regime'])) for d, r in sorted(daily.items())]
+
+
+def cdsl_calibration_rows(run_id, calib, broker='CDSL'):
+    """sb_calibration rows for a CDSL run, per quarter (segment 'txn'): the inputs and the arithmetic of the ratio,
+    and for each reported quarter with 3 reported quarters before it, what the trailing rule would have estimated."""
+    rows = []
+
+    def add(q, param, value, regime, rule=None, src=None):
+        if value is None:
+            return
+        rows.append(dict(run_id=run_id, broker_id=broker, segment='txn', period_type='Q', period_key=q, param=param,
+                         value=float(value), regime=_db_regime(regime), rule=rule,
+                         source_periods=', '.join(src) if src else None))
+    for q, c in calib.items():
+        g = c['regime']
+        add(q, 'cash_trades_mn', c['trades_mn'], g, 'NSE + BSE cash-market trades in the quarter, mn (to the as-of date)')
+        add(q, 'share', c['share'], g, 'CDSL share of cash trades (assumption; cancels)')
+        add(q, 'cdsl_trades_mn', c['cdsl_trades_mn'], g, 'cash trades x share')
+        add(q, 'rs_per_debit', c['tariff'], g, 'CDSL charge per demat debit (assumption; cancels)')
+        if g == 'actual':
+            add(q, 'reported_cr', c['reported_mn'] / 10, g, 'CDSL transaction charges, investor presentation p.18')
+            add(q, 'debits_mn', c['debits_mn'], g, 'reported charges / Rs per debit')
+            add(q, 'trades_per_debit', c['ratio'], g, 'CDSL trades / demat debits (this quarter\'s own)')
+            if 'check_est_mn' in c:
+                add(q, 'check_estimate_cr', c['check_est_mn'] / 10, g,
+                    f"out-of-sample: CDSL trades x Rs per debit / the {len(c['check_from'])} prior reported quarters' average ratio", c['check_from'])
+                add(q, 'check_error', c['check_err'], g, 'check estimate / reported - 1', c['check_from'])
+        else:
+            add(q, 'trades_per_debit', c['ratio'], g, f"average of the last {len(c['ratio_from'])} reported quarters' ratios", c['ratio_from'])
+            add(q, 'debits_mn', c['debits_mn'], g, 'CDSL trades / trades per debit')
+            add(q, 'estimate_cr', c['est_mn'] / 10, g, 'debits x Rs per debit, to the as-of date', c['ratio_from'])
+    return rows

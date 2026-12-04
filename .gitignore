@@ -13,3 +13,4 @@ out/pat/dev/
 out/pat/*/*_pat_lines.json
 out/pat/preview/
 out/pat/*/*_valuation_lines.json
+out/prices/nse_cache/

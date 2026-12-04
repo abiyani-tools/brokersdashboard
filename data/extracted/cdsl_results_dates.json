@@ -1,0 +1,114 @@
+{
+ "broker_id": "CDSL",
+ "note": "Date = Board approval date of the quarterly results, printed in the company's own Reg 33 results filing (notes to the statement, page given; image PDFs read by local OCR, text PDFs by pdftotext). A quarter's TTM PAT counts from this date (inclusive: a close on or after it). All dates but Q3 FY23 are Saturdays, so the first close to use them is the next Monday session. Q3 FY23 was a Wednesday (1 Feb 2023, Budget day); the filing PDF was created 15:36 IST, after the 15:30 close, so strictly the first session is 2 Feb 2023 (outside the P/E series, which starts 2 May 2023).",
+ "dates": [
+  {
+   "quarter": "Q1 FY 2023",
+   "results_date": "2022-07-30",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q1FY23_Results.pdf p.11: \"The above financial results have been reviewed by the Audit Committee and approved by the Board of Directors on July 30, 2022\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q2 FY 2023",
+   "results_date": "2022-10-22",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q2FY23_Results.pdf p.14: \"approved by the Board of Directors on October 22, 2022\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q3 FY 2023",
+   "results_date": "2023-02-01",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q3FY23_Results.pdf p.6: \"approved by the Board of Directors on February 1, 2023\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q4 FY 2023",
+   "results_date": "2023-04-29",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q4FY23_Results.pdf p.6: \"approved by the Board of Directors on April 29, 2023\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q1 FY 2024",
+   "results_date": "2023-08-05",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q1FY24_Results.pdf p.6: \"approved by the Board of Directors on August 5, 2023\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q2 FY 2024",
+   "results_date": "2023-10-28",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q2FY24_Results.pdf p.6: \"approved by the Board of Directors on October 28, 2023\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q3 FY 2024",
+   "results_date": "2024-02-03",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q3FY24_Results.pdf p.6: \"approved by the Board of Directors on February 3, 2024\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q4 FY 2024",
+   "results_date": "2024-05-04",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q4FY24_Results.pdf p.6: \"approved by the Board of Directors on May 4, 2024\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q1 FY 2025",
+   "results_date": "2024-08-03",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q1FY25_Results.pdf p.5: \"approved by the Board of Directors on August 03, 2024\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q2 FY 2025",
+   "results_date": "2024-10-26",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q2FY25_Results.pdf p.4: \"approved by the Board of Directors on October 26, 2024\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q3 FY 2025",
+   "results_date": "2025-01-25",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q3FY25_ResultsWeb.pdf p.4: \"approved by the Board of Directors on January 25, 2025\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q4 FY 2025",
+   "results_date": "2025-05-03",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q4FY25_ResultsWeb.pdf p.5: \"approved by the Board of Directors on May 03, 2025\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q1 FY 2026",
+   "results_date": "2025-07-26",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q1FY26_ResultsWeb.pdf p.4: \"approved by the Board of Directors on July 26, 2025\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q2 FY 2026",
+   "results_date": "2025-11-01",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q2FY26_ResultsWeb.pdf p.4: \"approved by the Board of Directors on November 1, 2025\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q3 FY 2026",
+   "results_date": "2026-01-31",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q3FY26_ResultsWeb.pdf p.4: \"approved by the Board of Directors on January 31, 2026\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q4 FY 2026",
+   "results_date": "2026-05-02",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q4FY26_ResultsWeb.pdf p.5: \"approved by the Board of Directors on May 2, 2026\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q1 FY 2027",
+   "results_date": "2026-08-01",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q1FY27_ResultsWeb.pdf p.4: \"approved by the Board of Directors on August 01 2026 (also Date: August 01, 2026; NSE/BSE outcome of board meeting dated 01 Aug 2026 in 04 Company Filings/Exchange Filings)\"",
+   "status": "staged"
+  },
+  {
+   "quarter": "Q2 FY 2027",
+   "results_date": "2026-10-31",
+   "source_ref": "CDSL results filing data/raw/cdsl/CDSL_Q2FY27_ResultsWeb.pdf p.3: \"approved by the Board of Directors on October 31 2026\"",
+   "status": "staged"
+  }
+ ]
+}

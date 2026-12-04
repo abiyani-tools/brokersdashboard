@@ -24,6 +24,7 @@ PK_ORDER = {
     "sb_broker_daily": "broker_id,snapshot_date,metric,period_key",
     "sb_brokers": "broker_id",
     "sb_calendar": "trade_date",
+    "sb_cdsl_series": "series_key,period_date",
     "sb_calibration": "run_id,segment,period_key,param",
     "sb_daily_revenue": "run_id,trade_date,segment",
     "sb_disclosure_facts": "fact_id",
@@ -95,6 +96,19 @@ class SupabaseReader:
             if len(page) < self.page_size:
                 return rows
             start += self.page_size
+
+    def columns(self, name: str, cols: str, order: str | None = None, limit: int | None = None, **eq) -> list[dict]:
+        """Only `cols` (comma list) of the rows matching **eq, optionally `order` ("as_of.desc") and the first `limit`."""
+        params = {"select": cols}
+        if order:
+            params["order"] = order
+        if limit:
+            params["limit"] = str(limit)
+        params.update({k: f"eq.{v}" for k, v in eq.items()})
+        resp = self._session.get(f"{self.url}/rest/v1/{name}", params=params, headers=self._headers(), timeout=60)
+        if resp.status_code not in (200, 206):
+            raise RuntimeError(f"GET {name} failed: HTTP {resp.status_code} {resp.text[:200]}")
+        return resp.json()
 
     def latest(self, name: str, column: str, **eq):
         """The largest value of `column` among the rows matching **eq (None if there are none): one row, not the table."""
@@ -180,6 +194,14 @@ class SupabaseWriter:
                                       headers=headers, timeout=120)
             self._check(resp, f"upsert into {table} (rows {i}..{i + len(part) - 1})")
         return len(rows)
+
+    def delete(self, table: str, **filters) -> None:
+        """DELETE rows matching PostgREST filters, e.g. delete('sb_cdsl_valuation', as_of='lt.2026-11-04'). A filter is
+        required (an unfiltered DELETE would empty the table)."""
+        if not filters:
+            raise ValueError("delete needs at least one filter")
+        resp = self._session.delete(f"{self.url}/rest/v1/{table}", params=filters, headers=self._headers(), timeout=60)
+        self._check(resp, f"delete from {table}")
 
     def update(self, table: str, values: dict, **eq) -> None:
         params = {k: f"eq.{v}" for k, v in eq.items()}

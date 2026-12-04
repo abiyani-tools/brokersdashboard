@@ -1,0 +1,3721 @@
+{
+ "reviewed_by": "AB",
+ "reviewed_on": "2026-12-04",
+ "basis": "AB in chat, 4 Dec 2026: 'Approve all the proposals, then start Phase 4'. Every proposal accepted as written; every staged fact approved (restated pairs both kept, the later one supersedes the earlier).",
+ "decisions": {
+  "restate#4": {
+   "s": "approved"
+  },
+  "restate#5": {
+   "s": "approved"
+  },
+  "restate#7": {
+   "s": "approved"
+  },
+  "restate#9": {
+   "s": "approved"
+  },
+  "restate#16": {
+   "s": "approved"
+  },
+  "restate#26": {
+   "s": "approved"
+  },
+  "restate#28": {
+   "s": "approved"
+  },
+  "restate#30": {
+   "s": "approved"
+  },
+  "restate#35": {
+   "s": "approved"
+  },
+  "restate#41": {
+   "s": "approved"
+  },
+  "restate#44": {
+   "s": "approved"
+  },
+  "restate#54": {
+   "s": "approved"
+  },
+  "restate#57": {
+   "s": "approved"
+  },
+  "restate#60": {
+   "s": "approved"
+  },
+  "restate#64": {
+   "s": "approved"
+  },
+  "restate#68": {
+   "s": "approved"
+  },
+  "restate#78": {
+   "s": "approved"
+  },
+  "restate#82": {
+   "s": "approved"
+  },
+  "restate#92": {
+   "s": "approved"
+  },
+  "restate#101": {
+   "s": "approved"
+  },
+  "restate#102": {
+   "s": "approved"
+  },
+  "restate#106": {
+   "s": "approved"
+  },
+  "restate#107": {
+   "s": "approved"
+  },
+  "restate#121": {
+   "s": "approved"
+  },
+  "restate#123": {
+   "s": "approved"
+  },
+  "restate#131": {
+   "s": "approved"
+  },
+  "restate#133": {
+   "s": "approved"
+  },
+  "restate#143": {
+   "s": "approved"
+  },
+  "restate#146": {
+   "s": "approved"
+  },
+  "restate#147": {
+   "s": "approved"
+  },
+  "restate#160": {
+   "s": "approved"
+  },
+  "restate#164": {
+   "s": "approved"
+  },
+  "restate#165": {
+   "s": "approved"
+  },
+  "restate#176": {
+   "s": "approved"
+  },
+  "restate#177": {
+   "s": "approved"
+  },
+  "restate#188": {
+   "s": "approved"
+  },
+  "restate#189": {
+   "s": "approved"
+  },
+  "restate#221": {
+   "s": "approved"
+  },
+  "restate#227": {
+   "s": "approved"
+  },
+  "restate#303": {
+   "s": "approved"
+  },
+  "restate#307": {
+   "s": "approved"
+  },
+  "restate#311": {
+   "s": "approved"
+  },
+  "restate#315": {
+   "s": "approved"
+  },
+  "restate#359": {
+   "s": "approved"
+  },
+  "restate#362": {
+   "s": "approved"
+  },
+  "restate#372": {
+   "s": "approved"
+  },
+  "restate#374": {
+   "s": "approved"
+  },
+  "restate#387": {
+   "s": "approved"
+  },
+  "restate#392": {
+   "s": "approved"
+  },
+  "restate#393": {
+   "s": "approved"
+  },
+  "restate#394": {
+   "s": "approved"
+  },
+  "restate#395": {
+   "s": "approved"
+  },
+  "check#FY 2025#sum of 4 own-quarter filings = annual report: ti": {
+   "s": "approved"
+  },
+  "check#FY 2026#sum of 4 own-quarter filings = annual report: ti": {
+   "s": "approved"
+  },
+  "input#39": {
+   "s": "approved"
+  },
+  "input#40": {
+   "s": "approved"
+  },
+  "input#41": {
+   "s": "approved"
+  },
+  "input#42": {
+   "s": "approved"
+  },
+  "input#43": {
+   "s": "approved"
+  },
+  "input#44": {
+   "s": "approved"
+  },
+  "input#45": {
+   "s": "approved"
+  },
+  "input#46": {
+   "s": "approved"
+  },
+  "input#47": {
+   "s": "approved"
+  },
+  "input#48": {
+   "s": "approved"
+  },
+  "input#49": {
+   "s": "approved"
+  },
+  "input#50": {
+   "s": "approved"
+  },
+  "input#51": {
+   "s": "approved"
+  },
+  "input#52": {
+   "s": "approved"
+  },
+  "input#53": {
+   "s": "approved"
+  },
+  "input#54": {
+   "s": "approved"
+  },
+  "input#55": {
+   "s": "approved"
+  },
+  "market#56": {
+   "s": "approved"
+  },
+  "market#58": {
+   "s": "approved"
+  },
+  "market#62": {
+   "s": "approved"
+  },
+  "market#69": {
+   "s": "approved"
+  },
+  "market#82": {
+   "s": "approved"
+  },
+  "market#85": {
+   "s": "approved"
+  },
+  "market#99": {
+   "s": "approved"
+  },
+  "market#111": {
+   "s": "approved"
+  },
+  "market#341": {
+   "s": "approved"
+  },
+  "market#342": {
+   "s": "approved"
+  },
+  "market#343": {
+   "s": "approved"
+  },
+  "market#344": {
+   "s": "approved"
+  },
+  "market#345": {
+   "s": "approved"
+  },
+  "market#346": {
+   "s": "approved"
+  },
+  "market#347": {
+   "s": "approved"
+  },
+  "market#348": {
+   "s": "approved"
+  },
+  "market#349": {
+   "s": "approved"
+  },
+  "market#350": {
+   "s": "approved"
+  },
+  "cost#231": {
+   "s": "approved"
+  },
+  "cost#319": {
+   "s": "approved"
+  },
+  "note#row41": {
+   "s": "approved"
+  },
+  "note#sebi_ipf": {
+   "s": "approved"
+  },
+  "sn#56721752": {
+   "s": "approved"
+  },
+  "sn#46356438": {
+   "s": "approved"
+  },
+  "sn#13928863": {
+   "s": "approved"
+  },
+  "sn#36237511": {
+   "s": "approved"
+  },
+  "sn#83596796": {
+   "s": "approved"
+  },
+  "sn#48057337": {
+   "s": "approved"
+  },
+  "sn#33858637": {
+   "s": "approved"
+  },
+  "sn#78918123": {
+   "s": "approved"
+  },
+  "sn#54016615": {
+   "s": "approved"
+  },
+  "sn#65593999": {
+   "s": "approved"
+  },
+  "sn#42384755": {
+   "s": "approved"
+  },
+  "sn#34012985": {
+   "s": "approved"
+  },
+  "sn#48170004": {
+   "s": "approved"
+  },
+  "sn#77470642": {
+   "s": "approved"
+  },
+  "sn#13965569": {
+   "s": "approved"
+  },
+  "sn#50975061": {
+   "s": "approved"
+  },
+  "sn#47261908": {
+   "s": "approved"
+  },
+  "sn#22843420": {
+   "s": "approved"
+  },
+  "sn#16108544": {
+   "s": "approved"
+  },
+  "sn#41827026": {
+   "s": "approved"
+  },
+  "sn#83145653": {
+   "s": "approved"
+  },
+  "sn#53703219": {
+   "s": "approved"
+  },
+  "sn#10177873": {
+   "s": "approved"
+  },
+  "pl#2": {
+   "s": "approved"
+  },
+  "pl#19": {
+   "s": "approved"
+  },
+  "pl#34": {
+   "s": "approved"
+  },
+  "pl#53": {
+   "s": "approved"
+  },
+  "pl#67": {
+   "s": "approved"
+  },
+  "pl#81": {
+   "s": "approved"
+  },
+  "pl#103": {
+   "s": "approved"
+  },
+  "pl#119": {
+   "s": "approved"
+  },
+  "pl#131": {
+   "s": "approved"
+  },
+  "pl#143": {
+   "s": "approved"
+  },
+  "pl#157": {
+   "s": "approved"
+  },
+  "pl#159": {
+   "s": "approved"
+  },
+  "pl#161": {
+   "s": "approved"
+  },
+  "pl#173": {
+   "s": "approved"
+  },
+  "pl#185": {
+   "s": "approved"
+  },
+  "pl#205": {
+   "s": "approved"
+  },
+  "pl#217": {
+   "s": "approved"
+  },
+  "pl#231": {
+   "s": "approved"
+  },
+  "pl#243": {
+   "s": "approved"
+  },
+  "pl#263": {
+   "s": "approved"
+  },
+  "pl#356": {
+   "s": "approved"
+  },
+  "pl#372": {
+   "s": "approved"
+  },
+  "pl#388": {
+   "s": "approved"
+  },
+  "pl#404": {
+   "s": "approved"
+  },
+  "pl#422": {
+   "s": "approved"
+  },
+  "pl#6": {
+   "s": "approved"
+  },
+  "pl#23": {
+   "s": "approved"
+  },
+  "pl#38": {
+   "s": "approved"
+  },
+  "pl#57": {
+   "s": "approved"
+  },
+  "pl#71": {
+   "s": "approved"
+  },
+  "pl#85": {
+   "s": "approved"
+  },
+  "pl#97": {
+   "s": "approved"
+  },
+  "pl#108": {
+   "s": "approved"
+  },
+  "pl#124": {
+   "s": "approved"
+  },
+  "pl#136": {
+   "s": "approved"
+  },
+  "pl#148": {
+   "s": "approved"
+  },
+  "pl#166": {
+   "s": "approved"
+  },
+  "pl#178": {
+   "s": "approved"
+  },
+  "pl#190": {
+   "s": "approved"
+  },
+  "pl#210": {
+   "s": "approved"
+  },
+  "pl#222": {
+   "s": "approved"
+  },
+  "pl#236": {
+   "s": "approved"
+  },
+  "pl#248": {
+   "s": "approved"
+  },
+  "pl#269": {
+   "s": "approved"
+  },
+  "pl#362": {
+   "s": "approved"
+  },
+  "pl#378": {
+   "s": "approved"
+  },
+  "pl#394": {
+   "s": "approved"
+  },
+  "pl#410": {
+   "s": "approved"
+  },
+  "pl#421": {
+   "s": "approved"
+  },
+  "pl#426": {
+   "s": "approved"
+  },
+  "pl#281": {
+   "s": "approved"
+  },
+  "pl#286": {
+   "s": "approved"
+  },
+  "pl#291": {
+   "s": "approved"
+  },
+  "pl#295": {
+   "s": "approved"
+  },
+  "pl#299": {
+   "s": "approved"
+  },
+  "pl#303": {
+   "s": "approved"
+  },
+  "pl#307": {
+   "s": "approved"
+  },
+  "pl#311": {
+   "s": "approved"
+  },
+  "pl#315": {
+   "s": "approved"
+  },
+  "pl#319": {
+   "s": "approved"
+  },
+  "pl#323": {
+   "s": "approved"
+  },
+  "pl#327": {
+   "s": "approved"
+  },
+  "pl#331": {
+   "s": "approved"
+  },
+  "pl#335": {
+   "s": "approved"
+  },
+  "pl#339": {
+   "s": "approved"
+  },
+  "pl#343": {
+   "s": "approved"
+  },
+  "pl#347": {
+   "s": "approved"
+  },
+  "pl#351": {
+   "s": "approved"
+  },
+  "pl#352": {
+   "s": "approved"
+  },
+  "pl#353": {
+   "s": "approved"
+  },
+  "pl#354": {
+   "s": "approved"
+  },
+  "pl#355": {
+   "s": "approved"
+  },
+  "pl#371": {
+   "s": "approved"
+  },
+  "pl#387": {
+   "s": "approved"
+  },
+  "pl#403": {
+   "s": "approved"
+  },
+  "pl#419": {
+   "s": "approved"
+  },
+  "pl#428": {
+   "s": "approved"
+  },
+  "pl#4": {
+   "s": "approved"
+  },
+  "pl#14": {
+   "s": "approved"
+  },
+  "pl#22": {
+   "s": "approved"
+  },
+  "pl#37": {
+   "s": "approved"
+  },
+  "pl#55": {
+   "s": "approved"
+  },
+  "pl#69": {
+   "s": "approved"
+  },
+  "pl#83": {
+   "s": "approved"
+  },
+  "pl#255": {
+   "s": "approved"
+  },
+  "pl#257": {
+   "s": "approved"
+  },
+  "pl#259": {
+   "s": "approved"
+  },
+  "pl#261": {
+   "s": "approved"
+  },
+  "pl#267": {
+   "s": "approved"
+  },
+  "pl#1": {
+   "s": "approved"
+  },
+  "pl#18": {
+   "s": "approved"
+  },
+  "pl#33": {
+   "s": "approved"
+  },
+  "pl#52": {
+   "s": "approved"
+  },
+  "pl#66": {
+   "s": "approved"
+  },
+  "pl#80": {
+   "s": "approved"
+  },
+  "pl#105": {
+   "s": "approved"
+  },
+  "pl#121": {
+   "s": "approved"
+  },
+  "pl#133": {
+   "s": "approved"
+  },
+  "pl#145": {
+   "s": "approved"
+  },
+  "pl#155": {
+   "s": "approved"
+  },
+  "pl#158": {
+   "s": "approved"
+  },
+  "pl#163": {
+   "s": "approved"
+  },
+  "pl#175": {
+   "s": "approved"
+  },
+  "pl#187": {
+   "s": "approved"
+  },
+  "pl#207": {
+   "s": "approved"
+  },
+  "pl#219": {
+   "s": "approved"
+  },
+  "pl#233": {
+   "s": "approved"
+  },
+  "pl#245": {
+   "s": "approved"
+  },
+  "pl#265": {
+   "s": "approved"
+  },
+  "pl#358": {
+   "s": "approved"
+  },
+  "pl#374": {
+   "s": "approved"
+  },
+  "pl#390": {
+   "s": "approved"
+  },
+  "pl#406": {
+   "s": "approved"
+  },
+  "pl#423": {
+   "s": "approved"
+  },
+  "pl#7": {
+   "s": "approved"
+  },
+  "pl#15": {
+   "s": "approved"
+  },
+  "pl#24": {
+   "s": "approved"
+  },
+  "pl#39": {
+   "s": "approved"
+  },
+  "pl#58": {
+   "s": "approved"
+  },
+  "pl#72": {
+   "s": "approved"
+  },
+  "pl#86": {
+   "s": "approved"
+  },
+  "pl#109": {
+   "s": "approved"
+  },
+  "pl#125": {
+   "s": "approved"
+  },
+  "pl#137": {
+   "s": "approved"
+  },
+  "pl#149": {
+   "s": "approved"
+  },
+  "pl#167": {
+   "s": "approved"
+  },
+  "pl#179": {
+   "s": "approved"
+  },
+  "pl#191": {
+   "s": "approved"
+  },
+  "pl#211": {
+   "s": "approved"
+  },
+  "pl#223": {
+   "s": "approved"
+  },
+  "pl#237": {
+   "s": "approved"
+  },
+  "pl#249": {
+   "s": "approved"
+  },
+  "pl#270": {
+   "s": "approved"
+  },
+  "pl#368": {
+   "s": "approved"
+  },
+  "pl#384": {
+   "s": "approved"
+  },
+  "pl#400": {
+   "s": "approved"
+  },
+  "pl#416": {
+   "s": "approved"
+  },
+  "pl#3": {
+   "s": "approved"
+  },
+  "pl#20": {
+   "s": "approved"
+  },
+  "pl#35": {
+   "s": "approved"
+  },
+  "pl#54": {
+   "s": "approved"
+  },
+  "pl#68": {
+   "s": "approved"
+  },
+  "pl#82": {
+   "s": "approved"
+  },
+  "pl#93": {
+   "s": "approved"
+  },
+  "pl#95": {
+   "s": "approved"
+  },
+  "pl#99": {
+   "s": "approved"
+  },
+  "pl#101": {
+   "s": "approved"
+  },
+  "pl#106": {
+   "s": "approved"
+  },
+  "pl#115": {
+   "s": "approved"
+  },
+  "pl#117": {
+   "s": "approved"
+  },
+  "pl#122": {
+   "s": "approved"
+  },
+  "pl#134": {
+   "s": "approved"
+  },
+  "pl#146": {
+   "s": "approved"
+  },
+  "pl#164": {
+   "s": "approved"
+  },
+  "pl#176": {
+   "s": "approved"
+  },
+  "pl#188": {
+   "s": "approved"
+  },
+  "pl#197": {
+   "s": "approved"
+  },
+  "pl#199": {
+   "s": "approved"
+  },
+  "pl#201": {
+   "s": "approved"
+  },
+  "pl#203": {
+   "s": "approved"
+  },
+  "pl#208": {
+   "s": "approved"
+  },
+  "pl#220": {
+   "s": "approved"
+  },
+  "pl#234": {
+   "s": "approved"
+  },
+  "pl#246": {
+   "s": "approved"
+  },
+  "pl#266": {
+   "s": "approved"
+  },
+  "pl#359": {
+   "s": "approved"
+  },
+  "pl#375": {
+   "s": "approved"
+  },
+  "pl#391": {
+   "s": "approved"
+  },
+  "pl#407": {
+   "s": "approved"
+  },
+  "pl#420": {
+   "s": "approved"
+  },
+  "pl#9": {
+   "s": "approved"
+  },
+  "pl#16": {
+   "s": "approved"
+  },
+  "pl#26": {
+   "s": "approved"
+  },
+  "pl#30": {
+   "s": "approved"
+  },
+  "pl#41": {
+   "s": "approved"
+  },
+  "pl#45": {
+   "s": "approved"
+  },
+  "pl#47": {
+   "s": "approved"
+  },
+  "pl#49": {
+   "s": "approved"
+  },
+  "pl#60": {
+   "s": "approved"
+  },
+  "pl#74": {
+   "s": "approved"
+  },
+  "pl#88": {
+   "s": "approved"
+  },
+  "pl#98": {
+   "s": "approved"
+  },
+  "pl#111": {
+   "s": "approved"
+  },
+  "pl#127": {
+   "s": "approved"
+  },
+  "pl#139": {
+   "s": "approved"
+  },
+  "pl#151": {
+   "s": "approved"
+  },
+  "pl#169": {
+   "s": "approved"
+  },
+  "pl#181": {
+   "s": "approved"
+  },
+  "pl#193": {
+   "s": "approved"
+  },
+  "pl#213": {
+   "s": "approved"
+  },
+  "pl#225": {
+   "s": "approved"
+  },
+  "pl#239": {
+   "s": "approved"
+  },
+  "pl#251": {
+   "s": "approved"
+  },
+  "pl#272": {
+   "s": "approved"
+  },
+  "pl#370": {
+   "s": "approved"
+  },
+  "pl#386": {
+   "s": "approved"
+  },
+  "pl#402": {
+   "s": "approved"
+  },
+  "pl#418": {
+   "s": "approved"
+  },
+  "pl#5": {
+   "s": "approved"
+  },
+  "pl#13": {
+   "s": "approved"
+  },
+  "pl#21": {
+   "s": "approved"
+  },
+  "pl#36": {
+   "s": "approved"
+  },
+  "pl#56": {
+   "s": "approved"
+  },
+  "pl#70": {
+   "s": "approved"
+  },
+  "pl#84": {
+   "s": "approved"
+  },
+  "pl#256": {
+   "s": "approved"
+  },
+  "pl#258": {
+   "s": "approved"
+  },
+  "pl#260": {
+   "s": "approved"
+  },
+  "pl#262": {
+   "s": "approved"
+  },
+  "pl#268": {
+   "s": "approved"
+  },
+  "pl#12": {
+   "s": "approved"
+  },
+  "pl#29": {
+   "s": "approved"
+  },
+  "pl#44": {
+   "s": "approved"
+  },
+  "pl#64": {
+   "s": "approved"
+  },
+  "pl#78": {
+   "s": "approved"
+  },
+  "pl#92": {
+   "s": "approved"
+  },
+  "pl#94": {
+   "s": "approved"
+  },
+  "pl#96": {
+   "s": "approved"
+  },
+  "pl#100": {
+   "s": "approved"
+  },
+  "pl#102": {
+   "s": "approved"
+  },
+  "pl#107": {
+   "s": "approved"
+  },
+  "pl#116": {
+   "s": "approved"
+  },
+  "pl#118": {
+   "s": "approved"
+  },
+  "pl#123": {
+   "s": "approved"
+  },
+  "pl#135": {
+   "s": "approved"
+  },
+  "pl#147": {
+   "s": "approved"
+  },
+  "pl#156": {
+   "s": "approved"
+  },
+  "pl#160": {
+   "s": "approved"
+  },
+  "pl#165": {
+   "s": "approved"
+  },
+  "pl#177": {
+   "s": "approved"
+  },
+  "pl#189": {
+   "s": "approved"
+  },
+  "pl#198": {
+   "s": "approved"
+  },
+  "pl#200": {
+   "s": "approved"
+  },
+  "pl#202": {
+   "s": "approved"
+  },
+  "pl#204": {
+   "s": "approved"
+  },
+  "pl#209": {
+   "s": "approved"
+  },
+  "pl#221": {
+   "s": "approved"
+  },
+  "pl#229": {
+   "s": "approved"
+  },
+  "pl#235": {
+   "s": "approved"
+  },
+  "pl#247": {
+   "s": "approved"
+  },
+  "pl#276": {
+   "s": "approved"
+  },
+  "pl#360": {
+   "s": "approved"
+  },
+  "pl#376": {
+   "s": "approved"
+  },
+  "pl#392": {
+   "s": "approved"
+  },
+  "pl#408": {
+   "s": "approved"
+  },
+  "pl#425": {
+   "s": "approved"
+  },
+  "pl#11": {
+   "s": "approved"
+  },
+  "pl#28": {
+   "s": "approved"
+  },
+  "pl#31": {
+   "s": "approved"
+  },
+  "pl#43": {
+   "s": "approved"
+  },
+  "pl#63": {
+   "s": "approved"
+  },
+  "pl#77": {
+   "s": "approved"
+  },
+  "pl#91": {
+   "s": "approved"
+  },
+  "pl#114": {
+   "s": "approved"
+  },
+  "pl#130": {
+   "s": "approved"
+  },
+  "pl#142": {
+   "s": "approved"
+  },
+  "pl#154": {
+   "s": "approved"
+  },
+  "pl#172": {
+   "s": "approved"
+  },
+  "pl#184": {
+   "s": "approved"
+  },
+  "pl#196": {
+   "s": "approved"
+  },
+  "pl#216": {
+   "s": "approved"
+  },
+  "pl#228": {
+   "s": "approved"
+  },
+  "pl#242": {
+   "s": "approved"
+  },
+  "pl#254": {
+   "s": "approved"
+  },
+  "pl#275": {
+   "s": "approved"
+  },
+  "pl#366": {
+   "s": "approved"
+  },
+  "pl#382": {
+   "s": "approved"
+  },
+  "pl#398": {
+   "s": "approved"
+  },
+  "pl#414": {
+   "s": "approved"
+  },
+  "pl#280": {
+   "s": "approved"
+  },
+  "pl#285": {
+   "s": "approved"
+  },
+  "pl#290": {
+   "s": "approved"
+  },
+  "pl#294": {
+   "s": "approved"
+  },
+  "pl#298": {
+   "s": "approved"
+  },
+  "pl#302": {
+   "s": "approved"
+  },
+  "pl#306": {
+   "s": "approved"
+  },
+  "pl#310": {
+   "s": "approved"
+  },
+  "pl#314": {
+   "s": "approved"
+  },
+  "pl#318": {
+   "s": "approved"
+  },
+  "pl#322": {
+   "s": "approved"
+  },
+  "pl#326": {
+   "s": "approved"
+  },
+  "pl#330": {
+   "s": "approved"
+  },
+  "pl#334": {
+   "s": "approved"
+  },
+  "pl#338": {
+   "s": "approved"
+  },
+  "pl#342": {
+   "s": "approved"
+  },
+  "pl#346": {
+   "s": "approved"
+  },
+  "pl#350": {
+   "s": "approved"
+  },
+  "pl#367": {
+   "s": "approved"
+  },
+  "pl#383": {
+   "s": "approved"
+  },
+  "pl#399": {
+   "s": "approved"
+  },
+  "pl#415": {
+   "s": "approved"
+  },
+  "pl#278": {
+   "s": "approved"
+  },
+  "pl#283": {
+   "s": "approved"
+  },
+  "pl#288": {
+   "s": "approved"
+  },
+  "pl#293": {
+   "s": "approved"
+  },
+  "pl#297": {
+   "s": "approved"
+  },
+  "pl#301": {
+   "s": "approved"
+  },
+  "pl#305": {
+   "s": "approved"
+  },
+  "pl#309": {
+   "s": "approved"
+  },
+  "pl#313": {
+   "s": "approved"
+  },
+  "pl#317": {
+   "s": "approved"
+  },
+  "pl#321": {
+   "s": "approved"
+  },
+  "pl#325": {
+   "s": "approved"
+  },
+  "pl#329": {
+   "s": "approved"
+  },
+  "pl#333": {
+   "s": "approved"
+  },
+  "pl#337": {
+   "s": "approved"
+  },
+  "pl#341": {
+   "s": "approved"
+  },
+  "pl#345": {
+   "s": "approved"
+  },
+  "pl#349": {
+   "s": "approved"
+  },
+  "pl#364": {
+   "s": "approved"
+  },
+  "pl#380": {
+   "s": "approved"
+  },
+  "pl#396": {
+   "s": "approved"
+  },
+  "pl#412": {
+   "s": "approved"
+  },
+  "pl#8": {
+   "s": "approved"
+  },
+  "pl#25": {
+   "s": "approved"
+  },
+  "pl#40": {
+   "s": "approved"
+  },
+  "pl#59": {
+   "s": "approved"
+  },
+  "pl#73": {
+   "s": "approved"
+  },
+  "pl#87": {
+   "s": "approved"
+  },
+  "pl#110": {
+   "s": "approved"
+  },
+  "pl#126": {
+   "s": "approved"
+  },
+  "pl#138": {
+   "s": "approved"
+  },
+  "pl#150": {
+   "s": "approved"
+  },
+  "pl#168": {
+   "s": "approved"
+  },
+  "pl#180": {
+   "s": "approved"
+  },
+  "pl#192": {
+   "s": "approved"
+  },
+  "pl#212": {
+   "s": "approved"
+  },
+  "pl#224": {
+   "s": "approved"
+  },
+  "pl#238": {
+   "s": "approved"
+  },
+  "pl#250": {
+   "s": "approved"
+  },
+  "pl#271": {
+   "s": "approved"
+  },
+  "pl#369": {
+   "s": "approved"
+  },
+  "pl#385": {
+   "s": "approved"
+  },
+  "pl#401": {
+   "s": "approved"
+  },
+  "pl#417": {
+   "s": "approved"
+  },
+  "pl#46": {
+   "s": "approved"
+  },
+  "pl#48": {
+   "s": "approved"
+  },
+  "pl#50": {
+   "s": "approved"
+  },
+  "pl#61": {
+   "s": "approved"
+  },
+  "pl#75": {
+   "s": "approved"
+  },
+  "pl#89": {
+   "s": "approved"
+  },
+  "pl#112": {
+   "s": "approved"
+  },
+  "pl#128": {
+   "s": "approved"
+  },
+  "pl#140": {
+   "s": "approved"
+  },
+  "pl#152": {
+   "s": "approved"
+  },
+  "pl#170": {
+   "s": "approved"
+  },
+  "pl#182": {
+   "s": "approved"
+  },
+  "pl#194": {
+   "s": "approved"
+  },
+  "pl#214": {
+   "s": "approved"
+  },
+  "pl#226": {
+   "s": "approved"
+  },
+  "pl#240": {
+   "s": "approved"
+  },
+  "pl#252": {
+   "s": "approved"
+  },
+  "pl#273": {
+   "s": "approved"
+  },
+  "pl#279": {
+   "s": "approved"
+  },
+  "pl#284": {
+   "s": "approved"
+  },
+  "pl#289": {
+   "s": "approved"
+  },
+  "pl#365": {
+   "s": "approved"
+  },
+  "pl#381": {
+   "s": "approved"
+  },
+  "pl#397": {
+   "s": "approved"
+  },
+  "pl#413": {
+   "s": "approved"
+  },
+  "pl#277": {
+   "s": "approved"
+  },
+  "pl#282": {
+   "s": "approved"
+  },
+  "pl#287": {
+   "s": "approved"
+  },
+  "pl#292": {
+   "s": "approved"
+  },
+  "pl#296": {
+   "s": "approved"
+  },
+  "pl#300": {
+   "s": "approved"
+  },
+  "pl#304": {
+   "s": "approved"
+  },
+  "pl#308": {
+   "s": "approved"
+  },
+  "pl#312": {
+   "s": "approved"
+  },
+  "pl#316": {
+   "s": "approved"
+  },
+  "pl#320": {
+   "s": "approved"
+  },
+  "pl#324": {
+   "s": "approved"
+  },
+  "pl#328": {
+   "s": "approved"
+  },
+  "pl#332": {
+   "s": "approved"
+  },
+  "pl#336": {
+   "s": "approved"
+  },
+  "pl#340": {
+   "s": "approved"
+  },
+  "pl#344": {
+   "s": "approved"
+  },
+  "pl#348": {
+   "s": "approved"
+  },
+  "pl#363": {
+   "s": "approved"
+  },
+  "pl#379": {
+   "s": "approved"
+  },
+  "pl#395": {
+   "s": "approved"
+  },
+  "pl#411": {
+   "s": "approved"
+  },
+  "pl#427": {
+   "s": "approved"
+  },
+  "pl#10": {
+   "s": "approved"
+  },
+  "pl#27": {
+   "s": "approved"
+  },
+  "pl#42": {
+   "s": "approved"
+  },
+  "pl#62": {
+   "s": "approved"
+  },
+  "pl#76": {
+   "s": "approved"
+  },
+  "pl#90": {
+   "s": "approved"
+  },
+  "pl#113": {
+   "s": "approved"
+  },
+  "pl#129": {
+   "s": "approved"
+  },
+  "pl#141": {
+   "s": "approved"
+  },
+  "pl#153": {
+   "s": "approved"
+  },
+  "pl#171": {
+   "s": "approved"
+  },
+  "pl#183": {
+   "s": "approved"
+  },
+  "pl#195": {
+   "s": "approved"
+  },
+  "pl#215": {
+   "s": "approved"
+  },
+  "pl#227": {
+   "s": "approved"
+  },
+  "pl#230": {
+   "s": "approved"
+  },
+  "pl#241": {
+   "s": "approved"
+  },
+  "pl#253": {
+   "s": "approved"
+  },
+  "pl#274": {
+   "s": "approved"
+  },
+  "pl#361": {
+   "s": "approved"
+  },
+  "pl#377": {
+   "s": "approved"
+  },
+  "pl#393": {
+   "s": "approved"
+  },
+  "pl#409": {
+   "s": "approved"
+  },
+  "pl#424": {
+   "s": "approved"
+  },
+  "pl#0": {
+   "s": "approved"
+  },
+  "pl#17": {
+   "s": "approved"
+  },
+  "pl#32": {
+   "s": "approved"
+  },
+  "pl#51": {
+   "s": "approved"
+  },
+  "pl#65": {
+   "s": "approved"
+  },
+  "pl#79": {
+   "s": "approved"
+  },
+  "pl#104": {
+   "s": "approved"
+  },
+  "pl#120": {
+   "s": "approved"
+  },
+  "pl#132": {
+   "s": "approved"
+  },
+  "pl#144": {
+   "s": "approved"
+  },
+  "pl#162": {
+   "s": "approved"
+  },
+  "pl#174": {
+   "s": "approved"
+  },
+  "pl#186": {
+   "s": "approved"
+  },
+  "pl#206": {
+   "s": "approved"
+  },
+  "pl#218": {
+   "s": "approved"
+  },
+  "pl#232": {
+   "s": "approved"
+  },
+  "pl#244": {
+   "s": "approved"
+  },
+  "pl#264": {
+   "s": "approved"
+  },
+  "pl#357": {
+   "s": "approved"
+  },
+  "pl#373": {
+   "s": "approved"
+  },
+  "pl#389": {
+   "s": "approved"
+  },
+  "pl#405": {
+   "s": "approved"
+  },
+  "inputs#0": {
+   "s": "approved"
+  },
+  "inputs#1": {
+   "s": "approved"
+  },
+  "inputs#2": {
+   "s": "approved"
+  },
+  "inputs#3": {
+   "s": "approved"
+  },
+  "inputs#4": {
+   "s": "approved"
+  },
+  "inputs#5": {
+   "s": "approved"
+  },
+  "inputs#6": {
+   "s": "approved"
+  },
+  "inputs#7": {
+   "s": "approved"
+  },
+  "inputs#8": {
+   "s": "approved"
+  },
+  "inputs#9": {
+   "s": "approved"
+  },
+  "inputs#10": {
+   "s": "approved"
+  },
+  "inputs#11": {
+   "s": "approved"
+  },
+  "inputs#12": {
+   "s": "approved"
+  },
+  "inputs#13": {
+   "s": "approved"
+  },
+  "inputs#14": {
+   "s": "approved"
+  },
+  "inputs#15": {
+   "s": "approved"
+  },
+  "inputs#16": {
+   "s": "approved"
+  },
+  "inputs#17": {
+   "s": "approved"
+  },
+  "inputs#18": {
+   "s": "approved"
+  },
+  "inputs#19": {
+   "s": "approved"
+  },
+  "inputs#20": {
+   "s": "approved"
+  },
+  "inputs#21": {
+   "s": "approved"
+  },
+  "inputs#22": {
+   "s": "approved"
+  },
+  "inputs#23": {
+   "s": "approved"
+  },
+  "inputs#24": {
+   "s": "approved"
+  },
+  "inputs#25": {
+   "s": "approved"
+  },
+  "inputs#26": {
+   "s": "approved"
+  },
+  "inputs#27": {
+   "s": "approved"
+  },
+  "inputs#28": {
+   "s": "approved"
+  },
+  "inputs#29": {
+   "s": "approved"
+  },
+  "inputs#30": {
+   "s": "approved"
+  },
+  "inputs#31": {
+   "s": "approved"
+  },
+  "inputs#32": {
+   "s": "approved"
+  },
+  "inputs#33": {
+   "s": "approved"
+  },
+  "inputs#34": {
+   "s": "approved"
+  },
+  "inputs#35": {
+   "s": "approved"
+  },
+  "inputs#36": {
+   "s": "approved"
+  },
+  "inputs#37": {
+   "s": "approved"
+  },
+  "inputs#38": {
+   "s": "approved"
+  },
+  "inputs#39": {
+   "s": "approved"
+  },
+  "cost#0": {
+   "s": "approved"
+  },
+  "cost#1": {
+   "s": "approved"
+  },
+  "cost#2": {
+   "s": "approved"
+  },
+  "cost#3": {
+   "s": "approved"
+  },
+  "cost#4": {
+   "s": "approved"
+  },
+  "cost#5": {
+   "s": "approved"
+  },
+  "cost#6": {
+   "s": "approved"
+  },
+  "cost#7": {
+   "s": "approved"
+  },
+  "cost#8": {
+   "s": "approved"
+  },
+  "cost#9": {
+   "s": "approved"
+  },
+  "cost#10": {
+   "s": "approved"
+  },
+  "cost#11": {
+   "s": "approved"
+  },
+  "cost#12": {
+   "s": "approved"
+  },
+  "cost#13": {
+   "s": "approved"
+  },
+  "cost#14": {
+   "s": "approved"
+  },
+  "cost#15": {
+   "s": "approved"
+  },
+  "cost#16": {
+   "s": "approved"
+  },
+  "cost#17": {
+   "s": "approved"
+  },
+  "cost#18": {
+   "s": "approved"
+  },
+  "cost#19": {
+   "s": "approved"
+  },
+  "cost#20": {
+   "s": "approved"
+  },
+  "cost#21": {
+   "s": "approved"
+  },
+  "cost#22": {
+   "s": "approved"
+  },
+  "cost#23": {
+   "s": "approved"
+  },
+  "cost#24": {
+   "s": "approved"
+  },
+  "cost#25": {
+   "s": "approved"
+  },
+  "cost#26": {
+   "s": "approved"
+  },
+  "cost#27": {
+   "s": "approved"
+  },
+  "cost#28": {
+   "s": "approved"
+  },
+  "cost#29": {
+   "s": "approved"
+  },
+  "cost#30": {
+   "s": "approved"
+  },
+  "cost#31": {
+   "s": "approved"
+  },
+  "cost#32": {
+   "s": "approved"
+  },
+  "cost#33": {
+   "s": "approved"
+  },
+  "cost#34": {
+   "s": "approved"
+  },
+  "cost#35": {
+   "s": "approved"
+  },
+  "cost#36": {
+   "s": "approved"
+  },
+  "cost#37": {
+   "s": "approved"
+  },
+  "cost#38": {
+   "s": "approved"
+  },
+  "cost#39": {
+   "s": "approved"
+  },
+  "cost#40": {
+   "s": "approved"
+  },
+  "cost#41": {
+   "s": "approved"
+  },
+  "cost#42": {
+   "s": "approved"
+  },
+  "cost#43": {
+   "s": "approved"
+  },
+  "cost#44": {
+   "s": "approved"
+  },
+  "cost#45": {
+   "s": "approved"
+  },
+  "cost#46": {
+   "s": "approved"
+  },
+  "cost#47": {
+   "s": "approved"
+  },
+  "cost#48": {
+   "s": "approved"
+  },
+  "cost#49": {
+   "s": "approved"
+  },
+  "cost#50": {
+   "s": "approved"
+  },
+  "cost#51": {
+   "s": "approved"
+  },
+  "cost#52": {
+   "s": "approved"
+  },
+  "cost#53": {
+   "s": "approved"
+  },
+  "cost#54": {
+   "s": "approved"
+  },
+  "cost#55": {
+   "s": "approved"
+  },
+  "cost#56": {
+   "s": "approved"
+  },
+  "cost#57": {
+   "s": "approved"
+  },
+  "cost#58": {
+   "s": "approved"
+  },
+  "cost#59": {
+   "s": "approved"
+  },
+  "cost#60": {
+   "s": "approved"
+  },
+  "cost#61": {
+   "s": "approved"
+  },
+  "cost#62": {
+   "s": "approved"
+  },
+  "cost#63": {
+   "s": "approved"
+  },
+  "cost#64": {
+   "s": "approved"
+  },
+  "cost#65": {
+   "s": "approved"
+  },
+  "cost#66": {
+   "s": "approved"
+  },
+  "cost#67": {
+   "s": "approved"
+  },
+  "cost#68": {
+   "s": "approved"
+  },
+  "cost#69": {
+   "s": "approved"
+  },
+  "cost#70": {
+   "s": "approved"
+  },
+  "cost#71": {
+   "s": "approved"
+  },
+  "cost#72": {
+   "s": "approved"
+  },
+  "cost#73": {
+   "s": "approved"
+  },
+  "cost#74": {
+   "s": "approved"
+  },
+  "cost#75": {
+   "s": "approved"
+  },
+  "cost#76": {
+   "s": "approved"
+  },
+  "cost#77": {
+   "s": "approved"
+  },
+  "cost#78": {
+   "s": "approved"
+  },
+  "cost#79": {
+   "s": "approved"
+  },
+  "cost#80": {
+   "s": "approved"
+  },
+  "cost#81": {
+   "s": "approved"
+  },
+  "cost#82": {
+   "s": "approved"
+  },
+  "cost#83": {
+   "s": "approved"
+  },
+  "cost#84": {
+   "s": "approved"
+  },
+  "cost#85": {
+   "s": "approved"
+  },
+  "cost#86": {
+   "s": "approved"
+  },
+  "cost#87": {
+   "s": "approved"
+  },
+  "cost#88": {
+   "s": "approved"
+  },
+  "cost#89": {
+   "s": "approved"
+  },
+  "cost#90": {
+   "s": "approved"
+  },
+  "cost#91": {
+   "s": "approved"
+  },
+  "cost#92": {
+   "s": "approved"
+  },
+  "cost#93": {
+   "s": "approved"
+  },
+  "cost#94": {
+   "s": "approved"
+  },
+  "cost#95": {
+   "s": "approved"
+  },
+  "cost#96": {
+   "s": "approved"
+  },
+  "cost#97": {
+   "s": "approved"
+  },
+  "cost#98": {
+   "s": "approved"
+  },
+  "cost#99": {
+   "s": "approved"
+  },
+  "cost#100": {
+   "s": "approved"
+  },
+  "cost#101": {
+   "s": "approved"
+  },
+  "cost#102": {
+   "s": "approved"
+  },
+  "cost#103": {
+   "s": "approved"
+  },
+  "cost#104": {
+   "s": "approved"
+  },
+  "cost#105": {
+   "s": "approved"
+  },
+  "cost#106": {
+   "s": "approved"
+  },
+  "cost#107": {
+   "s": "approved"
+  },
+  "cost#108": {
+   "s": "approved"
+  },
+  "cost#109": {
+   "s": "approved"
+  },
+  "cost#110": {
+   "s": "approved"
+  },
+  "cost#111": {
+   "s": "approved"
+  },
+  "cost#112": {
+   "s": "approved"
+  },
+  "cost#113": {
+   "s": "approved"
+  },
+  "cost#114": {
+   "s": "approved"
+  },
+  "cost#115": {
+   "s": "approved"
+  },
+  "cost#116": {
+   "s": "approved"
+  },
+  "cost#117": {
+   "s": "approved"
+  },
+  "cost#118": {
+   "s": "approved"
+  },
+  "cost#119": {
+   "s": "approved"
+  },
+  "cost#120": {
+   "s": "approved"
+  },
+  "cost#121": {
+   "s": "approved"
+  },
+  "cost#122": {
+   "s": "approved"
+  },
+  "cost#123": {
+   "s": "approved"
+  },
+  "cost#124": {
+   "s": "approved"
+  },
+  "cost#125": {
+   "s": "approved"
+  },
+  "cost#126": {
+   "s": "approved"
+  },
+  "cost#127": {
+   "s": "approved"
+  },
+  "cost#128": {
+   "s": "approved"
+  },
+  "cost#129": {
+   "s": "approved"
+  },
+  "cost#130": {
+   "s": "approved"
+  },
+  "cost#131": {
+   "s": "approved"
+  },
+  "cost#132": {
+   "s": "approved"
+  },
+  "cost#133": {
+   "s": "approved"
+  },
+  "cost#134": {
+   "s": "approved"
+  },
+  "cost#135": {
+   "s": "approved"
+  },
+  "cost#136": {
+   "s": "approved"
+  },
+  "cost#137": {
+   "s": "approved"
+  },
+  "cost#138": {
+   "s": "approved"
+  },
+  "cost#139": {
+   "s": "approved"
+  },
+  "cost#140": {
+   "s": "approved"
+  },
+  "cost#141": {
+   "s": "approved"
+  },
+  "cost#142": {
+   "s": "approved"
+  },
+  "cost#143": {
+   "s": "approved"
+  },
+  "cost#144": {
+   "s": "approved"
+  },
+  "cost#145": {
+   "s": "approved"
+  },
+  "cost#146": {
+   "s": "approved"
+  },
+  "cost#147": {
+   "s": "approved"
+  },
+  "cost#148": {
+   "s": "approved"
+  },
+  "cost#149": {
+   "s": "approved"
+  },
+  "cost#150": {
+   "s": "approved"
+  },
+  "cost#151": {
+   "s": "approved"
+  },
+  "cost#152": {
+   "s": "approved"
+  },
+  "cost#153": {
+   "s": "approved"
+  },
+  "cost#154": {
+   "s": "approved"
+  },
+  "cost#155": {
+   "s": "approved"
+  },
+  "cost#156": {
+   "s": "approved"
+  },
+  "cost#157": {
+   "s": "approved"
+  },
+  "cost#158": {
+   "s": "approved"
+  },
+  "cost#159": {
+   "s": "approved"
+  },
+  "cost#160": {
+   "s": "approved"
+  },
+  "cost#161": {
+   "s": "approved"
+  },
+  "cost#162": {
+   "s": "approved"
+  },
+  "cost#163": {
+   "s": "approved"
+  },
+  "cost#164": {
+   "s": "approved"
+  },
+  "cost#165": {
+   "s": "approved"
+  },
+  "cost#166": {
+   "s": "approved"
+  },
+  "cost#167": {
+   "s": "approved"
+  },
+  "cost#168": {
+   "s": "approved"
+  },
+  "cost#169": {
+   "s": "approved"
+  },
+  "cost#170": {
+   "s": "approved"
+  },
+  "cost#171": {
+   "s": "approved"
+  },
+  "cost#172": {
+   "s": "approved"
+  },
+  "cost#173": {
+   "s": "approved"
+  },
+  "cost#174": {
+   "s": "approved"
+  },
+  "cost#175": {
+   "s": "approved"
+  },
+  "cost#176": {
+   "s": "approved"
+  },
+  "cost#177": {
+   "s": "approved"
+  },
+  "cost#178": {
+   "s": "approved"
+  },
+  "cost#179": {
+   "s": "approved"
+  },
+  "cost#180": {
+   "s": "approved"
+  },
+  "cost#181": {
+   "s": "approved"
+  },
+  "cost#182": {
+   "s": "approved"
+  },
+  "cost#183": {
+   "s": "approved"
+  },
+  "cost#184": {
+   "s": "approved"
+  },
+  "cost#185": {
+   "s": "approved"
+  },
+  "cost#186": {
+   "s": "approved"
+  },
+  "cost#187": {
+   "s": "approved"
+  },
+  "cost#188": {
+   "s": "approved"
+  },
+  "cost#189": {
+   "s": "approved"
+  },
+  "cost#190": {
+   "s": "approved"
+  },
+  "cost#191": {
+   "s": "approved"
+  },
+  "cost#192": {
+   "s": "approved"
+  },
+  "cost#193": {
+   "s": "approved"
+  },
+  "cost#194": {
+   "s": "approved"
+  },
+  "cost#195": {
+   "s": "approved"
+  },
+  "cost#196": {
+   "s": "approved"
+  },
+  "cost#197": {
+   "s": "approved"
+  },
+  "cost#198": {
+   "s": "approved"
+  },
+  "cost#199": {
+   "s": "approved"
+  },
+  "cost#200": {
+   "s": "approved"
+  },
+  "cost#201": {
+   "s": "approved"
+  },
+  "cost#202": {
+   "s": "approved"
+  },
+  "cost#203": {
+   "s": "approved"
+  },
+  "cost#204": {
+   "s": "approved"
+  },
+  "cost#205": {
+   "s": "approved"
+  },
+  "cost#206": {
+   "s": "approved"
+  },
+  "cost#207": {
+   "s": "approved"
+  },
+  "cost#208": {
+   "s": "approved"
+  },
+  "cost#209": {
+   "s": "approved"
+  },
+  "cost#210": {
+   "s": "approved"
+  },
+  "cost#211": {
+   "s": "approved"
+  },
+  "cost#212": {
+   "s": "approved"
+  },
+  "cost#213": {
+   "s": "approved"
+  },
+  "cost#214": {
+   "s": "approved"
+  },
+  "cost#215": {
+   "s": "approved"
+  },
+  "cost#216": {
+   "s": "approved"
+  },
+  "cost#217": {
+   "s": "approved"
+  },
+  "cost#218": {
+   "s": "approved"
+  },
+  "cost#219": {
+   "s": "approved"
+  },
+  "cost#220": {
+   "s": "approved"
+  },
+  "cost#221": {
+   "s": "approved"
+  },
+  "cost#222": {
+   "s": "approved"
+  },
+  "cost#223": {
+   "s": "approved"
+  },
+  "cost#224": {
+   "s": "approved"
+  },
+  "cost#225": {
+   "s": "approved"
+  },
+  "cost#226": {
+   "s": "approved"
+  },
+  "cost#227": {
+   "s": "approved"
+  },
+  "cost#228": {
+   "s": "approved"
+  },
+  "cost#229": {
+   "s": "approved"
+  },
+  "cost#230": {
+   "s": "approved"
+  },
+  "cost#232": {
+   "s": "approved"
+  },
+  "cost#233": {
+   "s": "approved"
+  },
+  "cost#234": {
+   "s": "approved"
+  },
+  "cost#235": {
+   "s": "approved"
+  },
+  "cost#236": {
+   "s": "approved"
+  },
+  "cost#237": {
+   "s": "approved"
+  },
+  "cost#238": {
+   "s": "approved"
+  },
+  "cost#239": {
+   "s": "approved"
+  },
+  "cost#240": {
+   "s": "approved"
+  },
+  "cost#241": {
+   "s": "approved"
+  },
+  "cost#242": {
+   "s": "approved"
+  },
+  "cost#243": {
+   "s": "approved"
+  },
+  "cost#244": {
+   "s": "approved"
+  },
+  "cost#245": {
+   "s": "approved"
+  },
+  "cost#246": {
+   "s": "approved"
+  },
+  "cost#247": {
+   "s": "approved"
+  },
+  "cost#248": {
+   "s": "approved"
+  },
+  "cost#249": {
+   "s": "approved"
+  },
+  "cost#250": {
+   "s": "approved"
+  },
+  "cost#251": {
+   "s": "approved"
+  },
+  "cost#252": {
+   "s": "approved"
+  },
+  "cost#253": {
+   "s": "approved"
+  },
+  "cost#254": {
+   "s": "approved"
+  },
+  "cost#255": {
+   "s": "approved"
+  },
+  "cost#256": {
+   "s": "approved"
+  },
+  "cost#257": {
+   "s": "approved"
+  },
+  "cost#258": {
+   "s": "approved"
+  },
+  "cost#259": {
+   "s": "approved"
+  },
+  "cost#260": {
+   "s": "approved"
+  },
+  "cost#261": {
+   "s": "approved"
+  },
+  "cost#262": {
+   "s": "approved"
+  },
+  "cost#263": {
+   "s": "approved"
+  },
+  "cost#264": {
+   "s": "approved"
+  },
+  "cost#265": {
+   "s": "approved"
+  },
+  "cost#266": {
+   "s": "approved"
+  },
+  "cost#267": {
+   "s": "approved"
+  },
+  "cost#268": {
+   "s": "approved"
+  },
+  "cost#269": {
+   "s": "approved"
+  },
+  "cost#270": {
+   "s": "approved"
+  },
+  "cost#271": {
+   "s": "approved"
+  },
+  "cost#272": {
+   "s": "approved"
+  },
+  "cost#273": {
+   "s": "approved"
+  },
+  "cost#274": {
+   "s": "approved"
+  },
+  "cost#275": {
+   "s": "approved"
+  },
+  "cost#276": {
+   "s": "approved"
+  },
+  "cost#277": {
+   "s": "approved"
+  },
+  "cost#278": {
+   "s": "approved"
+  },
+  "cost#279": {
+   "s": "approved"
+  },
+  "cost#280": {
+   "s": "approved"
+  },
+  "cost#281": {
+   "s": "approved"
+  },
+  "cost#282": {
+   "s": "approved"
+  },
+  "cost#283": {
+   "s": "approved"
+  },
+  "cost#284": {
+   "s": "approved"
+  },
+  "cost#285": {
+   "s": "approved"
+  },
+  "cost#286": {
+   "s": "approved"
+  },
+  "cost#287": {
+   "s": "approved"
+  },
+  "cost#288": {
+   "s": "approved"
+  },
+  "cost#289": {
+   "s": "approved"
+  },
+  "cost#290": {
+   "s": "approved"
+  },
+  "cost#291": {
+   "s": "approved"
+  },
+  "cost#292": {
+   "s": "approved"
+  },
+  "cost#293": {
+   "s": "approved"
+  },
+  "cost#294": {
+   "s": "approved"
+  },
+  "cost#295": {
+   "s": "approved"
+  },
+  "cost#296": {
+   "s": "approved"
+  },
+  "cost#297": {
+   "s": "approved"
+  },
+  "cost#298": {
+   "s": "approved"
+  },
+  "cost#299": {
+   "s": "approved"
+  },
+  "cost#300": {
+   "s": "approved"
+  },
+  "cost#301": {
+   "s": "approved"
+  },
+  "cost#302": {
+   "s": "approved"
+  },
+  "cost#303": {
+   "s": "approved"
+  },
+  "cost#304": {
+   "s": "approved"
+  },
+  "cost#305": {
+   "s": "approved"
+  },
+  "cost#306": {
+   "s": "approved"
+  },
+  "cost#307": {
+   "s": "approved"
+  },
+  "cost#308": {
+   "s": "approved"
+  },
+  "cost#309": {
+   "s": "approved"
+  },
+  "cost#310": {
+   "s": "approved"
+  },
+  "cost#311": {
+   "s": "approved"
+  },
+  "cost#312": {
+   "s": "approved"
+  },
+  "cost#313": {
+   "s": "approved"
+  },
+  "cost#314": {
+   "s": "approved"
+  },
+  "cost#315": {
+   "s": "approved"
+  },
+  "cost#316": {
+   "s": "approved"
+  },
+  "cost#317": {
+   "s": "approved"
+  },
+  "cost#318": {
+   "s": "approved"
+  },
+  "cost#320": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#0": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#1": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#2": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#3": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#4": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#5": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#6": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#7": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#8": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#9": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#10": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#11": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#12": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#13": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#14": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#15": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#16": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#17": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#18": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#19": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#20": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#21": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#22": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#23": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#24": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#25": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#26": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#27": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#28": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#29": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#30": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#31": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#32": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#33": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#34": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#35": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#36": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#37": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#38": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#39": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#40": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#41": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#42": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#43": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#44": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#45": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#46": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#47": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#48": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#49": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#50": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#51": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#52": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#53": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#54": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#55": {
+   "s": "approved"
+  },
+  "mkt-cdsl_bo_lakh#56": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#0": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#1": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#2": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#3": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#4": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#5": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#6": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#7": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#8": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#9": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#10": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#11": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#12": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#13": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#14": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#15": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#16": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#17": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#18": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#19": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#20": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#21": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#22": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#23": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#24": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#25": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#26": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#27": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#28": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#29": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#30": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#31": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#32": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#33": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#34": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#35": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#36": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#37": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#38": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#39": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#40": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#41": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#42": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#43": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#44": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#45": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#46": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#47": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#48": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#49": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#50": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#51": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#52": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#53": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#54": {
+   "s": "approved"
+  },
+  "mkt-nsdl_accounts_lakh#55": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#0": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#1": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#2": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#3": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#4": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#5": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#6": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#7": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#8": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#9": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#10": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#11": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#12": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#13": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#14": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#15": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#16": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#17": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#18": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#19": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#20": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#21": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#22": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#23": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#24": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#25": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#26": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#27": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#28": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#29": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#30": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#31": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#32": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#33": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#34": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#35": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#36": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#37": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#38": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#39": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#40": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#41": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#42": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#43": {
+   "s": "approved"
+  },
+  "mkt-nifty500_close#44": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#0": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#1": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#2": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#3": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#4": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#5": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#6": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#7": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#8": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#9": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#10": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#11": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#12": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#13": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#14": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#15": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#16": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#17": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#18": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#19": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#20": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#21": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#22": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#23": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#24": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#25": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#26": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#27": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#28": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#29": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#30": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#31": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#32": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#33": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#34": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#35": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#36": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#37": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#38": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#39": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#40": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#41": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_count#42": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#0": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#1": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#2": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#3": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#4": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#5": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#6": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#7": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#8": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#9": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#10": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#11": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#12": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#13": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#14": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#15": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#16": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#17": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#18": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#19": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#20": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#21": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#22": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#23": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#24": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#25": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#26": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#27": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#28": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#29": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#30": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#31": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#32": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#33": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#34": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#35": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#36": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#37": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#38": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#39": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#40": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#41": {
+   "s": "approved"
+  },
+  "mkt-ipo_mainboard_raised_cr#42": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#0": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#1": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#2": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#3": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#4": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#5": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#6": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#7": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#8": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#9": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#10": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#11": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#12": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#13": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#14": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#15": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#16": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#17": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#18": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#19": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#20": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#21": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#22": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#23": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#24": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#25": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#26": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#27": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#28": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#29": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#30": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#31": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#32": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#33": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#34": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#35": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#36": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#37": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#38": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#39": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#40": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#41": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_count#42": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#0": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#1": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#2": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#3": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#4": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#5": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#6": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#7": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#8": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#9": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#10": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#11": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#12": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#13": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#14": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#15": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#16": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#17": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#18": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#19": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#20": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#21": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#22": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#23": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#24": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#25": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#26": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#27": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#28": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#29": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#30": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#31": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#32": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#33": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#34": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#35": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#36": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#37": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#38": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#39": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#40": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#41": {
+   "s": "approved"
+  },
+  "mkt-ipo_sme_raised_cr#42": {
+   "s": "approved"
+  },
+  "mkt-ipo_annual_count#0": {
+   "s": "approved"
+  },
+  "mkt-ipo_annual_count#1": {
+   "s": "approved"
+  },
+  "mkt-ipo_annual_count#2": {
+   "s": "approved"
+  },
+  "mkt-ipo_annual_count#3": {
+   "s": "approved"
+  }
+ }
+}
