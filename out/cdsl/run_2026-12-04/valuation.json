@@ -11827,7 +11827,7 @@
   "No historical forward-P/E bands: no non-sell-side record of past forward EPS.",
   "Shares: data/extracted/cdsl_input_confirmations.json: 20.9 cr = 20,90,00,000 shares (SHP 30 Sep 2026 p.2; AR FY26 Note 13 p.250); 10.45 cr = 20.9 cr less the 1:1 bonus of 10,45,00,000 shares (AR FY25 p.57, p.211; record date 24 Aug 2024), in force before the NSE ex-date",
   "TTM PAT = sum of the last four reported quarters of consolidated profit attributable to owners (pat_owners_cr, Reg 33 results, Rs crore), counted from each quarter's board-approval date.",
-  "Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv.",
+  "Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv and in sb_cdsl_series (series_key cdsl_nse_close).",
   "FY27/FY28 EPS are the model's r50 (this run); forward P/E = latest close / EPS."
  ]
 }

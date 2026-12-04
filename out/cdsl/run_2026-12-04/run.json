@@ -1,6 +1,6 @@
 {
  "broker": "CDSL",
- "engine_version": "a70d395",
+ "engine_version": "0d2d18f",
  "parity_pass": true,
  "parity_cells": 438,
  "parity_mismatches": 0,
@@ -14,7 +14,7 @@
  "as_of": "2026-12-04",
  "notes": "CDSL model (workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026)",
  "workbook_sha256": "2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6",
- "valuation_note": "sb_cdsl_valuation rows not built: valuation.json holds the P/E series and bands; the table needs wider columns (quarters, ex-dates, forward block) before it is filled",
+ "valuation_note": "valuation.json is built from the NSE closes and published daily as one sb_cdsl_valuation row per as-of date; the model run itself carries no valuation rows",
  "counts": {
   "sb_cdsl_model_lines": 1379,
   "sb_cdsl_evidence": 12,

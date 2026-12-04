@@ -11,14 +11,22 @@ Row conventions
                        tag 'actual' | 'estimate' ('scenario' is never published), method_key = the AIC source switch
                        ('m1') on the AIC build rows (17-21, 23), '' elsewhere.
   sb_cdsl_evidence     (panel, chart_key) -> payload; every payload carries 'source_refs'.
-  sb_cdsl_valuation    not filled yet: valuation.json (NSE closes, P/E bands) is written locally, but the table's
-                       columns cannot carry its quarters, ex-dates or forward block; widen the migration first.
+  sb_cdsl_evidence     also holds, per run, panel 'inputs': chart_key 'inputs_doc' (inputs.json, the browser's scenario
+                       document) and 'run_doc' (run.json); /api/cdsl serves them as views inputs and run, and leaves the
+                       panel out of view evidence.
+  sb_cdsl_valuation    one row per as-of date (valuation.json in `doc`, plus close and TTM P/E), upserted every day, only
+                       the latest 30 kept; run_id = the model run whose EPS it used.
+
+Daily publishing (publish_daily): a new model run only when its content hash differs from the latest successful CDSL
+model run's (stored in sb_runs.notes as 'content_sha256=<hex>'); the valuation row is written every day.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 
 from ..engine import cdsl_model as CM
@@ -30,8 +38,11 @@ FIXTURE = os.path.join(os.path.dirname(__file__), '..', '..', 'tests', 'fixtures
 NOTES = 'CDSL model (parity, workbook 4 Dec 2026)'
 PUBLISHED_NOTES = 'CDSL model (workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026)'
 AIC_ROWS = (17, 18, 19, 20, 21, 23)
-VALUATION_NOTE = ('sb_cdsl_valuation rows not built: valuation.json holds the P/E series and bands; the table needs '
-                  'wider columns (quarters, ex-dates, forward block) before it is filled')
+VALUATION_NOTE = ('valuation.json is built from the NSE closes and published daily as one sb_cdsl_valuation row per '
+                  'as-of date; the model run itself carries no valuation rows')
+VALUATION_KEEP = 30                  # sb_cdsl_valuation keeps the latest 30 as-of dates
+HASH_TAG = 'content_sha256='
+INPUTS_PANEL, INPUTS_KEY, RUN_KEY = 'inputs', 'inputs_doc', 'run_doc'
 
 # Tolerances of the 9_PL_Model parity test (tests/test_cdsl_model.py): Rs crore rows and EPS 0.01 absolute, ratios 1e-6
 # absolute, index levels / holders / accounts / folios 1e-4 relative.
@@ -310,16 +321,31 @@ SHARES_SOURCE = ('data/extracted/cdsl_input_confirmations.json: 20.9 cr = 20,90,
 
 
 def valuation_doc(prices_path, model_lines):
-    """valuation.json for a local run: daily P/E, bands, forward P/E. Inputs: NSE closes csv (+ the ex-dates csv beside
-    it), reported quarterly PAT (data/extracted/cdsl_pl_history.json, pat_owners_cr, consolidated Reg 33) and results
-    dates (data/extracted/cdsl_results_dates.json). Nothing here is estimated except FY27/FY28 EPS (model r50)."""
+    """valuation.json from the NSE closes csv (+ the ex-dates csv beside it); see valuation_doc_from."""
     import csv
-    from ..engine.cdsl_model import valuation as V
     from .cdsl_nse_prices import read_closes
     prices = read_closes(prices_path)
     with open(os.path.join(os.path.dirname(os.path.abspath(prices_path)), 'cdsl_nse_ex_dates.csv'), newline='') as fh:
         ex = [dict(r, prior_close=float(r['prior_close']), nse_prev_close=float(r['nse_prev_close']),
                    ratio=float(r['ratio'])) for r in csv.DictReader(fh)]
+    return valuation_doc_from(prices, ex, model_lines)
+
+
+def valuation_doc_db(reader, model_lines):
+    """valuation.json from the closes in sb_cdsl_series (None if there are none); the ex-dates are found from those rows
+    (src/live/cdsl_nse_prices.find_ex_dates; prev_close rides in source_ref), the same test the csv run uses."""
+    from .cdsl_nse_prices import find_ex_dates, read_closes_db
+    rows = read_closes_db(reader)
+    if not rows:
+        return None
+    return valuation_doc_from([(r['trade_date'], r['close']) for r in rows], find_ex_dates(rows), model_lines)
+
+
+def valuation_doc_from(prices, ex, model_lines):
+    """valuation.json: daily P/E, bands, forward P/E. prices = [(date, raw close)], ex = ex-date dicts. Other inputs:
+    reported quarterly PAT (data/extracted/cdsl_pl_history.json, pat_owners_cr, consolidated Reg 33) and results
+    dates (data/extracted/cdsl_results_dates.json). Nothing here is estimated except FY27/FY28 EPS (model r50)."""
+    from ..engine.cdsl_model import valuation as V
     with open(os.path.join(_EXTRACTED, 'cdsl_pl_history.json')) as fh:
         pl = json.load(fh)
     with open(os.path.join(_EXTRACTED, 'cdsl_results_dates.json')) as fh:
@@ -340,7 +366,8 @@ def valuation_doc(prices_path, model_lines):
         'Shares: ' + SHARES_SOURCE,
         'TTM PAT = sum of the last four reported quarters of consolidated profit attributable to owners (pat_owners_cr, '
         'Reg 33 results, Rs crore), counted from each quarter\'s board-approval date.',
-        'Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv.',
+        'Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv and in '
+        'sb_cdsl_series (series_key cdsl_nse_close).',
         'FY27/FY28 EPS are the model\'s r50 (this run); forward P/E = latest close / EPS.'])
     return doc
 
@@ -357,27 +384,93 @@ def write_json(built, outdir, valuation=None):
         fh.write('\n')
 
 
+def content_hash(built):
+    """sha256 of what a run publishes: the model lines, the evidence, the inputs doc and the workbook it came from. Not the
+    engine version, the run doc or any timestamp: a code-only commit must not make a new run."""
+    body = json.dumps({'model_lines': built['model_lines'], 'evidence': built['evidence'], 'inputs_doc': built['inputs_doc'],
+                       'workbook_sha256': built['run']['workbook_sha256']}, sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def latest_model_run(reader):
+    """The latest successful CDSL model run (sb_runs row, mode 'parity') or None, with its stored hash ('hash' or None)."""
+    runs = [r for r in reader.table('sb_runs', broker_id=BROKER, mode='parity', status='success')]
+    if not runs:
+        return None
+    r = max(runs, key=lambda x: x['started_at'])
+    m = re.search(re.escape(HASH_TAG) + r'([0-9a-f]{64})', r.get('notes') or '')
+    return dict(r, hash=m.group(1) if m else None)
+
+
+def evidence_with_docs(built):
+    """The evidence rows plus the run's inputs doc and run doc (panel 'inputs'; the browser's views inputs and run)."""
+    return built['evidence'] + [{'panel': INPUTS_PANEL, 'chart_key': INPUTS_KEY, 'payload': built['inputs_doc']},
+                                {'panel': INPUTS_PANEL, 'chart_key': RUN_KEY, 'payload': built['run']}]
+
+
 def publish(built, writer, run_id):
-    """sb_runs 'running' -> the three child tables -> 'success' (the pattern of src/live/publish.py)."""
+    """sb_runs 'running' -> the child tables -> 'success' (the pattern of src/live/publish.py). The content hash goes into
+    sb_runs.notes so the next day can tell whether anything changed."""
     import datetime as dt
     run = built['run']
     if not run['parity_pass']:
         raise RuntimeError('parity failed (%d of %d cells); nothing written' % (run['parity_mismatches'], run['parity_cells']))
     check_finite(built['model_lines'])
+    notes = '%s; %s%s' % (run['notes'], HASH_TAG, content_hash(built))
     now = lambda: dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     writer.insert('sb_runs', [dict(run_id=run_id, broker_id=BROKER, mode='parity',   # the workbook-parity model; CDSL 'live' runs are the transaction tracker's
                                     as_of_date=run['as_of'],
                                    started_at=now(), status='running', parity_pass=True,
-                                   code_version='cdsl_model engine (%s)%s' % (run['engine_version'], ''.join(' ' + n for n in run.get('switches_named', []))), notes=run['notes'])])
+                                   code_version='cdsl_model engine (%s)%s' % (run['engine_version'], ''.join(' ' + n for n in run.get('switches_named', []))), notes=notes)])
     try:
         tag = lambda rows: [dict(r, run_id=run_id) for r in rows]
         counts = {'sb_cdsl_model_lines': writer.insert('sb_cdsl_model_lines', tag(built['model_lines'])),
-                  'sb_cdsl_evidence': writer.insert('sb_cdsl_evidence', tag(built['evidence']))}
-        if built['valuation']:
-            counts['sb_cdsl_valuation'] = writer.insert('sb_cdsl_valuation', tag(built['valuation']))
+                  'sb_cdsl_evidence': writer.insert('sb_cdsl_evidence', tag(evidence_with_docs(built)))}
     except Exception as e:
-        writer.update('sb_runs', dict(status='failed', finished_at=now(), notes=('%s; FAILED: %s' % (run['notes'], e))[:2000]),
+        writer.update('sb_runs', dict(status='failed', finished_at=now(), notes=('%s; FAILED: %s' % (notes, e))[:2000]),
                       run_id=run_id)
         raise
     writer.update('sb_runs', dict(status='success', finished_at=now()), run_id=run_id)
     return counts
+
+
+def valuation_row(doc, run_id):
+    """One sb_cdsl_valuation row from valuation.json: as_of = its last daily date."""
+    if not doc.get('daily'):
+        raise ValueError('valuation doc has no daily rows')
+    last = doc['daily'][-1]
+    return {'as_of': last['date'], 'run_id': run_id, 'close': last['close'], 'ttm_pe': last.get('pe'), 'doc': doc}
+
+
+def publish_valuation(doc, run_id, writer, reader, keep=VALUATION_KEEP):
+    """Upsert today's row on as_of, then delete the rows older than the latest `keep` as-of dates. Returns the row's as_of."""
+    row = valuation_row(doc, run_id)
+    writer.upsert('sb_cdsl_valuation', [row], on_conflict=('as_of',))
+    dates = [r['as_of'] for r in reader.columns('sb_cdsl_valuation', 'as_of', order='as_of.desc', limit=keep)]
+    if len(dates) >= keep:
+        writer.delete('sb_cdsl_valuation', as_of='lt.%s' % dates[keep - 1])
+    return row['as_of']
+
+
+def publish_daily(built, valuation, writer, reader, run_id, log=print):
+    """The daily job. Gate: parity (publish() refuses otherwise). A new model run only if the content hash differs from the
+    latest successful CDSL model run's; the valuation row (valuation = valuation.json or None) is written either way.
+    Returns {'model': 'published' | 'unchanged', 'run_id', 'counts', 'valuation_as_of'}."""
+    if not built['run']['parity_pass']:
+        raise RuntimeError('parity failed (%d of %d cells); nothing written' % (
+            built['run']['parity_mismatches'], built['run']['parity_cells']))
+    h, last = content_hash(built), latest_model_run(reader)
+    out = {'model': 'unchanged', 'run_id': last and last['run_id'], 'counts': {}, 'valuation_as_of': None}
+    if last and last['hash'] == h:
+        log('model unchanged (content_sha256 %s.. = run %s): no new run' % (h[:12], last['run_id']))
+    else:
+        out.update(model='published', run_id=run_id, counts=publish(built, writer, run_id))
+        log('model changed: published run %s (%s)' % (run_id, out['counts']))
+    if valuation is None:
+        log('no closes in sb_cdsl_series: valuation not published')
+    elif out['run_id'] is None:
+        raise RuntimeError('no model run to attach the valuation to')
+    else:
+        out['valuation_as_of'] = publish_valuation(valuation, out['run_id'], writer, reader)
+        log('valuation published for %s' % out['valuation_as_of'])
+    return out

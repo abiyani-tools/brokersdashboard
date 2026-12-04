@@ -5,9 +5,14 @@
                                                        --prices), run.json (default out/cdsl/run_<as_of>/); touches no database
     python3 run_cdsl_model.py --json --parity         the pure workbook run, no switches (out/cdsl/run_<as_of>_parity/);
                                                        must give parity PASS on every cached cell
-    python3 run_cdsl_model.py --db --publish          sb_runs 'running' -> sb_cdsl_* -> 'success' with the published (v2) run
-                                                       (daily.yml, off unless vars.CDSL_MODEL_PUBLISH == 'true'); needs
-                                                       SUPABASE_URL and SUPABASE_SERVICE_KEY in the environment
+    python3 run_cdsl_model.py --db --publish          daily job (daily.yml, off unless vars.CDSL_MODEL_PUBLISH == 'true'); needs
+                                                       SUPABASE_URL and SUPABASE_SERVICE_KEY in the environment:
+                                                       - closes are read from sb_cdsl_series (not the csv; --json keeps the csv)
+                                                       - a NEW model run (sb_runs 'running' -> sb_cdsl_* -> 'success') only when
+                                                         its content hash differs from the latest successful CDSL run's;
+                                                         otherwise "unchanged", nothing written for the model
+                                                       - valuation.json -> one sb_cdsl_valuation row for its as-of date, every
+                                                         day, keeping the latest 30
 
 Inputs are the 4 Dec 2026 workbook fixture. Gate: the parity build (no switches) must match every cached 9_PL_Model cell
 and the published run must match every cached cell of its actual periods (its estimates differ by design); otherwise
@@ -67,11 +72,11 @@ def main(argv=None):
         if not gate:
             print('refused: parity failed, nothing written', file=sys.stderr)
             return 1
-        from src.live.db import SupabaseWriter
-        writer = SupabaseWriter()          # reads SUPABASE_URL / SUPABASE_SERVICE_KEY from the environment only
-        run_id = str(uuid.uuid4())
-        counts = P.publish(built, writer, run_id)
-        print('published run %s: %s' % (run_id, counts))
+        from src.live.db import SupabaseReader, SupabaseWriter
+        reader, writer = SupabaseReader(), SupabaseWriter()   # both read SUPABASE_URL / SUPABASE_SERVICE_KEY from the environment only
+        val = P.valuation_doc_db(reader, built['model_lines'])
+        res = P.publish_daily(built, val, writer, reader, str(uuid.uuid4()))
+        print('model %s (run %s); valuation %s' % (res['model'], res['run_id'], res['valuation_as_of'] or 'not published'))
     return 0 if gate else 1
 
 

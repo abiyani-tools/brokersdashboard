@@ -8,7 +8,17 @@ Two archive formats (both NSE-hosted, no cookies):
 Rows: symbol CDSL, series EQ; close and prev_close exactly as NSE prints them (unadjusted).  A 404 is a holiday or
 weekend and is skipped.  Downloaded zips are cached in out/prices/nse_cache/ so reruns fetch only new days.
 Corporate-action days (NSE prev_close differs from the prior session's close by more than 1%) go to the ex-dates csv
-with ratio = prior_close / prev_close.  Stdlib only.
+with ratio = prior_close / prev_close.
+
+Database mode (daily.yml, `python -m src.live.cdsl_nse_prices --db`): the closes live in sb_cdsl_series, series_key
+'cdsl_nse_close', one row per session: period_date = trade date, value = the raw close, unit 'Rs', is_actual true,
+url = the NSE URL of the file, source_ref = '<bhavcopy file name>; prev_close=<NSE PrvsClsgPric>'.  prev_close rides in
+source_ref (the table has no column for it) so the ex-date test (a) above works from database rows exactly as from the
+csv; a row without it falls back to the prior session's close, which leaves only test (b), the price break.  Volume is
+not stored (nothing reads it).  --db reads the latest period_date, fetches only the calendar days after it (weekends
+included, as above) and upserts them on (series_key, period_date) with the service key (SUPABASE_URL /
+SUPABASE_SERVICE_KEY from the environment); the full history is loaded once from out/cdsl/prices_load.sql.
+CSV mode (--from/--to/--out) is unchanged.  Stdlib only (requests is imported lazily by src/live/db.py).
 """
 from __future__ import annotations
 
@@ -30,6 +40,8 @@ UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML
       'Chrome/124.0 Safari/537.36')
 SYMBOL, SERIES = 'CDSL', 'EQ'
 SLEEP_S = 0.4
+SERIES_KEY, SERIES_UNIT = 'cdsl_nse_close', 'Rs'
+PREV_TAG = '; prev_close='
 CSV_FIELDS = ['trade_date', 'close', 'prev_close', 'volume', 'source_file', 'source_url']
 EX_FIELDS = ['ex_date', 'prior_session', 'prior_close', 'nse_prev_close', 'ratio', 'method', 'source_file', 'source_url']
 _MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
@@ -154,13 +166,70 @@ def read_closes(path):
         return [(r['trade_date'], float(r['close'])) for r in csv.DictReader(fh)]
 
 
+def read_rows(path):
+    """Full rows of a closes csv (floats parsed), chronological."""
+    with open(path, newline='') as fh:
+        return [dict(r, close=float(r['close']), prev_close=float(r['prev_close']), volume=int(r['volume']))
+                for r in csv.DictReader(fh)]
+
+
+def db_row(r):
+    """sb_cdsl_series row for one session (a dict from collect() / read_rows())."""
+    return {'series_key': SERIES_KEY, 'period_date': r['trade_date'], 'value': r['close'], 'unit': SERIES_UNIT,
+            'is_actual': True, 'source_ref': '%s%s%r' % (r['source_file'], PREV_TAG, float(r['prev_close'])),
+            'url': r['source_url']}
+
+
+def from_db_row(d):
+    """Inverse of db_row: {trade_date, close, prev_close (None if not in source_ref), source_file, source_url}."""
+    name, _, prev = d['source_ref'].partition(PREV_TAG)
+    return {'trade_date': d['period_date'], 'close': float(d['value']), 'prev_close': float(prev) if prev else None,
+            'source_file': name, 'source_url': d['url']}
+
+
+def read_closes_db(reader):
+    """Session rows from sb_cdsl_series, chronological, in the shape collect() returns (a missing prev_close becomes the
+    prior session's close, so the NSE-adjusted-prev_close test cannot fire for that row)."""
+    rows = sorted((from_db_row(d) for d in reader.table('sb_cdsl_series', series_key=SERIES_KEY) if d['value'] is not None),
+                  key=lambda r: r['trade_date'])
+    for prev, cur in zip([None] + rows, rows):
+        if cur['prev_close'] is None:
+            cur['prev_close'] = prev['close'] if prev else cur['close']
+    return rows
+
+
+def sync_db(reader, writer, today, cache_dir, fetch_rows=None, log=print):
+    """Fetch the sessions after the latest stored period_date up to `today` and upsert them. Returns the rows written."""
+    last = reader.latest('sb_cdsl_series', 'period_date', series_key=SERIES_KEY)
+    if last is None:
+        raise RuntimeError('sb_cdsl_series has no %s rows: load out/cdsl/prices_load.sql first' % SERIES_KEY)
+    start = dt.date.fromisoformat(last) + dt.timedelta(days=1)
+    if start > today:
+        log('closes up to date (latest %s)' % last)
+        return []
+    rows = (fetch_rows or collect)(start, today, cache_dir)
+    if rows:
+        writer.upsert('sb_cdsl_series', [db_row(r) for r in rows], on_conflict=('series_key', 'period_date'))
+    log('%d new sessions %s..%s upserted (latest before: %s)' % (
+        len(rows), rows[0]['trade_date'] if rows else '-', rows[-1]['trade_date'] if rows else '-', last))
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--from', dest='start', required=True)
+    ap.add_argument('--from', dest='start')
     ap.add_argument('--to', dest='end', default=dt.date.today().isoformat())
     ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'prices', 'cdsl_nse_closes.csv'))
     ap.add_argument('--cache', default=os.path.join(ROOT, 'out', 'prices', 'nse_cache'))
+    ap.add_argument('--db', action='store_true',
+                    help='incremental: fetch sessions after the latest sb_cdsl_series date and upsert them (service key in env)')
     a = ap.parse_args(argv)
+    if a.db:
+        from .db import SupabaseReader, SupabaseWriter
+        sync_db(SupabaseReader(), SupabaseWriter(), dt.date.today(), a.cache)
+        return 0
+    if not a.start:
+        ap.error('--from is required (or --db)')
     rows = collect(dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end), a.cache)
     write_csv(a.out, CSV_FIELDS, rows)
     ex = find_ex_dates(rows)

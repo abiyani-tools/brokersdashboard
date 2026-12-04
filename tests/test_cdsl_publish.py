@@ -138,7 +138,7 @@ def test_valuation_empty_and_run_record():
     run = BUILT['run']
     assert run['broker'] == 'CDSL' and run['as_of'] == '2026-12-04' and run['switches_on']['aic_source'] == 'm1'
     assert run['notes'] == 'CDSL model (parity, workbook 4 Dec 2026)' and run['engine_version']
-    assert 'valuation.json' in run['valuation_note'] and 'wider columns' in run['valuation_note']
+    assert 'valuation.json' in run['valuation_note'] and 'one sb_cdsl_valuation row per as-of date' in run['valuation_note']
 
 
 def test_json_cli_writes_four_files(tmp_path):
@@ -183,7 +183,7 @@ def test_publish_refuses_when_parity_fails_and_writes_nothing():
     w = Writer()
     counts = P.publish(BUILT, w, 'rid')
     assert w.calls == ['sb_runs', 'sb_cdsl_model_lines', 'sb_cdsl_evidence', 'update']
-    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 12}  # 11 panels + the costs_v2 evidence
+    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 14}  # 11 panels + costs_v2 + inputs_doc + run_doc
 
 
 def test_published_run_is_costs_v2_and_goes_to_sb_runs_as_parity_mode():

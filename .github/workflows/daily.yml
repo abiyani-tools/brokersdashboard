@@ -83,9 +83,26 @@ jobs:
         run: |
           echo "::warning title=PAT model not published::see the PAT step above; the ADR run is unaffected"
           echo "### PAT model NOT published today (ADR runs unaffected)" >> "$GITHUB_STEP_SUMMARY"
-      # CDSL P&L model (published run: workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026) into sb_cdsl_* (run_cdsl_model.py). OFF by default: set the
-      # repository variable CDSL_MODEL_PUBLISH to 'true' once migrations/20261204_sb_cdsl_tables.sql is applied (AB's OK).
-      - name: CDSL model into sb_cdsl_* (published v2 run, off unless vars.CDSL_MODEL_PUBLISH is 'true')
+      # CDSL, both steps OFF by default: set the repository variable CDSL_MODEL_PUBLISH to 'true' once
+      # migrations/20261204_sb_cdsl_tables.sql is applied (AB's OK) and out/cdsl/prices_load.sql is loaded.
+      # Step 1: CDSL's NSE closes (bhavcopy) into sb_cdsl_series, only the sessions after the latest stored date (calendar
+      # days incl. weekends, for special sessions). A failure warns and never stops the run: step 2 then values the latest
+      # closes it has, and the next day's run fetches the gap.
+      - name: CDSL NSE closes into sb_cdsl_series (incremental, off unless vars.CDSL_MODEL_PUBLISH is 'true')
+        id: cdsl_prices
+        if: vars.CDSL_MODEL_PUBLISH == 'true'
+        continue-on-error: true
+        run: python -m src.live.cdsl_nse_prices --db
+      - name: CDSL closes not updated today (NSE archive blocked or table missing)
+        if: steps.cdsl_prices.outcome == 'failure'
+        run: |
+          echo "::warning title=CDSL closes not updated::the NSE close step failed (see it above); the valuation uses the last closes in sb_cdsl_series"
+          echo "### CDSL NSE closes NOT updated today" >> "$GITHUB_STEP_SUMMARY"
+      # Step 2: CDSL P&L model (published run: workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026). Reads the closes
+      # from sb_cdsl_series; refuses unless the parity build (1,044 cells, 0 mismatches) and the v2 actual periods pass.
+      # Writes a NEW sb_runs / sb_cdsl_model_lines / sb_cdsl_evidence run only when the content hash differs from the latest
+      # successful CDSL run's (else logs "unchanged"), and one sb_cdsl_valuation row for the day (latest 30 kept).
+      - name: CDSL model and valuation into sb_cdsl_* (new run only if changed, off unless vars.CDSL_MODEL_PUBLISH is 'true')
         if: vars.CDSL_MODEL_PUBLISH == 'true'
         continue-on-error: true
         run: python3 run_cdsl_model.py --db --publish
