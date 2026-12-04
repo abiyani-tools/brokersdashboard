@@ -15,6 +15,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, ROOT)
 from cdsl_sql_util import FIXTURE, OUT, lit, load_json, write  # noqa: E402
 from src.engine import cdsl_model as CM  # noqa: E402
+from src.live.cdsl_model_publish import stable_float  # noqa: E402
 
 EFFECTIVE = '2026-12-04'
 # lever -> (workbook cell, unit, rule). Cells and rules are those of src/engine/cdsl_model/levers.py and the module docstrings.
@@ -92,7 +93,7 @@ def collect():
     rows = []
     for key, base, val in flatten(levers):
         cell, unit, rule = META[base]
-        rows.append(dict(key=key, effective_from=EFFECTIVE, value=float(val), unit=unit,
+        rows.append(dict(key=key, effective_from=EFFECTIVE, value=stable_float(float(val)), unit=unit,
                          rationale='%s. Rule: %s. Workbook %s, saved %s.' % (cell, rule, fx['meta']['workbook'].rsplit('/', 1)[-1],
                                                                             fx['meta']['mtime'][:10]),
                          set_by='workbook', set_on=EFFECTIVE))

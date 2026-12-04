@@ -308,5 +308,5 @@ def test_inputs_json_round_trips_into_run_model(tmp_path):
     want = CM.run_model(CM.load_workbook_inputs(P.FIXTURE))
     assert base['rows'] == want['rows']
     # the default levers shipped with it are the workbook's, and feeding them back as overrides changes nothing
-    assert json.loads(json.dumps(CM.default_levers(inputs))) == doc['levers']
+    assert P.stable(json.loads(json.dumps(CM.default_levers(inputs)))) == doc['levers']   # shipped at 12 significant digits
     assert CM.run_model(inputs, CM.default_levers(inputs))['rows'] == want['rows']

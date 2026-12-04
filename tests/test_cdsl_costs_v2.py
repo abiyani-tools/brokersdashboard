@@ -209,7 +209,7 @@ def test_cli_parity_flag_writes_the_workbook_run(tmp_path):
     assert r.returncode == 0, r.stderr
     run = json.loads((out / 'run.json').read_text())
     assert 'switches_named' not in run and run['parity_pass'] and run['parity_cells'] == 1044
-    assert hashlib.sha256((out / 'model_lines.json').read_bytes()).hexdigest().startswith('3e057b20')
+    assert hashlib.sha256((out / 'model_lines.json').read_bytes()).hexdigest().startswith('f82d00b7')
 
 
 def test_vectors_fixture_has_the_costs_v2_case():

@@ -260,6 +260,23 @@ SWITCHES = {'costs_v2': {'costs_mode': 'v2'}}
 PUBLISHED_SWITCHES = ('costs_v2',)   # AB approved costs_v2, 4 Dec 2026
 
 
+def stable_float(x):
+    """Round to 12 significant digits (-0.0 -> 0.0). Serialization only, never inside the engine: Python 3.12's float sum()
+    is compensated, so the last 1-2 digits differ from 3.9; 12 digits makes every output byte-identical across versions."""
+    return float(f'{x:.12g}') + 0.0
+
+
+def stable(o):
+    """stable_float applied recursively to a JSON-able structure (ints, bools, str, None untouched)."""
+    if isinstance(o, float):
+        return stable_float(o)
+    if isinstance(o, dict):
+        return {k: stable(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [stable(v) for v in o]
+    return o
+
+
 def build_run(path=FIXTURE, named_switches=()):
     """Everything one run writes. Raises nothing on a parity miss: the caller decides (parity_pass is in 'run').
     named_switches: names from SWITCHES (e.g. ('costs_v2',)); parity is then checked on the actual periods only."""
@@ -287,8 +304,8 @@ def build_run(path=FIXTURE, named_switches=()):
     # the browser recomputes scenarios from this (dashboard/js/35-cdsl-model.js): inputs + default levers, plain JSON
     inputs_doc = {'inputs': inputs, 'levers': CM.default_levers(inputs), 'switches': model['switches']}
     inputs_doc['costs_v2'] = {'evidence': v2src['v2']['evidence'], 'levers': v2src['v2']['levers']}
-    return {'run': run, 'model_lines': lines, 'evidence': evidence, 'valuation': [], 'parity': par,
-            'inputs_doc': inputs_doc}
+    return {'run': stable(run), 'model_lines': stable(lines), 'evidence': stable(evidence), 'valuation': [], 'parity': par,
+            'inputs_doc': stable(inputs_doc)}      # parity was checked on the raw engine values above
 
 
 def costs_v2_evidence_row(fx, model):
@@ -369,7 +386,7 @@ def valuation_doc_from(prices, ex, model_lines):
         'Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv and in '
         'sb_cdsl_series (series_key cdsl_nse_close).',
         'FY27/FY28 EPS are the model\'s r50 (this run); forward P/E = latest close / EPS.'])
-    return doc
+    return stable(doc)
 
 
 def write_json(built, outdir, valuation=None):
