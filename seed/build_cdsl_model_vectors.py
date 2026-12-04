@@ -5,7 +5,7 @@
 Writes: the workbook inputs (plain JSON), the default levers, the base run's `rows` (every row x period), five
 scenarios (seeded random lever overrides, random.Random(20261204); every one varies the Nifty view, a, b, share,
 k growth, residual, employee/IT levers, IPO growth, IPO appetite, the txn drift, the AIC source and the m2 k choice)
-each with its full `rows`, the back-tests of both AIC methods, and SYNTHETIC valuation unit vectors (made-up
+each with its full `rows`, the back-tests of both AIC methods, the costs_v2 case (evidence + two runs), and SYNTHETIC valuation unit vectors (made-up
 prices and EPS, not market data).  Tuple keys of the Python back-tests are written as 'rule|FY'.
 """
 from __future__ import annotations
@@ -104,6 +104,25 @@ def valuation_vectors():
                   'pe_skips_nonpositive_eps': neg})
 
 
+def costs_v2_cases(inputs):
+    """The costs_v2 switch (costs_mode 'v2'): the AR evidence it reads (plain JSON), its levers, and every row / component
+    line, for the base run and one run with overrides (`v2_<name>` keys). The JS mirror reads the evidence from here."""
+    from src.engine.cdsl_model import costs_v2 as C2
+    ev = C2.load_evidence()
+    cases = []
+    for name, ov in (('costs_v2_base', {}),
+                     ('costs_v2_overrides', {'v2_ipf_ratio': 0.043, 'v2_capex_cr_year': 90.0, 'v2_g_employee': 0.12,
+                                             'v2_dep_delta': 0.2, 'v2_impairment_pct_oprev': 0.012})):
+        res = run_model(inputs, ov or None, {'costs_mode': 'v2'}, ev)
+        v2 = res['v2']
+        cases.append({'name': name, 'levers': plain(ov), 'switches': res['switches'], 'rows': plain(res['rows']),
+                      'tag': res['tag'], 'v2_levers': plain(v2['levers']), 'components': plain(v2['components']),
+                      'lines': plain(v2['lines']), 'treasury': plain({r: v for r, v in res['aux']['treasury'].items()})})
+    return {'_about': 'costs_v2 vectors: evidence = data/extracted AR facts as read by costs_v2.load_evidence(); '
+                      'each case = run_model(inputs, levers, {costs_mode: v2}, evidence)',
+            'evidence': plain(ev), 'cases': cases}
+
+
 def build():
     inputs = load_workbook_inputs(FIXTURE)
     levers = default_levers(inputs)
@@ -113,7 +132,7 @@ def build():
             'inputs': plain(inputs), 'levers': plain(levers), 'switches': base['switches'],
             'base': {'rows': plain(base['rows']), 'tag': base['tag']},
             'scenarios': scenarios(inputs, levers), 'backtests': backtests(inputs),
-            'valuation': valuation_vectors()}
+            'valuation': valuation_vectors(), 'costs_v2': costs_v2_cases(inputs)}
 
 
 def main(dst=OUT):

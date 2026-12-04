@@ -58,10 +58,10 @@ def load_fixture(path=FIXTURE):
         return json.load(fh)
 
 
-def run_from_fixture(path=FIXTURE):
-    """(inputs, model, fixture) for the parity run."""
+def run_from_fixture(path=FIXTURE, switches=None):
+    """(inputs, model, fixture) for the parity run (or the named-switch run, e.g. {'costs_mode': 'v2'})."""
     inputs = CM.load_workbook_inputs(path)
-    return inputs, CM.run_model(inputs), load_fixture(path)
+    return inputs, CM.run_model(inputs, None, switches), load_fixture(path)
 
 
 def as_of(fx):
@@ -81,8 +81,9 @@ def engine_version():
 
 
 # ---------------------------------------------------------------- parity gate
-def parity_check(model, fx):
+def parity_check(model, fx, actuals_only=False):
     """Every numeric cached cell of 9_PL_Model rows 10-62, D..AA and AC..AH, against the engine.
+    actuals_only (a named switch that changes estimates, e.g. costs_v2): compare only the periods tagged 'actual'.
     Returns {'n_cached', 'mismatches': [(row, period, cell, kind, want, got)], 'pass'}."""
     cells = fx['cells']['9_PL_Model']
     cols = dict(QCOLS)
@@ -90,6 +91,8 @@ def parity_check(model, fx):
     n, mism = 0, []
     for r in range(10, 63):
         for p, col in cols.items():
+            if actuals_only and model['tag'][p] != 'actual':
+                continue
             x = cells.get('%s%d' % (col, r))
             want = None if x is None else x['v']
             if not _num(want):
@@ -125,6 +128,15 @@ def model_line_rows(model, fx):
                         'unit': info['unit'] or '', 'tag': tag,
                         'method_key': aic_source if r in AIC_ROWS else '',
                         'row_ref': '9_PL_Model!%s%d' % (cols[p], r), 'sort_order': r})
+    # costs_v2 component split: new line keys (v2_*), not workbook rows; FY27 has no total (the H1 split is not disclosed)
+    for i, (key, ln) in enumerate((model.get('v2') or {}).get('lines', {}).items()):
+        for p in QUARTERS + FYS:
+            v = ln['values'].get(p)
+            if v is None:
+                continue
+            out.append({'freq': 'q' if p.startswith('Q') else 'fy', 'period_key': repo_period_key(p), 'line': key,
+                        'label': ln['label'], 'value': float(v), 'unit': ln['unit'], 'tag': model['tag'][p],
+                        'method_key': '', 'row_ref': 'costs_v2:%s' % key, 'sort_order': 1000 + i})
     return out
 
 
@@ -229,21 +241,51 @@ def evidence_rows(inputs, model, fx):
 
 
 # ---------------------------------------------------------------- whole run
-def build_run(path=FIXTURE):
-    """Everything one run writes. Raises nothing on a parity miss: the caller decides (parity_pass is in 'run')."""
-    inputs, model, fx = run_from_fixture(path)
-    par = parity_check(model, fx)
+SWITCHES = {'costs_v2': {'costs_mode': 'v2'}}
+
+
+def build_run(path=FIXTURE, named_switches=()):
+    """Everything one run writes. Raises nothing on a parity miss: the caller decides (parity_pass is in 'run').
+    named_switches: names from SWITCHES (e.g. ('costs_v2',)); parity is then checked on the actual periods only."""
+    sw = {}
+    for n in named_switches:
+        sw.update(SWITCHES[n])
+    inputs, model, fx = run_from_fixture(path, sw or None)
+    par = parity_check(model, fx, actuals_only=bool(sw))
     lines = model_line_rows(model, fx)
     evidence = evidence_rows(inputs, model, fx)
+    if 'v2' in model:
+        evidence.append(costs_v2_evidence_row(fx, model))
     run = {'broker': BROKER, 'engine_version': engine_version(), 'parity_pass': par['pass'],
            'parity_cells': par['n_cached'], 'parity_mismatches': len(par['mismatches']),
            'switches_on': {k: v for k, v in model['switches'].items()}, 'as_of': as_of(fx), 'notes': NOTES,
            'workbook_sha256': fx['meta']['sha256'], 'valuation_note': VALUATION_NOTE,
            'counts': {'sb_cdsl_model_lines': len(lines), 'sb_cdsl_evidence': len(evidence), 'sb_cdsl_valuation': 0}}
+    if sw:
+        run['switches_named'] = list(named_switches)
+        run['parity_scope'] = 'actual periods only (estimates differ by design under %s)' % ', '.join(named_switches)
+        run['notes'] = 'CDSL model (workbook 4 Dec 2026 + switch %s)' % ', '.join(named_switches)
     # the browser recomputes scenarios from this (dashboard/js/35-cdsl-model.js): inputs + default levers, plain JSON
     inputs_doc = {'inputs': inputs, 'levers': CM.default_levers(inputs), 'switches': model['switches']}
+    if 'v2' in model:
+        inputs_doc['costs_v2'] = {'evidence': model['v2']['evidence'], 'levers': model['v2']['levers']}
     return {'run': run, 'model_lines': lines, 'evidence': evidence, 'valuation': [], 'parity': par,
             'inputs_doc': inputs_doc}
+
+
+def costs_v2_evidence_row(fx, model):
+    """One evidence payload for the costs_v2 panel: its levers, the D3/D4/depreciation/CSR tables and where each number is from."""
+    from ..engine.cdsl_model import costs_v2 as C2
+    ev, V = model['v2']['evidence'], model['v2']['levers']
+    payload = {'levers': V, 'ipf_ratio_by_year': C2.ipf_table(ev), 'capex_consolidated': C2.capex_cr('consolidated'),
+               'capex_standalone': C2.capex_cr('standalone'), 'depreciation_fit': C2.dep_fit(ev),
+               'csr_basis': C2.csr_basis_table(ev),
+               'ar_components': {fy: C2.annual_components(ev, fy) for fy in ('FY25', 'FY26')},
+               'source_refs': _refs(fx, 'data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26 notes, pages in each fact)',
+                                    'data/extracted/cdsl_pl_history.json (deck quarterly lines, AR annual P&L)',
+                                    'out/checks/cdsl_cost_evidence_audit.md section 1c (cash-flow capex lines and pages)',
+                                    'docs/CDSL_DASHBOARD_SPEC.md section 3.5 (Tusk defaults) and section 9 (AB D1-D4)')}
+    return {'panel': 'costs', 'chart_key': 'costs_v2', 'payload': payload}
 
 
 def check_finite(rows):

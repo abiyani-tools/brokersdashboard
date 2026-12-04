@@ -488,7 +488,7 @@ def test_lever_override_flows_through_workbook_coupling():
     with pytest.raises(KeyError):
         CM.run_model(INPUTS, {'not_a_lever': 1})
     with pytest.raises(NotImplementedError):
-        CM.run_model(INPUTS, None, {'costs_mode': 'v2'})
+        CM.run_model(INPUTS, None, {'costs_mode': 'not_a_mode'})
 
 
 def test_aic_source_avg_is_mean_of_m1_and_m2():

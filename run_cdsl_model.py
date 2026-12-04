@@ -3,6 +3,8 @@
     python3 run_cdsl_model.py --json [OUTDIR]         dry run: model_lines.json, evidence.json, valuation.json (daily P/E from
                                                        --prices), run.json
                                                        (default out/cdsl/run_<as_of>/); touches no database
+    python3 run_cdsl_model.py --json --switch costs_v2   the same with the costs_v2 driver model on (out/cdsl/run_<as_of>_costs_v2/);
+                                                       parity is checked on actual periods only
     python3 run_cdsl_model.py --db --publish          sb_runs 'running' -> sb_cdsl_* -> 'success' (daily.yml, off unless
                                                        vars.CDSL_MODEL_PUBLISH == 'true'); needs SUPABASE_URL and
                                                        SUPABASE_SERVICE_KEY in the environment
@@ -27,6 +29,8 @@ def main(argv=None):
     ap.add_argument('--json', nargs='?', const='', default=None, metavar='OUTDIR')
     ap.add_argument('--prices', default=P.DEFAULT_PRICES, metavar='CSV',
                     help='NSE closes csv for valuation.json (default out/prices/cdsl_nse_closes.csv; skipped if missing)')
+    ap.add_argument('--switch', action='append', default=[], choices=sorted(P.SWITCHES), metavar='NAME',
+                    help='named switch(es) to turn on (costs_v2); the run goes to out/cdsl/run_<as_of>_<switch>/ unless OUTDIR is given')
     ap.add_argument('--db', action='store_true')
     ap.add_argument('--publish', action='store_true')
     a = ap.parse_args(argv)
@@ -35,14 +39,16 @@ def main(argv=None):
     if a.db != a.publish:
         ap.error('--db and --publish go together')
 
-    built = P.build_run()
+    if a.switch and a.db:
+        ap.error('--switch runs are local JSON only (--db --publish publishes the parity run)')
+    built = P.build_run(named_switches=tuple(a.switch))
     run = built['run']
     print('parity: %s (%d cells, %d mismatches)' % ('PASS' if run['parity_pass'] else 'FAIL', run['parity_cells'],
                                                      run['parity_mismatches']))
     for m in built['parity']['mismatches'][:20]:
         print('  mismatch', m)
     if a.json is not None:
-        outdir = a.json or os.path.join(ROOT, 'out', 'cdsl', 'run_%s' % run['as_of'])
+        outdir = a.json or os.path.join(ROOT, 'out', 'cdsl', '_'.join(['run_%s' % run['as_of']] + a.switch))
         val = P.valuation_doc(a.prices, built['model_lines']) if os.path.exists(a.prices) else None
         P.write_json(built, outdir, val)
         if val is None:

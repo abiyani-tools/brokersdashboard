@@ -19,7 +19,7 @@ FY column rules (parity quirks, named):
 """
 from __future__ import annotations
 
-from . import aic_m1, aic_m2, online, txn, ipo_ca, cas_other, treasury, costs_workbook, actuals
+from . import aic_m1, aic_m2, online, txn, ipo_ca, cas_other, treasury, costs_workbook, costs_v2, actuals
 from .levers import compute_levers
 from .periods import (QUARTERS, FYS, N_ACTUAL, fy_of, quarters_of_fy, quarter_end_date)
 
@@ -35,11 +35,20 @@ def _ratio(a, b):
     return a / b
 
 
-def run(inputs, levers=None, switches=None):
+def run(inputs, levers=None, switches=None, v2_evidence=None):
+    """costs_mode 'v2' (the switch `costs_v2`) needs the AR evidence: pass `v2_evidence` (costs_v2.load_evidence()) or it is
+    loaded from data/extracted. Costs-v2 lever overrides are the keys of `levers` that start with 'v2_'."""
     sw = dict(DEFAULT_SWITCHES)
     sw.update(switches or {})
-    if sw['costs_mode'] != 'workbook':
-        raise NotImplementedError("costs_mode '%s' (costs_v2) is not built: off until AB answers D1-D4" % sw['costs_mode'])
+    if sw['costs_mode'] not in ('workbook', 'v2'):
+        raise NotImplementedError("costs_mode '%s' (known: 'workbook', 'v2')" % sw['costs_mode'])
+    v2on = sw['costs_mode'] == 'v2'
+    v2_ov = {}
+    if levers:
+        v2_ov = {k[3:]: v for k, v in levers.items() if k.startswith('v2_')}
+        levers = {k: v for k, v in levers.items() if not k.startswith('v2_')}
+    if v2_ov and not v2on:
+        raise KeyError('v2_ lever(s) given but costs_mode is not v2: %s' % ', '.join(sorted(v2_ov)))
     if sw['txn_nowcast_source'] != 'typed':
         raise NotImplementedError('live nowcast (src/engine/cdsl.py) is not wired; only the typed nowcast exists')
     L = compute_levers(inputs, levers)
@@ -96,6 +105,12 @@ def run(inputs, levers=None, switches=None):
     tre = {r: {} for r in (31, 32, 33, 34, 35, 36)}
     start = L['treasury_start']
     fy_pat = {}
+    if v2on:
+        ev = v2_evidence or costs_v2.load_evidence()
+        V = costs_v2.levers(L, ev, act, v2_ov)
+        S = costs_v2.new_state(V)
+        pbt_by_fy = dict(V['pbt_hist'])
+        v2q, v2cap, v2start = {}, {}, {}
     for q in est:
         i = QUARTERS.index(q)
         tre[31][q] = start
@@ -105,8 +120,19 @@ def run(inputs, levers=None, switches=None):
         rows[31][q] = rows[23][q] + rows[24][q] + rows[25][q] + rows[26][q]
         rows[30][q] = rows[31][q] + rows[27][q]
         c = costs_workbook.cost_rows(L, rows, q)
-        rows[36][q], rows[37][q], rows[39][q] = c[36], c[37], c[39]
-        rows[38][q] = rows[31][q] * L['sebi_ipf_ratio']
+        if v2on:
+            fy_q = fy_of(q)
+            for fy in ('FY27', 'FY28', 'FY29', 'FY30'):        # FY PBT of earlier FYs is complete when its successor starts
+                qs_ = quarters_of_fy(fy)
+                if fy not in pbt_by_fy and all(x in rows[45] for x in qs_):
+                    pbt_by_fy[fy] = sum(rows[45][x] for x in qs_)
+            costs_v2.fy_params(V, S, fy_q, pbt_by_fy)
+            v2q[q], four = costs_v2.quarter_costs(V, S, q, rows, {26: cas[26], 27: cas[27]}, L, c)
+            rows[36][q], rows[37][q], rows[38][q], rows[39][q] = four[36], four[37], four[38], four[39]
+            v2cap[q], v2start[q] = V['capex_cr_year'] / 4.0, start
+        else:
+            rows[36][q], rows[37][q], rows[39][q] = c[36], c[37], c[39]
+            rows[38][q] = rows[31][q] * L['sebi_ipf_ratio']
         rows[40][q] = rows[36][q] + rows[37][q] + rows[38][q] + rows[39][q]
         rows[45][q] = rows[30][q] - rows[40][q]
         rows[46][q] = rows[45][q] * L['tax_rate']
@@ -119,8 +145,12 @@ def run(inputs, levers=None, switches=None):
             if all(x in rows[47] for x in qs):
                 fy_pat[fy] = sum(rows[47][x] for x in qs)
         tre[34][q] = treasury.dividend(inputs, L, q, fy_pat)
-        tre[35][q] = L['capex'] / 4
-        tre[36][q] = treasury.step(start, tre[33][q], tre[34][q], tre[35][q])
+        if v2on:
+            tre[35][q] = v2cap[q]
+            tre[36][q] = costs_v2.treasury_step(start, tre[33][q], v2q[q]['depreciation'], tre[35][q], tre[34][q])
+        else:
+            tre[35][q] = L['capex'] / 4
+            tre[36][q] = treasury.step(start, tre[33][q], tre[34][q], tre[35][q])
         start = tre[36][q]
 
     # ---- FY columns ----
@@ -155,5 +185,9 @@ def run(inputs, levers=None, switches=None):
     tag.update({fy: ('actual' if fy in ('FY25', 'FY26') else 'estimate') for fy in FYS})
     # drop the empty helper rows
     rows = {r: v for r, v in rows.items() if v}
-    return {'rows': rows, 'tag': tag, 'levers': L, 'switches': sw,
-            'aux': {'online': on, 'txn': tx, 'ipo': ip, 'cas': cas, 'treasury': tre, 'aic_alt': aic_alt}}
+    out = {'rows': rows, 'tag': tag, 'levers': L, 'switches': sw,
+           'aux': {'online': on, 'txn': tx, 'ipo': ip, 'cas': cas, 'treasury': tre, 'aic_alt': aic_alt}}
+    if v2on:
+        lines = costs_v2.component_lines(v2q, S, V, ev, tag, v2cap, v2start)
+        out['v2'] = {'levers': V, 'components': v2q, 'lines': lines, 'state': S, 'evidence': ev}
+    return out
