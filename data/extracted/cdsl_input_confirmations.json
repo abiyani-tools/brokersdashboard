@@ -1,0 +1,1382 @@
+{
+ "items": [
+  {
+   "workbook_cell": "9a_PL_Drivers!B31",
+   "label": "Equity shares outstanding",
+   "workbook_value": 20.9,
+   "official_value": 20.9,
+   "unit": "cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL shareholding pattern, quarter ended 30 Sep 2026 (scanned, read visually; cdslindia.com) (2026-09-30, data/raw/cdsl/CDSL_SHP_30Sep2026.pdf, sha256 4f86d0c57b0cdb75…) p.2, Table I summary, Total shares held (VII) = 20,90,00,000; 14,68,566 holders; promoter BSE Ltd 3,13,50,000 (15%)",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/SHP%20Report%20for%20Website.pdf",
+   "note": "Also AR FY26 Directors' Report share capital (pdf p.74) and Note 13 (pdf p.250, printed 293): 20,90,00,000 equity shares, face value Rs 10, no change in FY26. Sep-26 pattern is the company-filed SHP on cdslindia.com; NSE/BSE copies not retrievable (NSE blocked, BSE data tables did not render)."
+  },
+  {
+   "workbook_cell": "9a_PL_Drivers!B31 (AR cross-check)",
+   "label": "Equity shares outstanding",
+   "workbook_value": 20.9,
+   "official_value": 20.9,
+   "unit": "cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.250, Note 13 Equity share capital: issued/subscribed/paid-up 20,90,00,000 shares of Rs 10 each at 31 Mar 2026; reconciliation pdf p.251",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Bonus: 1:1, 10,45,00,000 shares; Board approval 2 Jul 2024 (FY25-Q1 concall p.3), AGM 17 Aug 2024, record date 24 Aug 2024, allotted as on 25 Aug 2024 (AR FY25 pdf p.57, p.211); authorised capital raised to Rs 300 cr"
+  },
+  {
+   "workbook_cell": "1_Inputs!C6",
+   "label": "Billed folios FY24",
+   "workbook_value": 19.5,
+   "official_value": 19.5,
+   "unit": "cr folios",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.14, CFO: \"previous year, it was at 19.50 crores\" (FY24 bill, averaged over FY23)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Not disclosed on the FY24-Q1 call (p.5-6: management says it does not share folios); first stated on the FY25-Q4 call. FY25-Q1 call also declines (p.11)."
+  },
+  {
+   "workbook_cell": "1_Inputs!C7",
+   "label": "Billed folios FY25",
+   "workbook_value": 22.76,
+   "official_value": 22.76,
+   "unit": "cr folios",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.9, CFO: \"22.76 crores folios that we had billed\" (also p.14, p.16)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "1_Inputs!C8",
+   "label": "Billed folios FY26",
+   "workbook_value": 33.26,
+   "official_value": 33.26,
+   "unit": "cr folios",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.8, CFO: \"average folio for this financial year is 33.26 crores\"",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "FY26-Q4 call p.8 repeats Rs 33.26 cr for FY26."
+  },
+  {
+   "workbook_cell": "1_Inputs!C9",
+   "label": "Billed folios FY27",
+   "workbook_value": 38.73,
+   "official_value": 38.73,
+   "unit": "cr folios",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863…) p.5, CFO: \"the folio is 38.73 crores\" (also p.9; FY26 33.2 recalled p.10)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "1_Inputs!B14",
+   "label": "AIC Q1FY24 consolidated",
+   "workbook_value": 63,
+   "official_value": 63,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.17, Financial performance (Consolidated), Annual Issuer Income bar (printed slide 17)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "1_Inputs!C14",
+   "label": "AIC Q2FY24 consolidated",
+   "workbook_value": 63,
+   "official_value": 63,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.17, Financial performance (Consolidated), Annual Issuer Income bar (printed slide 17)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "1_Inputs!D14",
+   "label": "AIC Q3FY24 consolidated",
+   "workbook_value": 64,
+   "official_value": 64,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.17, Financial performance (Consolidated), Annual Issuer Income bar (printed slide 17)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "1_Inputs!E14",
+   "label": "AIC Q4FY24 consolidated",
+   "workbook_value": 65,
+   "official_value": 65,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 investor deck (2025-05, CDSL_FY25-Q4_InvestorPPT.pdf, sha256 e0261357ed8f1266…) p.17, Financial performance (Consolidated), Annual Issuer Income bar (printed slide 17)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Q4FY24 65 also in FY25-Q1 deck p.17"
+  },
+  {
+   "workbook_cell": "13_Other_Income!B10",
+   "label": "Treasury at Mar-25",
+   "workbook_value": 1477.51,
+   "official_value": 1477.51,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.287, Consolidated balance sheet, Mar-25 column: Other investments (non-current) 52,151.77 + Current investments 78,181.44 + Cash and cash equivalents 3,225.65 + Bank balances other than cash 14,192.48 = Rs 1,47,751.34 lakh",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Excludes investment in associate (4,812.03 lakh). Same lines in FY26-Q4 results (sha 3fd49cb8ddad2069, image PDF)."
+  },
+  {
+   "workbook_cell": "13_Other_Income!B11",
+   "label": "Treasury at Mar-26",
+   "workbook_value": 1521.72,
+   "official_value": 1521.72,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.287, Consolidated balance sheet, Mar-26 column: 71,091.82 + 72,772.59 + 5,140.25 + 3,166.93 = Rs 1,52,171.59 lakh",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Excludes associate (4,843.66 lakh)"
+  },
+  {
+   "workbook_cell": "13_Other_Income!B16",
+   "label": "Net investment in fixed assets FY26",
+   "workbook_value": 54.79,
+   "official_value": 54.79,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.287, Consolidated balance sheet: PPE + CWIP + Intangibles + Intangibles under development = 50,554.95 lakh (Mar-26) vs 45,075.54 (Mar-25); difference 5,479.41 lakh",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "MATCH only on the workbook definition (change in net block = capex less depreciation, not cash capex). Cash-flow statement (AR FY26 pdf p.334): FY26 purchase of PPE+CWIP 9,969.85 + intangibles 2,100.07 - sale proceeds 48.45 = 12,021.47 lakh = Rs 120.21 cr gross cash capex (FY25: 12,440.64+3,134.69-31.06 = 15,544.27 lakh = Rs 155.44 cr). FY26 D&A 6,619.36 lakh."
+  },
+  {
+   "workbook_cell": "13_Other_Income!B14",
+   "label": "FY26 dividend per share",
+   "workbook_value": 12.75,
+   "official_value": 12.75,
+   "unit": "Rs",
+   "verdict": "MATCH",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.18, Board recommended final dividend Rs 12.75 per share (face value Rs 10); also p.49 resolution, p.134 record date 17 Jul 2026, p.252 note",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "FY25 final dividend Rs 12.50 paid in FY26 (p.252). Exchange record-date intimation (25 Jun 2026) not in local filings; AR is the source."
+  },
+  {
+   "workbook_cell": "13_Other_Income!B12",
+   "label": "Q1FY26 investment income (typed 35)",
+   "workbook_value": 35,
+   "official_value": 35,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.9, CFO: CAS Rs 13 cr, e-voting Rs 6.5 cr, \"investment income which is at INR35 crores\"",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!C46",
+   "label": "e-CAS income Q3FY25",
+   "workbook_value": 14,
+   "official_value": 14,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q3 concall (2025-01-27, CDSL_FY25-Q3_Concall_27Jan2025.pdf, sha256 99d6496ebe744b3d…) p.9, eCAS 'INR 14 crores' and eVoting 'INR 5 crores' (rounded)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D46",
+   "label": "e-voting income Q3FY25",
+   "workbook_value": 5,
+   "official_value": 5,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q3 concall (2025-01-27, CDSL_FY25-Q3_Concall_27Jan2025.pdf, sha256 99d6496ebe744b3d…) p.9, eCAS 'INR 14 crores' and eVoting 'INR 5 crores' (rounded)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Rounded to whole crore on the call"
+  },
+  {
+   "workbook_cell": "13_Other_Income!C47",
+   "label": "e-CAS income Q4FY25",
+   "workbook_value": 11,
+   "official_value": 11,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.14, CAS 'INR11 crores', e-voting 'around INR6 crores'",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D47",
+   "label": "e-voting income Q4FY25",
+   "workbook_value": 6,
+   "official_value": 6,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.14, CAS 'INR11 crores', e-voting 'around INR6 crores'",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!C48",
+   "label": "e-CAS income Q1FY26",
+   "workbook_value": 13,
+   "official_value": 13,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.9, CAS INR13 cr, e-voting INR6.5 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D48",
+   "label": "e-voting income Q1FY26",
+   "workbook_value": 6.5,
+   "official_value": 6.5,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.9, CAS INR13 cr, e-voting INR6.5 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!C49",
+   "label": "e-CAS income Q2FY26",
+   "workbook_value": 12,
+   "official_value": 12,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q2 concall (image PDF, read visually) (2025-11-03, CDSL_FY26-Q2_Concall_03Nov2025.pdf, sha256 b844afd1757de495…) p.9, CAS INR12 cr, e-voting INR20 cr (rounded; image PDF, printed 'Page 8 of 12')",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D49",
+   "label": "e-voting income Q2FY26",
+   "workbook_value": 19.77,
+   "official_value": 20,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q2 concall (image PDF, read visually) (2025-11-03, CDSL_FY26-Q2_Concall_03Nov2025.pdf, sha256 b844afd1757de495…) p.9, CAS INR12 cr, e-voting INR20 cr (rounded; image PDF, printed 'Page 8 of 12')",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Call says Rs 20 cr; workbook 19.77 is from the FY26-Q3 call p.7 ('September quarter... INR19.77 crores') - consistent, more precise (FY26-Q3 concall sha 3 c3d7ff0b6ba6d184)."
+  },
+  {
+   "workbook_cell": "13_Other_Income!C50",
+   "label": "e-CAS income Q3FY26",
+   "workbook_value": 12.78,
+   "official_value": 12.78,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q3 concall (2026-02-02, CDSL_FY26-Q3_Concall_02Feb2026.pdf, sha256 c3d7ff0b6ba6d184…) p.7, CAS INR12.78 cr, e-voting INR5.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D50",
+   "label": "e-voting income Q3FY26",
+   "workbook_value": 5.23,
+   "official_value": 5.23,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q3 concall (2026-02-02, CDSL_FY26-Q3_Concall_02Feb2026.pdf, sha256 c3d7ff0b6ba6d184…) p.7, CAS INR12.78 cr, e-voting INR5.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!C51",
+   "label": "e-CAS income Q4FY26",
+   "workbook_value": 12.08,
+   "official_value": 12.08,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a…) p.10, CAS INR12.08 cr, e-voting INR5.58 cr, other operating INR3.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D51",
+   "label": "e-voting income Q4FY26",
+   "workbook_value": 5.58,
+   "official_value": 5.58,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a…) p.10, CAS INR12.08 cr, e-voting INR5.58 cr, other operating INR3.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!C52",
+   "label": "e-CAS income Q1FY27",
+   "workbook_value": 14.8,
+   "official_value": 14.8,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863…) p.6, CAS ~INR14.80 cr, e-voting INR6.32 cr, investment MTM INR43.8 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!D52",
+   "label": "e-voting income Q1FY27",
+   "workbook_value": 6.32,
+   "official_value": 6.32,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863…) p.6, CAS ~INR14.80 cr, e-voting INR6.32 cr, investment MTM INR43.8 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "13_Other_Income!C53",
+   "label": "e-CAS income Q2FY27",
+   "workbook_value": 12.77,
+   "official_value": 12.77,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q2 concall (2026-11-02, CDSL_FY27-Q2_Concall_02Nov2026.pdf, sha256 b578628bbdef7463…) p.7, e-CAS INR12.77 cr, e-voting INR22 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Rs 22 cr is a rounded call figure (no decimals); no deck/results line gives e-voting separately."
+  },
+  {
+   "workbook_cell": "13_Other_Income!D53",
+   "label": "e-voting income Q2FY27",
+   "workbook_value": 22,
+   "official_value": 22,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q2 concall (2026-11-02, CDSL_FY27-Q2_Concall_02Nov2026.pdf, sha256 b578628bbdef7463…) p.7, e-CAS INR12.77 cr, e-voting INR22 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Rs 22 cr is a rounded call figure (no decimals); no deck/results line gives e-voting separately."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E48",
+   "label": "CDSL BO accounts Q1FY24",
+   "workbook_value": 882,
+   "official_value": 882,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business: CDSL's BO accounts as on (in lakhs), Q1FY24..Q1FY25 = 882, 962, 1,047, 1,156, 1,255",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!F48",
+   "label": "IPO/CA income Q1FY24 consolidated",
+   "workbook_value": 10,
+   "official_value": 10,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.17, Financial performance (Consolidated), IPO / CA Income bar",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E49",
+   "label": "CDSL BO accounts Q2FY24",
+   "workbook_value": 962,
+   "official_value": 962,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business: CDSL's BO accounts as on (in lakhs), Q1FY24..Q1FY25 = 882, 962, 1,047, 1,156, 1,255",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!F49",
+   "label": "IPO/CA income Q2FY24 consolidated",
+   "workbook_value": 26,
+   "official_value": 26,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.17, Financial performance (Consolidated), IPO / CA Income bar",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E50",
+   "label": "CDSL BO accounts Q3FY24",
+   "workbook_value": 1047,
+   "official_value": 1047,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business: CDSL's BO accounts as on (in lakhs), Q1FY24..Q1FY25 = 882, 962, 1,047, 1,156, 1,255",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!F50",
+   "label": "IPO/CA income Q3FY24 consolidated",
+   "workbook_value": 31,
+   "official_value": 31,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.17, Financial performance (Consolidated), IPO / CA Income bar",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E51",
+   "label": "CDSL BO accounts Q4FY24",
+   "workbook_value": 1156,
+   "official_value": 1156,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business: CDSL's BO accounts as on (in lakhs), Q1FY24..Q1FY25 = 882, 962, 1,047, 1,156, 1,255",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "10_IPO_CA!F51",
+   "label": "IPO/CA income Q4FY24 consolidated",
+   "workbook_value": 26,
+   "official_value": 26,
+   "unit": "Rs cr",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 investor deck (2025-05, CDSL_FY25-Q4_InvestorPPT.pdf, sha256 e0261357ed8f1266…) p.17, Financial performance (Consolidated), IPO / CA Income bar",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "FY25-Q1 deck p.17 shows Q4FY24 IPO/CA as 27 (before restatement); FY25-Q4 deck p.17 shows 26 (restated). Workbook uses the later figure."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E74",
+   "label": "Holders: Jio Financial Services (Sep-2023)",
+   "workbook_value": 3983144,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E75",
+   "label": "Holders: ITC Hotels (Mar-2025)",
+   "workbook_value": 2573732,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E76",
+   "label": "Holders: Tata Motors (new, demerged) (Dec-2025)",
+   "workbook_value": 6103194,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E77",
+   "label": "Holders: Vedanta Aluminium Metal (Jun-2026)",
+   "workbook_value": 2115856,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E78",
+   "label": "Holders: Vedanta Iron and Steel (Jun-2026)",
+   "workbook_value": 2284228,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E79",
+   "label": "Holders: Vedanta Oil and Gas (Jun-2026)",
+   "workbook_value": 2223728,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E80",
+   "label": "Holders: Vedanta Power (Jun-2026)",
+   "workbook_value": 2285786,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E81",
+   "label": "Holders: HEG Graphite (parent HEG) (Sep-2026)",
+   "workbook_value": 150544,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E82",
+   "label": "Holders: India Glycols resulting cos (parent x2) (Sep-2026)",
+   "workbook_value": 120224,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E83",
+   "label": "Holders: Tieramet (parent Bhagyanagar India) (Sep-2026)",
+   "workbook_value": 32180,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E84",
+   "label": "Holders: HHIL (parent Hindware Home Innovation) (Sep-2026)",
+   "workbook_value": 39184,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E85",
+   "label": "Holders: Apollo Healthtech (parent Apollo Hospitals) (Sep-2026)",
+   "workbook_value": 172863,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E86",
+   "label": "Holders: BASIL (parent BASF India) (Sep-2026)",
+   "workbook_value": 65213,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E87",
+   "label": "Holders: Religare resulting co (parent) (Sep-2026)",
+   "workbook_value": 64023,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E88",
+   "label": "Holders: Globe Enterprises resulting co (parent) (Sep-2026)",
+   "workbook_value": 71819,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "10_IPO_CA!E89",
+   "label": "Holders: Sterling Holiday Resorts (parent Thomas Cook India) (Sep-2026)",
+   "workbook_value": 111438,
+   "official_value": null,
+   "unit": "holders",
+   "verdict": "NOT FOUND",
+   "source_ref": "[SOURCE NEEDED]",
+   "url": null,
+   "note": "Workbook value is from a shareholder-database export (not an official filing). Official source would be the company's SHP for that quarter on NSE/BSE (or scheme document). NSE blocked from this environment and BSE SHP tables did not render; not retrieved."
+  },
+  {
+   "workbook_cell": "1_Inputs!H27",
+   "label": "Annual issuer charge Rs 11 per folio",
+   "workbook_value": 11,
+   "official_value": null,
+   "unit": "Rs per folio",
+   "verdict": "NOT FOUND",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.273, Note 39 confirms SEBI circular CIR/MRD/DP/18/2015 dated 9 Dec 2015 revised annual custody/issuer charges from FY2015-16 (same note in AR FY23 pdf p.217) but states no Rs 11 rate",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "Rs 11 per folio appears only as an analyst's multiplier on the FY25-Q4 call (p.16); CFO replied bills are per SEBI circular 'based on folio and the capital' plus unlisted. Circular text not retrievable from the allowed domains; SEBI-hosted PDF fetched was /19/2015 (outsourcing), not /18/2015. Rate and paragraph still unverified."
+  },
+  {
+   "workbook_cell": "12_Txn_Charges!B7",
+   "label": "Tariff per debit",
+   "workbook_value": 3.5,
+   "official_value": 3.5,
+   "unit": "Rs",
+   "verdict": "MATCH",
+   "source_ref": "CDSL DP Tariff Structure (cdslindia.com) (2025, data/raw/cdsl/CDSL-DP-Tariff-structure-2025.pdf, sha256 aedb3013906d782d…) p.1, Tariff for debit transactions: 'With effect from October 01, 2024, a flat charge of Rs. 3.50 per debit transaction'",
+   "url": "https://www.cdslindia.com/downloads/DP/HowToBecomeaDP/CDSL-DP-Tariff-structure-2025.pdf",
+   "note": "Rs 0.25 discount per debit for female first holder, MF ISINs, bond ISINs. Same text at cdslindia.com/DP/CurrentDPs.html (fetched 2026-12-04). Prior slab tariff (3.25-5.00 by monthly bill) effective 1 Jun 2024."
+  },
+  {
+   "workbook_cell": "9_PL_Model!D62",
+   "label": "CDSL BO accounts Q1FY25",
+   "workbook_value": 1255,
+   "official_value": 1255,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!E62",
+   "label": "CDSL BO accounts Q2FY25",
+   "workbook_value": 1373,
+   "official_value": 1373,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q3 investor deck (2025-01, CDSL_FY25-Q3_InvestorPPT.pdf, sha256 efdd01b81dd7b91c…) p.11, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": "FY25-Q2 deck not in local filings; Q2FY25 value taken from FY25-Q3 deck (also FY25-Q4 deck p.11)"
+  },
+  {
+   "workbook_cell": "9_PL_Model!F62",
+   "label": "CDSL BO accounts Q3FY25",
+   "workbook_value": 1465,
+   "official_value": 1465,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q3 investor deck (2025-01, CDSL_FY25-Q3_InvestorPPT.pdf, sha256 efdd01b81dd7b91c…) p.11, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!G62",
+   "label": "CDSL BO accounts Q4FY25",
+   "workbook_value": 1529,
+   "official_value": 1529,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY25-Q4 investor deck (2025-05, CDSL_FY25-Q4_InvestorPPT.pdf, sha256 e0261357ed8f1266…) p.11, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!H62",
+   "label": "CDSL BO accounts Q1FY26",
+   "workbook_value": 1586,
+   "official_value": 1586,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q1 investor deck (2025-07, CDSL_FY26-Q1_InvestorPPT.pdf, sha256 c5f3145570e6d86d…) p.11, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!I62",
+   "label": "CDSL BO accounts Q2FY26",
+   "workbook_value": 1651,
+   "official_value": 1651,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q2 investor deck (2025-11, CDSL_FY26-Q2_InvestorPPT.pdf, sha256 bcb184cb4e989b5f…) p.12, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!J62",
+   "label": "CDSL BO accounts Q3FY26",
+   "workbook_value": 1727,
+   "official_value": 1727,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q3 investor deck (2026-02, CDSL_FY26-Q3_InvestorPPT.pdf, sha256 9c4502a9b540d4be…) p.12, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!K62",
+   "label": "CDSL BO accounts Q4FY26",
+   "workbook_value": 1801,
+   "official_value": 1801,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY26-Q4 investor deck (2026-05, CDSL_FY26-Q4_InvestorPPT.pdf, sha256 e5171db3e83e28d2…) p.12, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!L62",
+   "label": "CDSL BO accounts Q1FY27",
+   "workbook_value": 1859,
+   "official_value": 1859,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q1 investor deck (2026-08, CDSL_FY27-Q1_InvestorPPT.pdf, sha256 05d45b6df3b739cf…) p.11, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  },
+  {
+   "workbook_cell": "9_PL_Model!M62",
+   "label": "CDSL BO accounts Q2FY27",
+   "workbook_value": 1934,
+   "official_value": 1934,
+   "unit": "lakh",
+   "verdict": "MATCH",
+   "source_ref": "CDSL FY27-Q2 investor deck (2026-11, CDSL_FY27-Q2_InvestorPPT.pdf, sha256 10e58ea8cb737b0e…) p.12, Our Business: CDSL's BO Account as on (in lakhs)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "note": ""
+  }
+ ],
+ "facts": [
+  {
+   "metric": "billed_folios",
+   "period_type": "FY",
+   "period_key": "FY24",
+   "value": 19.5,
+   "unit": "cr",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.14, CFO: \"previous year, it was at 19.50 crores\" (FY24 bill, averaged over FY23)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "billed_folios",
+   "period_type": "FY",
+   "period_key": "FY25",
+   "value": 22.76,
+   "unit": "cr",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.9, CFO: \"22.76 crores folios that we had billed\" (also p.14, p.16)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "billed_folios",
+   "period_type": "FY",
+   "period_key": "FY26",
+   "value": 33.26,
+   "unit": "cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.8, CFO: \"average folio for this financial year is 33.26 crores\"",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "billed_folios",
+   "period_type": "FY",
+   "period_key": "FY27",
+   "value": 38.73,
+   "unit": "cr",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863…) p.5, CFO: \"the folio is 38.73 crores\" (also p.9; FY26 33.2 recalled p.10)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q3FY25",
+   "value": 14,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q3 concall (2025-01-27, CDSL_FY25-Q3_Concall_27Jan2025.pdf, sha256 99d6496ebe744b3d…) p.9, eCAS 'INR 14 crores' and eVoting 'INR 5 crores' (rounded)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q3FY25",
+   "value": 5,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q3 concall (2025-01-27, CDSL_FY25-Q3_Concall_27Jan2025.pdf, sha256 99d6496ebe744b3d…) p.9, eCAS 'INR 14 crores' and eVoting 'INR 5 crores' (rounded)",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q4FY25",
+   "value": 11,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.14, CAS 'INR11 crores', e-voting 'around INR6 crores'",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q4FY25",
+   "value": 6,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224…) p.14, CAS 'INR11 crores', e-voting 'around INR6 crores'",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q1FY26",
+   "value": 13,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.9, CAS INR13 cr, e-voting INR6.5 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q1FY26",
+   "value": 6.5,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q1 concall (2025-07-28, CDSL_FY26-Q1_Concall_28Jul2025.pdf, sha256 caeaeb64fc75ba17…) p.9, CAS INR13 cr, e-voting INR6.5 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q2FY26",
+   "value": 12,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q2 concall (image PDF, read visually) (2025-11-03, CDSL_FY26-Q2_Concall_03Nov2025.pdf, sha256 b844afd1757de495…) p.9, CAS INR12 cr, e-voting INR20 cr (rounded; image PDF, printed 'Page 8 of 12')",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q2FY26",
+   "value": 19.77,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q2 concall (image PDF, read visually) (2025-11-03, CDSL_FY26-Q2_Concall_03Nov2025.pdf, sha256 b844afd1757de495…) p.9, CAS INR12 cr, e-voting INR20 cr (rounded; image PDF, printed 'Page 8 of 12')",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q3FY26",
+   "value": 12.78,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q3 concall (2026-02-02, CDSL_FY26-Q3_Concall_02Feb2026.pdf, sha256 c3d7ff0b6ba6d184…) p.7, CAS INR12.78 cr, e-voting INR5.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q3FY26",
+   "value": 5.23,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q3 concall (2026-02-02, CDSL_FY26-Q3_Concall_02Feb2026.pdf, sha256 c3d7ff0b6ba6d184…) p.7, CAS INR12.78 cr, e-voting INR5.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q4FY26",
+   "value": 12.08,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a…) p.10, CAS INR12.08 cr, e-voting INR5.58 cr, other operating INR3.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q4FY26",
+   "value": 5.58,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a…) p.10, CAS INR12.08 cr, e-voting INR5.58 cr, other operating INR3.23 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q1FY27",
+   "value": 14.8,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863…) p.6, CAS ~INR14.80 cr, e-voting INR6.32 cr, investment MTM INR43.8 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q1FY27",
+   "value": 6.32,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863…) p.6, CAS ~INR14.80 cr, e-voting INR6.32 cr, investment MTM INR43.8 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "ecas_income",
+   "period_type": "Q",
+   "period_key": "Q2FY27",
+   "value": 12.77,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q2 concall (2026-11-02, CDSL_FY27-Q2_Concall_02Nov2026.pdf, sha256 b578628bbdef7463…) p.7, e-CAS INR12.77 cr, e-voting INR22 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "evoting_income",
+   "period_type": "Q",
+   "period_key": "Q2FY27",
+   "value": 22,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q2 concall (2026-11-02, CDSL_FY27-Q2_Concall_02Nov2026.pdf, sha256 b578628bbdef7463…) p.7, e-CAS INR12.77 cr, e-voting INR22 cr",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q1FY24",
+   "value": 882,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q2FY24",
+   "value": 962,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q3FY24",
+   "value": 1047,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q4FY24",
+   "value": 1156,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "txn_charge_per_debit",
+   "period_type": "point",
+   "period_key": "2024-10-01",
+   "value": 3.5,
+   "unit": "Rs",
+   "status": "staged",
+   "source_ref": "CDSL DP Tariff Structure (cdslindia.com) (2025, data/raw/cdsl/CDSL-DP-Tariff-structure-2025.pdf, sha256 aedb3013906d782d…) p.1, flat charge from 1 Oct 2024",
+   "url": "https://www.cdslindia.com/downloads/DP/HowToBecomeaDP/CDSL-DP-Tariff-structure-2025.pdf"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q1FY25",
+   "value": 1255,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q1 investor deck (2024-08, CDSL_FY25-Q1_InvestorPPT.pdf, sha256 523ef1f295f4aa11…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q2FY25",
+   "value": 1373,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q3 investor deck (2025-01, CDSL_FY25-Q3_InvestorPPT.pdf, sha256 efdd01b81dd7b91c…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q3FY25",
+   "value": 1465,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q3 investor deck (2025-01, CDSL_FY25-Q3_InvestorPPT.pdf, sha256 efdd01b81dd7b91c…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q4FY25",
+   "value": 1529,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY25-Q4 investor deck (2025-05, CDSL_FY25-Q4_InvestorPPT.pdf, sha256 e0261357ed8f1266…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q1FY26",
+   "value": 1586,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q1 investor deck (2025-07, CDSL_FY26-Q1_InvestorPPT.pdf, sha256 c5f3145570e6d86d…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q2FY26",
+   "value": 1651,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q2 investor deck (2025-11, CDSL_FY26-Q2_InvestorPPT.pdf, sha256 bcb184cb4e989b5f…) p.12, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q3FY26",
+   "value": 1727,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q3 investor deck (2026-02, CDSL_FY26-Q3_InvestorPPT.pdf, sha256 9c4502a9b540d4be…) p.12, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q4FY26",
+   "value": 1801,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY26-Q4 investor deck (2026-05, CDSL_FY26-Q4_InvestorPPT.pdf, sha256 e5171db3e83e28d2…) p.12, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q1FY27",
+   "value": 1859,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q1 investor deck (2026-08, CDSL_FY27-Q1_InvestorPPT.pdf, sha256 05d45b6df3b739cf…) p.11, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "cdsl_bo_accounts",
+   "period_type": "Q",
+   "period_key": "Q2FY27",
+   "value": 1934,
+   "unit": "lakh",
+   "status": "staged",
+   "source_ref": "CDSL FY27-Q2 investor deck (2026-11, CDSL_FY27-Q2_InvestorPPT.pdf, sha256 10e58ea8cb737b0e…) p.12, Our Business",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "shares_outstanding",
+   "period_type": "point",
+   "period_key": "2026-09-30",
+   "value": 209000000,
+   "unit": "shares",
+   "status": "staged",
+   "source_ref": "CDSL shareholding pattern, quarter ended 30 Sep 2026 (scanned, read visually; cdslindia.com) (2026-09-30, data/raw/cdsl/CDSL_SHP_30Sep2026.pdf, sha256 4f86d0c57b0cdb75…) p.2, Table I total",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/SHP%20Report%20for%20Website.pdf"
+  },
+  {
+   "metric": "bonus_issue_ratio",
+   "period_type": "point",
+   "period_key": "2024-08-24",
+   "value": "1:1 (10,45,00,000 shares; record date 24 Aug 2024; allotted 25 Aug 2024; AGM 17 Aug 2024)",
+   "unit": "ratio",
+   "status": "staged",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.251, Note 13 para 3",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "dividend_per_share_final",
+   "period_type": "FY",
+   "period_key": "FY26",
+   "value": 12.75,
+   "unit": "Rs",
+   "status": "staged",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.18, final dividend",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "treasury_consolidated",
+   "period_type": "point",
+   "period_key": "2025-03-31",
+   "value": 1477.51,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.287, Other inv+Current inv+Cash+Other bank",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  },
+  {
+   "metric": "treasury_consolidated",
+   "period_type": "point",
+   "period_key": "2026-03-31",
+   "value": 1521.72,
+   "unit": "Rs cr",
+   "status": "staged",
+   "source_ref": "CDSL Integrated Annual Report FY26 (2026-05 (accounts signed 2 May 2026), CDSL_AR_FY26.pdf, sha256 d3e743d38816683b…) p.287, Other inv+Current inv+Cash+Other bank",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html"
+  }
+ ],
+ "documents": [
+  {
+   "label": "CDSL Integrated Annual Report FY26",
+   "date": "2026-05 (accounts signed 2 May 2026)",
+   "file": "CDSL_AR_FY26.pdf",
+   "sha256_16": "d3e743d38816683b",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL Integrated Annual Report FY25",
+   "date": "2025",
+   "file": "CDSL_AR_FY25.pdf",
+   "sha256_16": "251f17d4992ab004",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY25-Q1 concall",
+   "date": "2024-08-05",
+   "file": "CDSL_FY25-Q1_Concall_05Aug2024.pdf",
+   "sha256_16": "7c5a08fdea3d38b8",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY25-Q3 concall",
+   "date": "2025-01-27",
+   "file": "CDSL_FY25-Q3_Concall_27Jan2025.pdf",
+   "sha256_16": "99d6496ebe744b3d",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY25-Q4 concall",
+   "date": "2025-05-05",
+   "file": "CDSL_FY25-Q4_Concall_05May2025.pdf",
+   "sha256_16": "2974c9498802f224",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q1 concall",
+   "date": "2025-07-28",
+   "file": "CDSL_FY26-Q1_Concall_28Jul2025.pdf",
+   "sha256_16": "caeaeb64fc75ba17",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q2 concall (image PDF, read visually)",
+   "date": "2025-11-03",
+   "file": "CDSL_FY26-Q2_Concall_03Nov2025.pdf",
+   "sha256_16": "b844afd1757de495",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q3 concall",
+   "date": "2026-02-02",
+   "file": "CDSL_FY26-Q3_Concall_02Feb2026.pdf",
+   "sha256_16": "c3d7ff0b6ba6d184",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q4 concall",
+   "date": "2026-05-04",
+   "file": "CDSL_FY26-Q4_Concall_04May2026.pdf",
+   "sha256_16": "0354415c22d4520a",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY27-Q1 concall",
+   "date": "2026-08-03",
+   "file": "CDSL_FY27-Q1_Concall_03Aug2026.pdf",
+   "sha256_16": "15730f1be5244863",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY27-Q2 concall",
+   "date": "2026-11-02",
+   "file": "CDSL_FY27-Q2_Concall_02Nov2026.pdf",
+   "sha256_16": "b578628bbdef7463",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY25-Q1 investor deck",
+   "date": "2024-08",
+   "file": "CDSL_FY25-Q1_InvestorPPT.pdf",
+   "sha256_16": "523ef1f295f4aa11",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY25-Q3 investor deck",
+   "date": "2025-01",
+   "file": "CDSL_FY25-Q3_InvestorPPT.pdf",
+   "sha256_16": "efdd01b81dd7b91c",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY25-Q4 investor deck",
+   "date": "2025-05",
+   "file": "CDSL_FY25-Q4_InvestorPPT.pdf",
+   "sha256_16": "e0261357ed8f1266",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q1 investor deck",
+   "date": "2025-07",
+   "file": "CDSL_FY26-Q1_InvestorPPT.pdf",
+   "sha256_16": "c5f3145570e6d86d",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q2 investor deck",
+   "date": "2025-11",
+   "file": "CDSL_FY26-Q2_InvestorPPT.pdf",
+   "sha256_16": "bcb184cb4e989b5f",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q3 investor deck",
+   "date": "2026-02",
+   "file": "CDSL_FY26-Q3_InvestorPPT.pdf",
+   "sha256_16": "9c4502a9b540d4be",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY26-Q4 investor deck",
+   "date": "2026-05",
+   "file": "CDSL_FY26-Q4_InvestorPPT.pdf",
+   "sha256_16": "e5171db3e83e28d2",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY27-Q1 investor deck",
+   "date": "2026-08",
+   "file": "CDSL_FY27-Q1_InvestorPPT.pdf",
+   "sha256_16": "05d45b6df3b739cf",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL FY27-Q2 investor deck",
+   "date": "2026-11",
+   "file": "CDSL_FY27-Q2_InvestorPPT.pdf",
+   "sha256_16": "10e58ea8cb737b0e",
+   "url": "https://www.cdslindia.com/InvestorRels/Financial.html",
+   "downloaded": false
+  },
+  {
+   "label": "CDSL shareholding pattern, quarter ended 30 Sep 2026 (scanned, read visually; cdslindia.com)",
+   "date": "2026-09-30",
+   "file": "data/raw/cdsl/CDSL_SHP_30Sep2026.pdf",
+   "sha256_16": "4f86d0c57b0cdb75",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/SHP%20Report%20for%20Website.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL DP Tariff Structure (cdslindia.com)",
+   "date": "2025",
+   "file": "data/raw/cdsl/CDSL-DP-Tariff-structure-2025.pdf",
+   "sha256_16": "aedb3013906d782d",
+   "url": "https://www.cdslindia.com/downloads/DP/HowToBecomeaDP/CDSL-DP-Tariff-structure-2025.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL Financials Q4 FY26 (same file as local FY26-Q4_Results)",
+   "file": "data/raw/cdsl/CDSL_Financials_Q4_2026.pdf",
+   "sha256": "3fd49cb8ddad2069a8b5efbb589cae8fd10afefe00236599fe82c6ed48924975",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/Financials_Q4_2026.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL Financials Q2 FY27",
+   "file": "data/raw/cdsl/CDSL_Financials_Q2_2027.pdf",
+   "sha256": "cbdcb45222ec6065e07b4dc0bfdcfcd022ff6fc2c35b13d8975cf9288252218c",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/Financials_Q2_2027.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL SHP 30 Jun 2026",
+   "file": "data/raw/cdsl/CDSL_SHP_30Jun2026.pdf",
+   "sha256": "e11d740fc6562d3bd3780adfa4cc554284325d6af2afca218ceed77b43edebc0",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/SHP_Report%20_30.06.2026.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL SHP 31 Mar 2026",
+   "file": "data/raw/cdsl/CDSL_SHP_31Mar2026.pdf",
+   "sha256": "aaf5cbd20b8a2acd854780df43f2cb55d0daa0c07c695436e07d85d330cf2812",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/SHP_REPORT_31.03.2026.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL SHP 30 Sep 2026 (full sha)",
+   "file": "data/raw/cdsl/CDSL_SHP_30Sep2026.pdf",
+   "sha256": "4f86d0c57b0cdb7375d73a51965b883b64eeb965c2870737ce81be684e86225d",
+   "url": "https://www.cdslindia.com/downloads/InvestorRels/Financial/SHP%20Report%20for%20Website.pdf",
+   "downloaded": true
+  },
+  {
+   "label": "CDSL DP tariff (full sha)",
+   "file": "data/raw/cdsl/CDSL-DP-Tariff-structure-2025.pdf",
+   "sha256": "aedb3013906d782d875a9b22ea4892e50ce482f1f55f79c1d907c30511ccc90d",
+   "url": "https://www.cdslindia.com/downloads/DP/HowToBecomeaDP/CDSL-DP-Tariff-structure-2025.pdf",
+   "downloaded": true
+  }
+ ],
+ "source_needed": [
+  "[SOURCE NEEDED: holders of Jio Financial Services as of Sep-2023: company shareholding pattern (NSE/BSE) or scheme document; workbook 3,983,144]",
+  "[SOURCE NEEDED: holders of ITC Hotels as of Mar-2025: company shareholding pattern (NSE/BSE) or scheme document; workbook 2,573,732]",
+  "[SOURCE NEEDED: holders of Tata Motors (new, demerged) as of Dec-2025: company shareholding pattern (NSE/BSE) or scheme document; workbook 6,103,194]",
+  "[SOURCE NEEDED: holders of Vedanta Aluminium Metal as of Jun-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 2,115,856]",
+  "[SOURCE NEEDED: holders of Vedanta Iron and Steel as of Jun-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 2,284,228]",
+  "[SOURCE NEEDED: holders of Vedanta Oil and Gas as of Jun-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 2,223,728]",
+  "[SOURCE NEEDED: holders of Vedanta Power as of Jun-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 2,285,786]",
+  "[SOURCE NEEDED: holders of HEG Graphite (parent HEG) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 150,544]",
+  "[SOURCE NEEDED: holders of India Glycols resulting cos (parent x2) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 120,224]",
+  "[SOURCE NEEDED: holders of Tieramet (parent Bhagyanagar India) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 32,180]",
+  "[SOURCE NEEDED: holders of HHIL (parent Hindware Home Innovation) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 39,184]",
+  "[SOURCE NEEDED: holders of Apollo Healthtech (parent Apollo Hospitals) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 172,863]",
+  "[SOURCE NEEDED: holders of BASIL (parent BASF India) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 65,213]",
+  "[SOURCE NEEDED: holders of Religare resulting co (parent) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 64,023]",
+  "[SOURCE NEEDED: holders of Globe Enterprises resulting co (parent) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 71,819]",
+  "[SOURCE NEEDED: holders of Sterling Holiday Resorts (parent Thomas Cook India) as of Sep-2026: company shareholding pattern (NSE/BSE) or scheme document; workbook 111,438]",
+  "[SOURCE NEEDED: SEBI circular CIR/MRD/DP/18/2015 (9 Dec 2015) paragraph stating Rs 11 per folio (ISIN position) annual issuer charge, and CDSL's issuer tariff page]"
+ ]
+}
