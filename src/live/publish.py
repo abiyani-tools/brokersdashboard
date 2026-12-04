@@ -35,6 +35,8 @@ def rows_for(run, run_id):
     broker = run.get('broker', BROKER)
     if broker == 'MOSL':
         calib, daily = P.mosl_calibration_rows(run_id, run['calib'], broker), P.mosl_daily_rows(run_id, run['daily'], broker)
+    elif broker == 'CDSL':
+        calib, daily = P.cdsl_calibration_rows(run_id, run['calib'], broker), P.cdsl_daily_rows(run_id, run['daily'], broker)
     else:
         calib = (P.calibration_rows(run_id, run['calib']) if broker == BROKER
                  else P.groww_calibration_rows(run_id, run['calib'], broker))
@@ -66,6 +68,7 @@ def publish(run, writer, notes_extra=''):
     _check_finite(tables)
     now = lambda: dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     label = (f"switches {run['switches']}" if broker == BROKER
+             else 'CDSL transaction revenue (trailing ratio)' if broker == 'CDSL'
              else f"{broker} switches {'m' if broker == 'MOSL' else 'g'}-{run['switches']}")
     notes = (f"live run, {label}; E5 {len(rep.errors)} blocking / "
              f"{len(rep.find(severity='warning'))} warnings / {len(rep.find(severity='info'))} info"
