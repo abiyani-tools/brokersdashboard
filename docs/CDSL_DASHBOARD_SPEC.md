@@ -380,3 +380,4 @@ Common to all tabs:
 - D4 Capex: Tusk judgement from the last 5 years of capex (AR FY22–FY26), proposed with the evidence in the costs_v2 bridge; feeds depreciation and the treasury roll-forward.
 - D5 Online data and investment income: their own P&L lines (no separate tab).
 - D6 Hosting: build and run on localhost first (`dashboard/` served locally, `/api/*` stubbed from the engine's published JSON); where to host is decided later. No ExchangesDash PR until then.
+- Phase 4 (AB, 4 Dec 2026): stay local. Migration and load SQL drafted, not applied; the localhost dashboard reads the JSON run in out/cdsl/run_<as_of>/. The database steps wait until hosting is decided (D6).
