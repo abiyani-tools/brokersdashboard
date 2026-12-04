@@ -374,3 +374,9 @@ Common to all tabs:
 - Transaction nowcast: the live `src/engine/cdsl.py` replaces the typed 9a B19–B23 as a named switch with a bridge.
 - NSDL months missing in 5_CDSL_Share (Sep-22, May-24, Oct-25): fill from official sources as a named switch with a bridge (share → AIC → P&L).
 - AIC evidence §2b (organic vs new-listing growth) recomputed from the shareholder DB; §3c note written from AB's conclusion.
+- D1 Employee (costs_v2): same quarter last year × (1 + YoY growth of the last two reported quarters); recomputed as each quarter is reported; no taper (AB's words: "keep the employee cost growth as the growth for the last two quarters"). Replaces headcount × cost per head.
+- D2 Fixed / other admin (costs_v2): as the workbook (+10.83% YoY, held flat).
+- D3 IPF ratio: the one the FY21–FY26 data supports; the choice and its evidence shown in the costs_v2 bridge.
+- D4 Capex: Tusk judgement from the last 5 years of capex (AR FY22–FY26), proposed with the evidence in the costs_v2 bridge; feeds depreciation and the treasury roll-forward.
+- D5 Online data and investment income: their own P&L lines (no separate tab).
+- D6 Hosting: build and run on localhost first (`dashboard/` served locally, `/api/*` stubbed from the engine's published JSON); where to host is decided later. No ExchangesDash PR until then.
