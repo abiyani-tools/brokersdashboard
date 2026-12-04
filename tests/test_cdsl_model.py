@@ -541,7 +541,7 @@ def test_valuation_ttm_eps_steps_on_results_dates_synthetic():
     assert valuation.ttm_eps_on(s, '2026-09-01') == 15.0
 
 
-def test_valuation_pe_bands_percentile_implied_price_synthetic():
+def test_valuation_pe_bands_implied_price_synthetic():
     s = [('2026-01-01', 10.0)]
     prices = [('2026-01-0%d' % i, 100.0 + 10 * (i - 1)) for i in range(1, 6)]   # SYNTHETIC 100..140, EPS 10
     pe = valuation.pe_series(prices, s)
@@ -549,11 +549,8 @@ def test_valuation_pe_bands_percentile_implied_price_synthetic():
     vals = [v for _, v in pe]
     b = valuation.bands(vals)
     assert b['mean'] == pytest.approx(12.0)
-    assert b['sd'] == pytest.approx(1.5811388300841898)          # sample SD
-    assert valuation.bands(vals, ddof=0)['sd'] == pytest.approx(1.4142135623730951)
+    assert b['sd'] == pytest.approx(1.5811388300841898)          # sample SD (STDEV.S), as the brokers
     assert b['plus1'] == pytest.approx(12.0 + b['sd']) and b['minus2'] == pytest.approx(12.0 - 2 * b['sd'])
-    assert valuation.percentile_of_current(vals, 12.0) == pytest.approx(60.0)
-    assert valuation.percentile_of_current(vals, 14.0) == pytest.approx(100.0)
     assert valuation.implied_price(12.0, 5.0) == 60.0
     ip = valuation.implied_prices(b, 5.0)
     assert ip['mean'] == pytest.approx(60.0) and ip['plus1'] == pytest.approx(b['plus1'] * 5.0)

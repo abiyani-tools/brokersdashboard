@@ -299,7 +299,7 @@ Common to all tabs:
 
 ### Tab 7: Valuation
 - P/E band chart (TTM) with window toggle **6M / 1Y / 2Y / 3Y / Custom** (date pickers).
-- Readouts: mean, ±1 SD, ±2 SD; current P/E and its percentile in the window.
+- Readouts: mean, ±1 SD, ±2 SD (sample SD, as the brokers' P/E bands); current P/E. No percentile (AB, 4 Dec 2026).
 - Implied price table: band P/E × FY27E / FY28E EPS, base and scenario.
 - Forward P/E on Tusk EPS.
 - Preset windows are published by the engine. Custom is computed in the browser from the published daily P/E series. A test checks that the browser's preset results equal the engine's.

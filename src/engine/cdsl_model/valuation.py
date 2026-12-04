@@ -4,15 +4,14 @@ Definitions
   TTM EPS steps on each RESULTS DATE: after the 4th reported quarter, the TTM EPS in force from a results date is
   the sum of the last four reported quarterly EPS (Rs); it stays flat until the next results date.
   P/E on a day = close / TTM EPS in force that day (days with no TTM EPS, or TTM EPS <= 0, are skipped).
-  Bands over a window of daily P/E: mean, standard deviation, mean +/- 1 SD, mean +/- 2 SD.
-  SD default is the SAMPLE standard deviation (ddof = 1); pass ddof=0 for the population SD.   [open question to AB]
-  Percentile of current = percent of window observations <= the current P/E (0-100, weak inequality).
+  Bands over a window of daily P/E: mean, sample SD (STDEV.S), mean +/- 1 SD and +/- 2 SD, exactly as the brokers'
+  P/E bands (`src/engine/valuation.py` pe_bands; AB, 4 Dec 2026: no percentile).
   Implied price = band P/E x EPS (for example FY28E EPS).
 Dates are ISO strings 'YYYY-MM-DD' (they sort correctly as text).
 """
 from __future__ import annotations
 
-import math
+from ..valuation import mean, stdev_s
 
 
 def ttm_eps_series(quarters):
@@ -50,24 +49,10 @@ def window(pe, start=None, end=None):
     return [(d, v) for d, v in pe if (start is None or d >= start) and (end is None or d <= end)]
 
 
-def mean(values):
-    return sum(values) / len(values)
-
-
-def sd(values, ddof=1):
-    m = mean(values)
-    return math.sqrt(sum((v - m) ** 2 for v in values) / (len(values) - ddof))
-
-
-def bands(values, ddof=1):
-    """Mean, SD and the +/-1, +/-2 SD levels."""
-    m, s = mean(values), sd(values, ddof)
+def bands(values):
+    """Mean, sample SD (STDEV.S, as the brokers' pe_bands) and the +/-1, +/-2 SD levels."""
+    m, s = mean(values), stdev_s(values)
     return {'mean': m, 'sd': s, 'plus1': m + s, 'minus1': m - s, 'plus2': m + 2 * s, 'minus2': m - 2 * s}
-
-
-def percentile_of_current(values, current):
-    """Percent (0-100) of observations <= current."""
-    return 100.0 * sum(1 for v in values if v <= current) / len(values)
 
 
 def implied_price(pe, eps):
