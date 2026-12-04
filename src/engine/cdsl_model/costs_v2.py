@@ -1,4 +1,5 @@
-"""Costs, driver model v2 (the switch `costs_mode='v2'`, named `costs_v2`; OFF by default).
+"""Costs, driver model v2 (the switch `costs_mode='v2'`, named `costs_v2`; the PUBLISHED mode since AB approved it, 4 Dec 2026;
+the engine default stays OFF = workbook parity, the publisher turns it on via PUBLISHED_SWITCHES).
 
 Replaces 9_PL_Model rows 36-39 for the ESTIMATE quarters only (actual quarters stay the typed deck figures).
 Every input is an AR figure from data/extracted/cdsl_cost_evidence_facts.json (consolidated, Rs crore, with the PDF page),
@@ -11,7 +12,8 @@ Components of an estimate quarter q (all Rs crore)
   sebi_fee   = 2.0% x AIC[q]               dp_incentive = 5.2% x AIC[q]
   ipf        = r x (PBT_after_IPF - investment income); closed form IPF = r x Y / (1 + r), Y = PBT_before_IPF - inv. income (D3)
   fixed      = FY fixed base x (1 + lever)^n, phased by the deck "other admin" quarterly pattern of FY26 (D2)
-  kyc        = 21% x online data income    evoting_cost = 22% x e-voting income    ecas_cost = 16% x e-CAS income
+  kyc        = 17.5% x online data income (row 26, deck basis; AB 4 Dec 2026, was 21% = AR online line basis)
+                evoting_cost = 22% x e-voting income    ecas_cost = 16% x e-CAS income
   sms        = Rs 0.68 per average BO account a year / 4 (average of the quarter's opening and closing accounts)
   esign      = Rs 14.5 cr a year / 4       csr = 2% x average PBT of the 3 preceding FYs / 4 (s.135)
   impairment = 1.5% x operating revenue (row 31)
@@ -240,7 +242,9 @@ def employee_growth(rows36, n_actual=N_ACTUAL):
     return sum(rows36[q] for q in last2) / sum(rows36[q] for q in base) - 1.0, last2, base
 
 
-DEFAULTS = {'sebi_pct_aic': 0.02, 'dp_pct_aic': 0.052, 'ipf_ratio': 0.046, 'kyc_pct_online': 0.21,
+# kyc_pct_online 0.175: AB 4 Dec 2026. KYC components FY26 (Rs 31.4366 cr, AR) / row-26 online data income FY26 (Rs 180 cr, deck basis)
+# = 0.174648 -> 17.5%. The earlier 21% was KYC / the AR 'on line data charges' line (Rs 149.5 cr), a smaller base than row 26.
+DEFAULTS = {'sebi_pct_aic': 0.02, 'dp_pct_aic': 0.052, 'ipf_ratio': 0.046, 'kyc_pct_online': 0.175,
             'evoting_cost_pct': 0.22, 'ecas_cost_pct': 0.16, 'sms_rs_per_account': 0.68, 'esign_cr_year': 14.5,
             'csr_pct': 0.02, 'impairment_pct_oprev': 0.015, 'capex_cr_year': 120.0, 'associate_profit_year': 0.0}
 

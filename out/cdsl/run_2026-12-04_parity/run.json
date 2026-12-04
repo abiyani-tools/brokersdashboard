@@ -1,27 +1,23 @@
 {
  "broker": "CDSL",
- "engine_version": "cb34f4a",
+ "engine_version": "a70d395",
  "parity_pass": true,
- "parity_cells": 438,
+ "parity_cells": 1044,
  "parity_mismatches": 0,
  "switches_on": {
   "aic_source": "m1",
   "m2_k_choice": "last",
   "m2_basis": "monthly",
-  "costs_mode": "v2",
+  "costs_mode": "workbook",
   "txn_nowcast_source": "typed"
  },
  "as_of": "2026-12-04",
- "notes": "CDSL model (workbook 4 Dec 2026 + switch costs_v2)",
+ "notes": "CDSL model (parity, workbook 4 Dec 2026)",
  "workbook_sha256": "2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6",
  "valuation_note": "sb_cdsl_valuation rows not built: valuation.json holds the P/E series and bands; the table needs wider columns (quarters, ex-dates, forward block) before it is filled",
  "counts": {
-  "sb_cdsl_model_lines": 1379,
+  "sb_cdsl_model_lines": 1044,
   "sb_cdsl_evidence": 12,
   "sb_cdsl_valuation": 0
- },
- "switches_named": [
-  "costs_v2"
- ],
- "parity_scope": "actual periods only (estimates differ by design under costs_v2)"
+ }
 }

@@ -1,16 +1,17 @@
 """Run the CDSL P&L model and write its rows (Phase 4).
 
-    python3 run_cdsl_model.py --json [OUTDIR]         dry run: model_lines.json, evidence.json, valuation.json (daily P/E from
-                                                       --prices), run.json
-                                                       (default out/cdsl/run_<as_of>/); touches no database
-    python3 run_cdsl_model.py --json --switch costs_v2   the same with the costs_v2 driver model on (out/cdsl/run_<as_of>_costs_v2/);
-                                                       parity is checked on actual periods only
-    python3 run_cdsl_model.py --db --publish          sb_runs 'running' -> sb_cdsl_* -> 'success' (daily.yml, off unless
-                                                       vars.CDSL_MODEL_PUBLISH == 'true'); needs SUPABASE_URL and
-                                                       SUPABASE_SERVICE_KEY in the environment
+    python3 run_cdsl_model.py --json [OUTDIR]         dry run of the PUBLISHED run (costs_v2 on, AB approved 4 Dec 2026):
+                                                       model_lines.json, evidence.json, valuation.json (daily P/E from
+                                                       --prices), run.json (default out/cdsl/run_<as_of>/); touches no database
+    python3 run_cdsl_model.py --json --parity         the pure workbook run, no switches (out/cdsl/run_<as_of>_parity/);
+                                                       must give parity PASS on every cached cell
+    python3 run_cdsl_model.py --db --publish          sb_runs 'running' -> sb_cdsl_* -> 'success' with the published (v2) run
+                                                       (daily.yml, off unless vars.CDSL_MODEL_PUBLISH == 'true'); needs
+                                                       SUPABASE_URL and SUPABASE_SERVICE_KEY in the environment
 
-Parity mode: inputs are the 4 Dec 2026 workbook fixture. Before anything is written every cached 9_PL_Model cell is
-compared with the engine; a miss sets parity_pass false and --db --publish refuses to run.
+Inputs are the 4 Dec 2026 workbook fixture. Gate: the parity build (no switches) must match every cached 9_PL_Model cell
+and the published run must match every cached cell of its actual periods (its estimates differ by design); otherwise
+parity_pass is false and --db --publish refuses to run.
 """
 from __future__ import annotations
 
@@ -29,8 +30,8 @@ def main(argv=None):
     ap.add_argument('--json', nargs='?', const='', default=None, metavar='OUTDIR')
     ap.add_argument('--prices', default=P.DEFAULT_PRICES, metavar='CSV',
                     help='NSE closes csv for valuation.json (default out/prices/cdsl_nse_closes.csv; skipped if missing)')
-    ap.add_argument('--switch', action='append', default=[], choices=sorted(P.SWITCHES), metavar='NAME',
-                    help='named switch(es) to turn on (costs_v2); the run goes to out/cdsl/run_<as_of>_<switch>/ unless OUTDIR is given')
+    ap.add_argument('--parity', action='store_true',
+                    help='build the pure workbook run (no switches) into out/cdsl/run_<as_of>_parity/ unless OUTDIR is given')
     ap.add_argument('--db', action='store_true')
     ap.add_argument('--publish', action='store_true')
     a = ap.parse_args(argv)
@@ -39,16 +40,23 @@ def main(argv=None):
     if a.db != a.publish:
         ap.error('--db and --publish go together')
 
-    if a.switch and a.db:
-        ap.error('--switch runs are local JSON only (--db --publish publishes the parity run)')
-    built = P.build_run(named_switches=tuple(a.switch))
+    if a.parity and a.db:
+        ap.error('--parity is local JSON only (--db --publish publishes the published v2 run)')
+    parity_built = P.build_run()                                    # no switches: the workbook, every cached cell
+    built = parity_built if a.parity else P.build_run(named_switches=P.PUBLISHED_SWITCHES)
     run = built['run']
-    print('parity: %s (%d cells, %d mismatches)' % ('PASS' if run['parity_pass'] else 'FAIL', run['parity_cells'],
-                                                     run['parity_mismatches']))
+    gate = parity_built['run']['parity_pass'] and run['parity_pass']
+    print('parity build (no switches): %s (%d cells, %d mismatches)' % (
+        'PASS' if parity_built['run']['parity_pass'] else 'FAIL', parity_built['run']['parity_cells'],
+        parity_built['run']['parity_mismatches']))
+    if not a.parity:
+        print('published run (%s), actual periods: %s (%d cells, %d mismatches)' % (
+            ', '.join(P.PUBLISHED_SWITCHES), 'PASS' if run['parity_pass'] else 'FAIL', run['parity_cells'],
+            run['parity_mismatches']))
     for m in built['parity']['mismatches'][:20]:
         print('  mismatch', m)
     if a.json is not None:
-        outdir = a.json or os.path.join(ROOT, 'out', 'cdsl', '_'.join(['run_%s' % run['as_of']] + a.switch))
+        outdir = a.json or os.path.join(ROOT, 'out', 'cdsl', 'run_%s%s' % (run['as_of'], '_parity' if a.parity else ''))
         val = P.valuation_doc(a.prices, built['model_lines']) if os.path.exists(a.prices) else None
         P.write_json(built, outdir, val)
         if val is None:
@@ -56,7 +64,7 @@ def main(argv=None):
         print('wrote %s: %s' % (outdir, ', '.join('%s=%d' % kv for kv in run['counts'].items())))
         print('note: ' + run['valuation_note'])
     if a.db and a.publish:
-        if not run['parity_pass']:
+        if not gate:
             print('refused: parity failed, nothing written', file=sys.stderr)
             return 1
         from src.live.db import SupabaseWriter
@@ -64,7 +72,7 @@ def main(argv=None):
         run_id = str(uuid.uuid4())
         counts = P.publish(built, writer, run_id)
         print('published run %s: %s' % (run_id, counts))
-    return 0 if run['parity_pass'] else 1
+    return 0 if gate else 1
 
 
 if __name__ == '__main__':

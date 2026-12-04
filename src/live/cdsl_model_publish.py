@@ -1,7 +1,8 @@
 """CDSL P&L model -> rows for sb_cdsl_model_lines / sb_cdsl_evidence / sb_cdsl_valuation (Phase 4).
 
 Pure builders (no I/O except reading the fixture and `git`), used by run_cdsl_model.py (JSON dry run and DB publish)
-and by tests/test_cdsl_publish.py.  Parity mode: inputs come from the 4 Dec 2026 workbook fixture; a later live loader
+and by tests/test_cdsl_publish.py.  The published run = PUBLISHED_SWITCHES (costs_v2, approved by AB 4 Dec 2026); the pure
+workbook run (no switches) is the parity run.  Inputs come from the 4 Dec 2026 workbook fixture; a later live loader
 replaces `load_workbook_inputs`.  Stdlib only.
 
 Row conventions
@@ -27,6 +28,7 @@ from ..engine.cdsl_model.periods import (QUARTERS, FYS, QCOLS, FYCOLS, repo_peri
 BROKER = 'CDSL'
 FIXTURE = os.path.join(os.path.dirname(__file__), '..', '..', 'tests', 'fixtures', 'cdsl_model_wb_20261204.json')
 NOTES = 'CDSL model (parity, workbook 4 Dec 2026)'
+PUBLISHED_NOTES = 'CDSL model (workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026)'
 AIC_ROWS = (17, 18, 19, 20, 21, 23)
 VALUATION_NOTE = ('sb_cdsl_valuation rows not built: valuation.json holds the P/E series and bands; the table needs '
                   'wider columns (quarters, ex-dates, forward block) before it is filled')
@@ -244,6 +246,7 @@ def evidence_rows(inputs, model, fx):
 
 # ---------------------------------------------------------------- whole run
 SWITCHES = {'costs_v2': {'costs_mode': 'v2'}}
+PUBLISHED_SWITCHES = ('costs_v2',)   # AB approved costs_v2, 4 Dec 2026
 
 
 def build_run(path=FIXTURE, named_switches=()):
@@ -268,7 +271,8 @@ def build_run(path=FIXTURE, named_switches=()):
     if sw:
         run['switches_named'] = list(named_switches)
         run['parity_scope'] = 'actual periods only (estimates differ by design under %s)' % ', '.join(named_switches)
-        run['notes'] = 'CDSL model (workbook 4 Dec 2026 + switch %s)' % ', '.join(named_switches)
+        run['notes'] = (PUBLISHED_NOTES if tuple(named_switches) == PUBLISHED_SWITCHES
+                        else 'CDSL model (workbook 4 Dec 2026 + switch %s)' % ', '.join(named_switches))
     # the browser recomputes scenarios from this (dashboard/js/35-cdsl-model.js): inputs + default levers, plain JSON
     inputs_doc = {'inputs': inputs, 'levers': CM.default_levers(inputs), 'switches': model['switches']}
     inputs_doc['costs_v2'] = {'evidence': v2src['v2']['evidence'], 'levers': v2src['v2']['levers']}
@@ -364,7 +368,7 @@ def publish(built, writer, run_id):
     writer.insert('sb_runs', [dict(run_id=run_id, broker_id=BROKER, mode='parity',   # the workbook-parity model; CDSL 'live' runs are the transaction tracker's
                                     as_of_date=run['as_of'],
                                    started_at=now(), status='running', parity_pass=True,
-                                   code_version='cdsl_model engine (%s)' % run['engine_version'], notes=run['notes'])])
+                                   code_version='cdsl_model engine (%s)%s' % (run['engine_version'], ''.join(' ' + n for n in run.get('switches_named', []))), notes=run['notes'])])
     try:
         tag = lambda rows: [dict(r, run_id=run_id) for r in rows]
         counts = {'sb_cdsl_model_lines': writer.insert('sb_cdsl_model_lines', tag(built['model_lines'])),

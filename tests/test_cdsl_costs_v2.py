@@ -34,7 +34,7 @@ def test_off_is_default_and_model_lines_are_byte_identical(tmp_path):
     built = P.build_run()
     assert 'v2' not in CM.run_model(INPUTS) and built['run']['parity_pass'] and 'switches_named' not in built['run']
     P.write_json(built, str(tmp_path))
-    want = open(os.path.join(ROOT, 'out', 'cdsl', 'run_2026-12-04', 'model_lines.json'), 'rb').read()
+    want = open(os.path.join(ROOT, 'out', 'cdsl', 'run_2026-12-04_parity', 'model_lines.json'), 'rb').read()
     got = (tmp_path / 'model_lines.json').read_bytes()
     assert hashlib.sha256(got).hexdigest() == hashlib.sha256(want).hexdigest()
     assert not any(r['line'].startswith('v2_') for r in built['model_lines'])
@@ -117,7 +117,7 @@ def test_ratio_defaults_apply_to_the_quarters_lines():
     for q in EST:
         c = COMP[q]
         assert c['sebi_fee'] == pytest.approx(0.02 * R[23][q]) and c['dp_incentive'] == pytest.approx(0.052 * R[23][q])
-        assert c['kyc'] == pytest.approx(0.21 * R[26][q])
+        assert c['kyc'] == pytest.approx(0.175 * R[26][q])
         assert c['evoting_cost'] == pytest.approx(0.22 * cas[27][q]) and c['ecas_cost'] == pytest.approx(0.16 * cas[26][q])
         assert c['impairment'] == pytest.approx(0.015 * R[31][q]) and c['esign'] == pytest.approx(3.625)
         i = QUARTERS.index(q)
@@ -176,9 +176,9 @@ def test_backcast_uses_actual_lines_and_reports_the_four_rows():
         assert C2.deck_rows_from_components(C2.annual_components(EV, fy))[38] == pytest.approx(want, abs=0.01)
 
 
-def test_cli_switch_writes_a_run_folder(tmp_path):
+def test_cli_published_run_is_v2(tmp_path):
     out = tmp_path / 'run'
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'run_cdsl_model.py'), '--json', str(out), '--switch', 'costs_v2',
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'run_cdsl_model.py'), '--json', str(out),
                         '--prices', str(tmp_path / 'none.csv')], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr
     run = json.loads((out / 'run.json').read_text())
@@ -190,10 +190,26 @@ def test_cli_switch_writes_a_run_folder(tmp_path):
     assert any(e['chart_key'] == 'costs_v2' and e['payload']['source_refs'] for e in json.loads((out / 'evidence.json').read_text()))
 
 
-def test_default_run_folder_name_for_the_switch():
-    src = open(os.path.join(ROOT, 'run_cdsl_model.py')).read()
-    assert "'_'.join(['run_%s' % run['as_of']] + a.switch)" in src
-    assert os.path.exists(os.path.join(ROOT, 'out', 'cdsl', 'run_2026-12-04_costs_v2', 'model_lines.json'))
+def test_published_switches_and_run_folders():
+    assert P.PUBLISHED_SWITCHES == ('costs_v2',) and C2.DEFAULTS['kyc_pct_online'] == 0.175
+    d = os.path.join(ROOT, 'out', 'cdsl')
+    pub = json.load(open(os.path.join(d, 'run_2026-12-04', 'run.json')))
+    par = json.load(open(os.path.join(d, 'run_2026-12-04_parity', 'run.json')))
+    assert pub['switches_named'] == ['costs_v2'] and pub['parity_pass'] and 'switches_named' not in par
+    assert par['parity_cells'] == 1044 and par['parity_mismatches'] == 0
+    assert not os.path.exists(os.path.join(d, 'run_2026-12-04_costs_v2'))
+    for run in ('run_2026-12-04', 'run_2026-12-04_parity'):
+        assert json.load(open(os.path.join(d, run, 'valuation.json')))['forward']
+
+
+def test_cli_parity_flag_writes_the_workbook_run(tmp_path):
+    out = tmp_path / 'par'
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'run_cdsl_model.py'), '--json', str(out), '--parity',
+                        '--prices', str(tmp_path / 'none.csv')], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stderr
+    run = json.loads((out / 'run.json').read_text())
+    assert 'switches_named' not in run and run['parity_pass'] and run['parity_cells'] == 1044
+    assert hashlib.sha256((out / 'model_lines.json').read_bytes()).hexdigest().startswith('3e057b20')
 
 
 def test_vectors_fixture_has_the_costs_v2_case():

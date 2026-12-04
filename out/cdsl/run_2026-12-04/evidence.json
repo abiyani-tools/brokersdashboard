@@ -912,7 +912,7 @@
     "sebi_pct_aic": 0.02,
     "dp_pct_aic": 0.052,
     "ipf_ratio": 0.046,
-    "kyc_pct_online": 0.21,
+    "kyc_pct_online": 0.175,
     "evoting_cost_pct": 0.22,
     "ecas_cost_pct": 0.16,
     "sms_rs_per_account": 0.68,

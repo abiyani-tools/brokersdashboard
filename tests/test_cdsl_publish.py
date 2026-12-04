@@ -150,7 +150,7 @@ def test_json_cli_writes_four_files(tmp_path):
     for name in ('model_lines', 'evidence', 'valuation', 'run'):
         assert (out / (name + '.json')).exists()
     assert json.loads((out / 'valuation.json').read_text()) == []
-    assert len(json.loads((out / 'model_lines.json').read_text())) == 1044
+    assert len(json.loads((out / 'model_lines.json').read_text())) == 1379   # published v2 run: 1044 + v2 component lines
 
 
 def test_json_cli_writes_valuation_when_prices_exist(tmp_path):
@@ -184,6 +184,26 @@ def test_publish_refuses_when_parity_fails_and_writes_nothing():
     counts = P.publish(BUILT, w, 'rid')
     assert w.calls == ['sb_runs', 'sb_cdsl_model_lines', 'sb_cdsl_evidence', 'update']
     assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 12}  # 11 panels + the costs_v2 evidence
+
+
+def test_published_run_is_costs_v2_and_goes_to_sb_runs_as_parity_mode():
+    pub = P.build_run(named_switches=P.PUBLISHED_SWITCHES)
+    assert P.PUBLISHED_SWITCHES == ('costs_v2',) and pub['run']['switches_named'] == ['costs_v2']
+    assert pub['run']['parity_pass'] and pub['run']['parity_cells'] == 438   # actual periods only
+    rows = {}
+
+    class Writer:
+        def insert(self, t, r, **k):
+            rows[t] = r
+            return len(r)
+
+        def update(self, *a, **k):
+            pass
+
+    P.publish(pub, Writer(), 'rid')
+    rec = rows['sb_runs'][0]
+    assert rec['mode'] == 'parity' and 'costs_v2' in rec['notes'] and rec['code_version'].endswith('costs_v2')
+    assert len(rows['sb_cdsl_model_lines']) == 1379
 
 
 def test_db_publish_needs_env_key(monkeypatch):
