@@ -59,3 +59,10 @@ def quarter_end_date(qkey):
 def quarter_key_from_label(label):
     """Workbook text 'Q4 FY22' -> 'Q4FY22'."""
     return label.replace(' ', '')
+
+
+def repo_period_key(p):
+    """Engine key to the repo's published key: 'Q3FY27' -> 'Q3 FY 2027', 'FY28' -> 'FY 2028'."""
+    if p.startswith('Q'):
+        return 'Q%s FY %d' % (p[1], 2000 + int(p[4:]))
+    return 'FY %d' % (2000 + int(p[2:]))

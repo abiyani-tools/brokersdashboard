@@ -83,6 +83,12 @@ jobs:
         run: |
           echo "::warning title=PAT model not published::see the PAT step above; the ADR run is unaffected"
           echo "### PAT model NOT published today (ADR runs unaffected)" >> "$GITHUB_STEP_SUMMARY"
+      # CDSL P&L model (parity mode, workbook 4 Dec 2026) into sb_cdsl_* (run_cdsl_model.py). OFF by default: set the
+      # repository variable CDSL_MODEL_PUBLISH to 'true' once migrations/20261204_sb_cdsl_tables.sql is applied (AB's OK).
+      - name: CDSL model into sb_cdsl_* (parity run, off unless vars.CDSL_MODEL_PUBLISH is 'true')
+        if: vars.CDSL_MODEL_PUBLISH == 'true'
+        continue-on-error: true
+        run: python3 run_cdsl_model.py --db --publish
       - name: Keep the raw Groww IR page
         if: always()
         uses: actions/upload-artifact@v4

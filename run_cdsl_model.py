@@ -1,0 +1,59 @@
+"""Run the CDSL P&L model and write its rows (Phase 4).
+
+    python3 run_cdsl_model.py --json [OUTDIR]         dry run: model_lines.json, evidence.json, valuation.json, run.json
+                                                       (default out/cdsl/run_<as_of>/); touches no database
+    python3 run_cdsl_model.py --db --publish          sb_runs 'running' -> sb_cdsl_* -> 'success' (daily.yml, off unless
+                                                       vars.CDSL_MODEL_PUBLISH == 'true'); needs SUPABASE_URL and
+                                                       SUPABASE_SERVICE_KEY in the environment
+
+Parity mode: inputs are the 4 Dec 2026 workbook fixture. Before anything is written every cached 9_PL_Model cell is
+compared with the engine; a miss sets parity_pass false and --db --publish refuses to run.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import uuid
+
+from src.live import cdsl_model_publish as P
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--json', nargs='?', const='', default=None, metavar='OUTDIR')
+    ap.add_argument('--db', action='store_true')
+    ap.add_argument('--publish', action='store_true')
+    a = ap.parse_args(argv)
+    if a.json is None and not (a.db and a.publish):
+        ap.error('give --json [OUTDIR] and/or --db --publish')
+    if a.db != a.publish:
+        ap.error('--db and --publish go together')
+
+    built = P.build_run()
+    run = built['run']
+    print('parity: %s (%d cells, %d mismatches)' % ('PASS' if run['parity_pass'] else 'FAIL', run['parity_cells'],
+                                                     run['parity_mismatches']))
+    for m in built['parity']['mismatches'][:20]:
+        print('  mismatch', m)
+    if a.json is not None:
+        outdir = a.json or os.path.join(ROOT, 'out', 'cdsl', 'run_%s' % run['as_of'])
+        P.write_json(built, outdir)
+        print('wrote %s: %s' % (outdir, ', '.join('%s=%d' % kv for kv in run['counts'].items())))
+        print('note: ' + run['valuation_note'])
+    if a.db and a.publish:
+        if not run['parity_pass']:
+            print('refused: parity failed, nothing written', file=sys.stderr)
+            return 1
+        from src.live.db import SupabaseWriter
+        writer = SupabaseWriter()          # reads SUPABASE_URL / SUPABASE_SERVICE_KEY from the environment only
+        run_id = str(uuid.uuid4())
+        counts = P.publish(built, writer, run_id)
+        print('published run %s: %s' % (run_id, counts))
+    return 0 if run['parity_pass'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

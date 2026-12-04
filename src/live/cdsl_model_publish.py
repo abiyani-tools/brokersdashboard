@@ -1,0 +1,284 @@
+"""CDSL P&L model -> rows for sb_cdsl_model_lines / sb_cdsl_evidence / sb_cdsl_valuation (Phase 4).
+
+Pure builders (no I/O except reading the fixture and `git`), used by run_cdsl_model.py (JSON dry run and DB publish)
+and by tests/test_cdsl_publish.py.  Parity mode: inputs come from the 4 Dec 2026 workbook fixture; a later live loader
+replaces `load_workbook_inputs`.  Stdlib only.
+
+Row conventions
+  sb_cdsl_model_lines  line = 'r<row>' (the 9_PL_Model row), label/unit from the workbook, period_key as the rest of the
+                       repo writes it ('Q3 FY 2027', 'FY 2028'), row_ref = '9_PL_Model!<col><row>', sort_order = row,
+                       tag 'actual' | 'estimate' ('scenario' is never published), method_key = the AIC source switch
+                       ('m1') on the AIC build rows (17-21, 23), '' elsewhere.
+  sb_cdsl_evidence     (panel, chart_key) -> payload; every payload carries 'source_refs'.
+  sb_cdsl_valuation    empty until CDSL prices exist (the price table has no CDSL close yet).
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import subprocess
+
+from ..engine import cdsl_model as CM
+from ..engine.cdsl_model import aic_m1, aic_m2, ipo_ca, online, txn
+from ..engine.cdsl_model.periods import (QUARTERS, FYS, QCOLS, FYCOLS, repo_period_key, quarter_end_date)
+
+BROKER = 'CDSL'
+FIXTURE = os.path.join(os.path.dirname(__file__), '..', '..', 'tests', 'fixtures', 'cdsl_model_wb_20261204.json')
+NOTES = 'CDSL model (parity, workbook 4 Dec 2026)'
+AIC_ROWS = (17, 18, 19, 20, 21, 23)
+VALUATION_NOTE = 'sb_cdsl_valuation is empty: no CDSL close price series exists yet (spec section 3.7)'
+
+# Tolerances of the 9_PL_Model parity test (tests/test_cdsl_model.py): Rs crore rows and EPS 0.01 absolute, ratios 1e-6
+# absolute, index levels / holders / accounts / folios 1e-4 relative.
+_CR, _RATIO, _REL = 'cr', 'ratio', 'rel'
+PL_KIND = {}
+for _r in (10, 12, 14, 21, 53, 54, 55, 56, 57, 58):
+    PL_KIND[_r] = _RATIO
+for _r in (11, 13, 15, 17, 62):
+    PL_KIND[_r] = _REL
+for _r in (18, 19, 20, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 36, 37, 38, 39, 40, 41, 42, 45, 46, 47, 48, 49, 50):
+    PL_KIND[_r] = _CR
+
+
+def _within(kind, got, want):
+    if kind == _CR:
+        return abs(got - want) <= 0.01
+    if kind == _RATIO:
+        return abs(got - want) <= 1e-6
+    return abs(got - want) <= 1e-4 * max(abs(want), 1e-12)
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def load_fixture(path=FIXTURE):
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def run_from_fixture(path=FIXTURE):
+    """(inputs, model, fixture) for the parity run."""
+    inputs = CM.load_workbook_inputs(path)
+    return inputs, CM.run_model(inputs), load_fixture(path)
+
+
+def as_of(fx):
+    return fx['meta']['mtime'][:10]
+
+
+def engine_version():
+    sha = os.environ.get('GITHUB_SHA')
+    if not sha:
+        try:
+            root = os.path.join(os.path.dirname(__file__), '..', '..')
+            sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, check=True,
+                                 cwd=root).stdout.strip()
+        except Exception:
+            sha = 'unknown'
+    return sha[:12]
+
+
+# ---------------------------------------------------------------- parity gate
+def parity_check(model, fx):
+    """Every numeric cached cell of 9_PL_Model rows 10-62, D..AA and AC..AH, against the engine.
+    Returns {'n_cached', 'mismatches': [(row, period, cell, kind, want, got)], 'pass'}."""
+    cells = fx['cells']['9_PL_Model']
+    cols = dict(QCOLS)
+    cols.update(FYCOLS)
+    n, mism = 0, []
+    for r in range(10, 63):
+        for p, col in cols.items():
+            x = cells.get('%s%d' % (col, r))
+            want = None if x is None else x['v']
+            if not _num(want):
+                continue
+            n += 1
+            got = model['rows'].get(r, {}).get(p)
+            if got is None:
+                mism.append((r, p, '%s%d' % (col, r), 'MISSING', want, None))
+            elif not _within(PL_KIND[r], got, want):
+                mism.append((r, p, '%s%d' % (col, r), PL_KIND[r], want, got))
+    return {'n_cached': n, 'mismatches': mism, 'pass': n > 0 and not mism}
+
+
+# ---------------------------------------------------------------- sb_cdsl_model_lines
+def model_line_rows(model, fx):
+    """One dict per (line, period) with a value; run_id is added by the writer."""
+    meta = {l['row']: l for l in fx['pl']['lines']}
+    cols = dict(QCOLS)
+    cols.update(FYCOLS)
+    aic_source = model['switches']['aic_source']
+    out = []
+    for r in sorted(model['rows']):
+        info = meta[r]
+        for p in QUARTERS + FYS:
+            v = model['rows'][r].get(p)
+            if v is None:
+                continue
+            tag = model['tag'][p]
+            if tag not in ('actual', 'estimate'):
+                raise ValueError('tag %r is not publishable' % tag)
+            out.append({'freq': 'q' if p.startswith('Q') else 'fy', 'period_key': repo_period_key(p),
+                        'line': 'r%d' % r, 'label': info['label'].strip(), 'value': float(v),
+                        'unit': info['unit'] or '', 'tag': tag,
+                        'method_key': aic_source if r in AIC_ROWS else '',
+                        'row_ref': '9_PL_Model!%s%d' % (cols[p], r), 'sort_order': r})
+    return out
+
+
+# ---------------------------------------------------------------- sb_cdsl_evidence
+def _refs(fx, *extra):
+    m = fx['meta']
+    base = 'CDSL_AIC_Method2_Workings.xlsx (saved %s, sha256 %s)' % (m['mtime'][:10], m['sha256'])
+    return [base] + list(extra)
+
+
+def _m1_regression(inputs):
+    series = aic_m1.mkt_series(inputs)
+    L, _, _, S = aic_m1._derived(series)
+    gate = inputs['typed_in_formula']['holder_regression_first_date']
+    pts = []
+    for i, rec in enumerate(series):
+        if 8 <= rec['row'] <= 50 and rec['date'] >= gate and L[i] is not None and S[i] is not None:
+            pts.append({'date': rec['date'], 'x_nifty500_trailing_return_to_prior_qe': S[i],
+                        'y_holder_growth_qoq': L[i]})
+    return pts
+
+
+def _m2_backtest_rows(bt):
+    return [dict(rule=rule, bill_fy=fy, **{k: v for k, v in rec.items()}) for (rule, fy), rec in sorted(bt.items(),
+            key=lambda kv: (kv[0][0], kv[0][1]))]
+
+
+def evidence_rows(inputs, model, fx):
+    """[{panel, chart_key, payload}] with source_refs in every payload."""
+    L = model['levers']
+    ev = []
+
+    def add(panel, key, payload, *refs):
+        payload = dict(payload)
+        payload['source_refs'] = _refs(fx, *refs)
+        ev.append({'panel': panel, 'chart_key': key, 'payload': payload})
+
+    # ---- AIC method 1 (market holders; the workbook calls it "Method 2")
+    wf = aic_m1.walk_forward(inputs)
+    add('aic', 'm1_backtest', {
+        'rows': [dict(bill_fy=fy, **wf[fy]) for fy in ('FY25', 'FY26', 'FY27')],
+        'mae_folios': wf['mae_folios'], 'mae_aic': wf['mae_aic'], 'note': 'k held at the last calibration (variant c)'},
+        '6_Method2 rows 27-39 and 44-49', '1_Inputs C6:C9 (billed folios), F14:F17 (reported AIC), F21:F24 (residual)',
+        'data/extracted/cdsl_input_confirmations.json (billed_folios facts, CDSL concalls)')
+    add('aic', 'm1_trended_k', {'rows': [dict(bill_fy=fy, **v) for fy, v in aic_m1.trended_k_backtest(inputs).items()],
+                                'rule': 'pred = avg holders x share x k(t-1) x (k(t-1) / k(t-2))'},
+        '9_PL_Model!A71 (quotes -1.8% and -0.5%)', '6_Method2 rows 13, 18-21')
+    pts = _m1_regression(inputs)
+    add('aic', 'm1_regression', {
+        'points': pts, 'a': L['a'], 'b': L['b'], 'r2': L['r2'], 'n': L['n_regression_points'],
+        'x_label': 'Nifty 500 return over the 4 quarters to the prior quarter-end',
+        'y_label': 'Holder growth, quarter on quarter (market-wide, quarter-end holders)'},
+        '9a_PL_Drivers B7:B9', '8a_Mkt_Data rows 8-50 (AP, AQ)', '4_Market_Folios G (shareholder_db_master.xlsx, cleaned)',
+        'data/extracted/cdsl_market_series.json (nifty500_close, niftyindices.com)')
+    corr = []
+    for r in (5, 6, 7, 8):
+        a, b, c = (fx['cells']['8_Mkt_Summary'].get('%s%d' % (col, r)) for col in 'ABC')
+        corr.append({'label': a['v'].strip(), 'value': b['v'], 'cell': '8_Mkt_Summary!B%d' % r, 'where': c['v']})
+    add('aic', 'm1_correlations', {'rows': corr, 'note': 'cached workbook values: evidence only, not model inputs'},
+        '8_Mkt_Summary B5:B8 (cached values)', '8b_Mkt_Results rows 5, 10, 15, 16')
+    cal = aic_m1.calibration(inputs)
+    add('aic', 'm1_k_by_year', {
+        'rows': [{'avg_fy': fy, 'avg_holders_cr': cal['avg_holders'][fy], 'billed_folios_cr': cal['billed'].get(fy),
+                  'm': cal['m'].get(fy), 'share': cal['share'][fy], 'k': cal['k'].get(fy)}
+                 for fy in ('FY23', 'FY24', 'FY25', 'FY26', 'FY27')],
+        'k_growth_last': L['k_growth'], 'note': 'FY27 holds only the to-date average and share (bill not yet raised)'},
+        '6_Method2 rows 13, 18-21', '5_CDSL_Share C62:C66')
+    nc = aic_m1.nowcast_fy28(inputs)
+    add('aic', 'm1_nowcast_fy28', nc, '7_FY28_Estimate B5:B8', '6_Method2!G13')
+
+    # ---- AIC method 2 (BO accounts; the workbook calls it "method 1")
+    m2, tariff = inputs['m2_inputs'], inputs['tariff_rs_per_folio']
+    bases = {}
+    for basis in ('monthly', 'quarter_end'):
+        bt = aic_m2.backtest(m2, tariff, basis)
+        ck = aic_m2.calibrate_k(m2, basis)
+        bases[basis] = {'backtest': _m2_backtest_rows(bt), 'avg_accounts_lakh': ck['avg'], 'k_folios_per_account': ck['k']}
+    add('aic', 'm2_backtest', {'bases': bases,
+                               'note': 'monthly basis = 12-interval average; quarter_end basis = mean of Jun, Sep, Dec, Mar'},
+        'data/extracted/cdsl_market_series.json (cdsl_bo_lakh monthly, SEBI bulletin and cdslindia.com)',
+        '1_Inputs billed folios and reported AIC', 'AIC_method1_backtest.csv (workbook naming)')
+    add('aic', 'm2_k_by_year', {'rows': [{'avg_fy': fy, 'k_monthly': bases['monthly']['k_folios_per_account'][fy],
+                                          'k_quarter_end': bases['quarter_end']['k_folios_per_account'][fy]}
+                                         for fy in aic_m2.AVG_YEARS]},
+        'data/extracted/cdsl_market_series.json (cdsl_bo_lakh)', '1_Inputs billed folios')
+
+    # ---- calibrations behind the other revenue lines
+    ic = ipo_ca.calibration(inputs, L['share'], L['ipo_fee_per_record'])
+    add('ipo', 'ipo_calibration', {
+        'rows': [dict(r, fitted=ic['intercept'] + ic['slope'] * r['ipos_x_accounts'], actual=r['revenue_ex_demerger'])
+                 for r in ic['rows']],
+        'intercept': ic['intercept'], 'slope': ic['slope'], 'rsq': ic['rsq'], 'steyx': ic['steyx'], 'n': ic['n']},
+        '10_IPO_CA rows 48-61 and C63:C67', 'data/extracted/cdsl_market_series.json (ipo_mainboard_count, SEBI bulletin)')
+    oc = online.calibration(inputs)
+    add('online', 'online_calibration', {
+        'rows': [dict(r, actual=r['online_income']) for r in oc['rows']], 'intercept': oc['intercept'],
+        'slope': oc['slope'], 'rsq': oc['rsq'], 'steyx': oc['steyx'], 'n': oc['n']},
+        '11_Online_Data rows 34-42 and C44:C47', 'data/extracted/cdsl_market_series.json (cdsl_bo_lakh, nsdl_accounts_lakh)')
+    add('txn', 'txn_calibration', {'rows': txn.calibration(inputs), 'rs_per_debit': inputs['txn']['rs_per_debit']},
+        '12_Txn_Charges rows 26-33', '9_PL_Model rows 24 and 62 (actual quarters)')
+    return ev
+
+
+# ---------------------------------------------------------------- whole run
+def build_run(path=FIXTURE):
+    """Everything one run writes. Raises nothing on a parity miss: the caller decides (parity_pass is in 'run')."""
+    inputs, model, fx = run_from_fixture(path)
+    par = parity_check(model, fx)
+    lines = model_line_rows(model, fx)
+    evidence = evidence_rows(inputs, model, fx)
+    run = {'broker': BROKER, 'engine_version': engine_version(), 'parity_pass': par['pass'],
+           'parity_cells': par['n_cached'], 'parity_mismatches': len(par['mismatches']),
+           'switches_on': {k: v for k, v in model['switches'].items()}, 'as_of': as_of(fx), 'notes': NOTES,
+           'workbook_sha256': fx['meta']['sha256'], 'valuation_note': VALUATION_NOTE,
+           'counts': {'sb_cdsl_model_lines': len(lines), 'sb_cdsl_evidence': len(evidence), 'sb_cdsl_valuation': 0}}
+    return {'run': run, 'model_lines': lines, 'evidence': evidence, 'valuation': [], 'parity': par}
+
+
+def check_finite(rows):
+    for r in rows:
+        for k, v in r.items():
+            if isinstance(v, float) and not math.isfinite(v):
+                raise ValueError('non-finite %s in %s' % (k, r))
+
+
+def write_json(built, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    for name in ('model_lines', 'evidence', 'valuation', 'run'):
+        with open(os.path.join(outdir, name + '.json'), 'w') as fh:
+            json.dump(built[name], fh, indent=1, sort_keys=False)
+            fh.write('\n')
+
+
+def publish(built, writer, run_id):
+    """sb_runs 'running' -> the three child tables -> 'success' (the pattern of src/live/publish.py)."""
+    import datetime as dt
+    run = built['run']
+    if not run['parity_pass']:
+        raise RuntimeError('parity failed (%d of %d cells); nothing written' % (run['parity_mismatches'], run['parity_cells']))
+    check_finite(built['model_lines'])
+    now = lambda: dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    writer.insert('sb_runs', [dict(run_id=run_id, broker_id=BROKER, mode='parity',   # the workbook-parity model; CDSL 'live' runs are the transaction tracker's
+                                    as_of_date=run['as_of'],
+                                   started_at=now(), status='running', parity_pass=True,
+                                   code_version='cdsl_model engine (%s)' % run['engine_version'], notes=run['notes'])])
+    try:
+        tag = lambda rows: [dict(r, run_id=run_id) for r in rows]
+        counts = {'sb_cdsl_model_lines': writer.insert('sb_cdsl_model_lines', tag(built['model_lines'])),
+                  'sb_cdsl_evidence': writer.insert('sb_cdsl_evidence', tag(built['evidence']))}
+        if built['valuation']:
+            counts['sb_cdsl_valuation'] = writer.insert('sb_cdsl_valuation', tag(built['valuation']))
+    except Exception as e:
+        writer.update('sb_runs', dict(status='failed', finished_at=now(), notes=('%s; FAILED: %s' % (run['notes'], e))[:2000]),
+                      run_id=run_id)
+        raise
+    writer.update('sb_runs', dict(status='success', finished_at=now()), run_id=run_id)
+    return counts
