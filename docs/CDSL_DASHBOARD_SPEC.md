@@ -361,3 +361,16 @@ Common to all tabs:
 - **D6** Depositories mode in ExchangesDash, or CDSL under the Brokers pill (default)?
 - [SOURCE NEEDED] Nifty 500 daily feed confirmed as official; FY25/FY26 IPF base; quarterly PAT for any quarter before Q1 FY25 whose deck isn't in the folder.
 - The memory note on IPO/CA still shows the old 15%-taper account growth; the workbook now uses 16.7% a year (AB, 3 Dec 2026).
+
+---
+
+## 9. Decisions log (AB, 4 Dec 2026)
+
+- Branches `feat/cdsl-dashboard` cut from the latest main in both repos; the 24 Nov CDSL transaction work carried over.
+- Phase 0 questions 4–13 and the engine coder's choices accepted as proposed (`out/checks/phase0_questions.md`); modules keep the spec's names (`aic_m1` = holders, `aic_m2` = BO accounts).
+- Valuation: P/E bands as the brokers' (mean ± 1 / 2 STDEV.S); no percentile.
+- Sources for Phase 3: shares from the latest AR / NSE shareholding pattern; FY24 P&L from AR FY24; quarterly PAT to Q1 FY23 from ARs / decks; typed workbook inputs confirmed against official filings; BO accounts from cdslindia.com (monthly) and the SEBI bulletin; Nifty 500 from official sources only (niftyindices.com), not a broker feed.
+- Rows 28/29: show the investment / ex-investment split where disclosed, otherwise the total only.
+- Transaction nowcast: the live `src/engine/cdsl.py` replaces the typed 9a B19–B23 as a named switch with a bridge.
+- NSDL months missing in 5_CDSL_Share (Sep-22, May-24, Oct-25): fill from official sources as a named switch with a bridge (share → AIC → P&L).
+- AIC evidence §2b (organic vs new-listing growth) recomputed from the shareholder DB; §3c note written from AB's conclusion.
