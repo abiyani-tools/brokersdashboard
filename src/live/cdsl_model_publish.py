@@ -253,11 +253,55 @@ def check_finite(rows):
                 raise ValueError('non-finite %s in %s' % (k, r))
 
 
-def write_json(built, outdir):
+DEFAULT_PRICES = os.path.join(os.path.dirname(__file__), '..', '..', 'out', 'prices', 'cdsl_nse_closes.csv')
+_EXTRACTED = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'extracted')
+SHARES_SOURCE = ('data/extracted/cdsl_input_confirmations.json: 20.9 cr = 20,90,00,000 shares (SHP 30 Sep 2026 p.2; AR FY26 '
+                 'Note 13 p.250); 10.45 cr = 20.9 cr less the 1:1 bonus of 10,45,00,000 shares (AR FY25 p.57, p.211; '
+                 'record date 24 Aug 2024), in force before the NSE ex-date')
+
+
+def valuation_doc(prices_path, model_lines):
+    """valuation.json for a local run: daily P/E, bands, forward P/E. Inputs: NSE closes csv (+ the ex-dates csv beside
+    it), reported quarterly PAT (data/extracted/cdsl_pl_history.json, pat_owners_cr, consolidated Reg 33) and results
+    dates (data/extracted/cdsl_results_dates.json). Nothing here is estimated except FY27/FY28 EPS (model r50)."""
+    import csv
+    from ..engine.cdsl_model import valuation as V
+    from .cdsl_nse_prices import read_closes
+    prices = read_closes(prices_path)
+    with open(os.path.join(os.path.dirname(os.path.abspath(prices_path)), 'cdsl_nse_ex_dates.csv'), newline='') as fh:
+        ex = [dict(r, prior_close=float(r['prior_close']), nse_prev_close=float(r['nse_prev_close']),
+                   ratio=float(r['ratio'])) for r in csv.DictReader(fh)]
+    with open(os.path.join(_EXTRACTED, 'cdsl_pl_history.json')) as fh:
+        pl = json.load(fh)
+    with open(os.path.join(_EXTRACTED, 'cdsl_results_dates.json')) as fh:
+        rd = {x['quarter']: x for x in json.load(fh)['dates']}
+    pat = {f['period_key']: f for f in pl['facts'] if f['metric'] == 'cdsl_pl_pat_owners_cr' and f['period_type'] == 'Q'}
+    quarters = []
+    for k in sorted(rd, key=lambda k: rd[k]['results_date']):
+        if k not in pat:
+            raise ValueError('no consolidated PAT fact for %s' % k)
+        quarters.append({'quarter': k, 'pat_cr': pat[k]['value'], 'results_date': rd[k]['results_date'],
+                         'source': 'PAT: %s | results date: %s' % (pat[k]['source_ref'], rd[k]['source_ref'])})
+    eps = {}
+    for fy, key in (('FY27', 'FY 2027'), ('FY28', 'FY 2028')):
+        eps[fy] = next(r['value'] for r in model_lines if r['line'] == 'r50' and r['period_key'] == key)
+    for e in ex:
+        e['note'] = 'NSE prev_close differs from prior close: 1:1 bonus, record date 24 Aug 2024 (AR FY25 p.57, p.211)'
+    doc = V.build_valuation(prices, quarters, ex, eps, notes=[
+        'Shares: ' + SHARES_SOURCE,
+        'TTM PAT = sum of the last four reported quarters of consolidated profit attributable to owners (pat_owners_cr, '
+        'Reg 33 results, Rs crore), counted from each quarter\'s board-approval date.',
+        'Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv.',
+        'FY27/FY28 EPS are the model\'s r50 (this run); forward P/E = latest close / EPS.'])
+    return doc
+
+
+def write_json(built, outdir, valuation=None):
     os.makedirs(outdir, exist_ok=True)
     for name in ('model_lines', 'evidence', 'valuation', 'run'):
         with open(os.path.join(outdir, name + '.json'), 'w') as fh:
-            json.dump(built[name], fh, indent=1, sort_keys=False)
+            json.dump(valuation if (name == 'valuation' and valuation is not None) else built[name], fh, indent=1,
+                      sort_keys=False)
             fh.write('\n')
     with open(os.path.join(outdir, 'inputs.json'), 'w') as fh:
         json.dump(built['inputs_doc'], fh, indent=1, sort_keys=False)

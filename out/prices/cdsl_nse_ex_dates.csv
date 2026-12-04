@@ -1,0 +1,2 @@
+ex_date,prior_session,prior_close,nse_prev_close,ratio,method,source_file,source_url
+2024-08-23,2024-08-22,2898.1,2898.1,1.8476888747210711,close_break,BhavCopy_NSE_CM_0_0_0_20240823_F_0000.csv.zip,https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240823_F_0000.csv.zip

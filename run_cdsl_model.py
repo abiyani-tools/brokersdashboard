@@ -1,6 +1,7 @@
 """Run the CDSL P&L model and write its rows (Phase 4).
 
-    python3 run_cdsl_model.py --json [OUTDIR]         dry run: model_lines.json, evidence.json, valuation.json, run.json
+    python3 run_cdsl_model.py --json [OUTDIR]         dry run: model_lines.json, evidence.json, valuation.json (daily P/E from
+                                                       --prices), run.json
                                                        (default out/cdsl/run_<as_of>/); touches no database
     python3 run_cdsl_model.py --db --publish          sb_runs 'running' -> sb_cdsl_* -> 'success' (daily.yml, off unless
                                                        vars.CDSL_MODEL_PUBLISH == 'true'); needs SUPABASE_URL and
@@ -24,6 +25,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--json', nargs='?', const='', default=None, metavar='OUTDIR')
+    ap.add_argument('--prices', default=P.DEFAULT_PRICES, metavar='CSV',
+                    help='NSE closes csv for valuation.json (default out/prices/cdsl_nse_closes.csv; skipped if missing)')
     ap.add_argument('--db', action='store_true')
     ap.add_argument('--publish', action='store_true')
     a = ap.parse_args(argv)
@@ -40,7 +43,10 @@ def main(argv=None):
         print('  mismatch', m)
     if a.json is not None:
         outdir = a.json or os.path.join(ROOT, 'out', 'cdsl', 'run_%s' % run['as_of'])
-        P.write_json(built, outdir)
+        val = P.valuation_doc(a.prices, built['model_lines']) if os.path.exists(a.prices) else None
+        P.write_json(built, outdir, val)
+        if val is None:
+            print('valuation.json left empty: no prices file at %s' % a.prices)
         print('wrote %s: %s' % (outdir, ', '.join('%s=%d' % kv for kv in run['counts'].items())))
         print('note: ' + run['valuation_note'])
     if a.db and a.publish:

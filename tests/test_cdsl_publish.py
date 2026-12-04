@@ -143,13 +143,24 @@ def test_valuation_empty_and_run_record():
 
 def test_json_cli_writes_four_files(tmp_path):
     out = tmp_path / 'run'
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'run_cdsl_model.py'), '--json', str(out)],
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'run_cdsl_model.py'), '--json', str(out),
+                        '--prices', str(tmp_path / 'none.csv')],
                        capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr
     for name in ('model_lines', 'evidence', 'valuation', 'run'):
         assert (out / (name + '.json')).exists()
     assert json.loads((out / 'valuation.json').read_text()) == []
     assert len(json.loads((out / 'model_lines.json').read_text())) == 1044
+
+
+def test_json_cli_writes_valuation_when_prices_exist(tmp_path):
+    out = tmp_path / 'run'
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'run_cdsl_model.py'), '--json', str(out)],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stderr
+    v = json.loads((out / 'valuation.json').read_text())
+    assert set(v) >= {'daily', 'quarters', 'ex_dates', 'bands', 'forward', 'implied_price_fy28', 'notes'}
+    assert [e['ex_date'] for e in v['ex_dates']] == ['2024-08-23']
 
 
 def test_publish_refuses_when_parity_fails_and_writes_nothing():
