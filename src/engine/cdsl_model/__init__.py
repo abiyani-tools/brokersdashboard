@@ -1,0 +1,34 @@
+"""CDSL model engine: Python port of the CDSL_AIC_Method2_Workings.xlsx P&L chain (plain functions, stdlib only).
+
+Entry points
+  load_workbook_inputs(fixture_path)       inputs.py   -> plain dict of INPUTS (typed workbook cells, with source refs)
+  default_levers(inputs)                   levers computed from inputs exactly as the workbook does
+  run_model(inputs, levers=None, switches=None) -> {'rows': {row: {period: value}}, 'tag': {period: 'actual'|'estimate'},
+                                                  'levers': ..., 'switches': ..., 'aux': ...}
+
+Period keys: 'Q1FY25'..'Q4FY30' (24 quarters, workbook columns D..AA) and 'FY25'..'FY30' (AC..AH).
+Row numbers are the 9_PL_Model rows (10..62).  Switches (all default to workbook parity):
+  aic_source   'm1' | 'm2' | 'avg'        (m1 = holders method, m2 = BO-accounts method)
+  m2_k_choice  'last' | 'mean4' | 'trend' (folios per account used by m2 for FY28+ bills)
+  costs_mode   'workbook'                 (costs_v2 not built)
+  txn_nowcast_source 'typed'              (live nowcast from src/engine/cdsl.py is a later switch)
+"""
+from __future__ import annotations
+
+from .periods import QUARTERS, FYS, QCOLS, FYCOLS, PERIOD_COLS, N_ACTUAL
+from .inputs import load_workbook_inputs
+from .levers import compute_levers
+from .pl import run as _run, DEFAULT_SWITCHES
+
+
+def default_levers(inputs):
+    """Levers computed from inputs exactly as the workbook does (no overrides)."""
+    return compute_levers(inputs)
+
+
+def run_model(inputs, levers=None, switches=None):
+    """Run the P&L model. `levers` = overrides by lever name (see levers.py); `switches` = see module docstring."""
+    return _run(inputs, levers, switches)
+
+
+PERIODS = QUARTERS + FYS
