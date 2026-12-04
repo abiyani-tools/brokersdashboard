@@ -10,7 +10,8 @@ Row conventions
                        tag 'actual' | 'estimate' ('scenario' is never published), method_key = the AIC source switch
                        ('m1') on the AIC build rows (17-21, 23), '' elsewhere.
   sb_cdsl_evidence     (panel, chart_key) -> payload; every payload carries 'source_refs'.
-  sb_cdsl_valuation    empty until CDSL prices exist (the price table has no CDSL close yet).
+  sb_cdsl_valuation    not filled yet: valuation.json (NSE closes, P/E bands) is written locally, but the table's
+                       columns cannot carry its quarters, ex-dates or forward block; widen the migration first.
 """
 from __future__ import annotations
 
@@ -27,7 +28,8 @@ BROKER = 'CDSL'
 FIXTURE = os.path.join(os.path.dirname(__file__), '..', '..', 'tests', 'fixtures', 'cdsl_model_wb_20261204.json')
 NOTES = 'CDSL model (parity, workbook 4 Dec 2026)'
 AIC_ROWS = (17, 18, 19, 20, 21, 23)
-VALUATION_NOTE = 'sb_cdsl_valuation is empty: no CDSL close price series exists yet (spec section 3.7)'
+VALUATION_NOTE = ('sb_cdsl_valuation rows not built: valuation.json holds the P/E series and bands; the table needs '
+                  'wider columns (quarters, ex-dates, forward block) before it is filled')
 
 # Tolerances of the 9_PL_Model parity test (tests/test_cdsl_model.py): Rs crore rows and EPS 0.01 absolute, ratios 1e-6
 # absolute, index levels / holders / accounts / folios 1e-4 relative.
@@ -254,8 +256,10 @@ def build_run(path=FIXTURE, named_switches=()):
     par = parity_check(model, fx, actuals_only=bool(sw))
     lines = model_line_rows(model, fx)
     evidence = evidence_rows(inputs, model, fx)
-    if 'v2' in model:
-        evidence.append(costs_v2_evidence_row(fx, model))
+    # the costs_v2 evidence and levers ride along in every run (the browser's Workbook | v2 toggle needs them);
+    # in a workbook run they come from a side v2 run and change no model line
+    v2src = model if 'v2' in model else run_from_fixture(path, dict(SWITCHES['costs_v2']))[1]
+    evidence.append(costs_v2_evidence_row(fx, v2src))
     run = {'broker': BROKER, 'engine_version': engine_version(), 'parity_pass': par['pass'],
            'parity_cells': par['n_cached'], 'parity_mismatches': len(par['mismatches']),
            'switches_on': {k: v for k, v in model['switches'].items()}, 'as_of': as_of(fx), 'notes': NOTES,
@@ -267,8 +271,7 @@ def build_run(path=FIXTURE, named_switches=()):
         run['notes'] = 'CDSL model (workbook 4 Dec 2026 + switch %s)' % ', '.join(named_switches)
     # the browser recomputes scenarios from this (dashboard/js/35-cdsl-model.js): inputs + default levers, plain JSON
     inputs_doc = {'inputs': inputs, 'levers': CM.default_levers(inputs), 'switches': model['switches']}
-    if 'v2' in model:
-        inputs_doc['costs_v2'] = {'evidence': model['v2']['evidence'], 'levers': model['v2']['levers']}
+    inputs_doc['costs_v2'] = {'evidence': v2src['v2']['evidence'], 'levers': v2src['v2']['levers']}
     return {'run': run, 'model_lines': lines, 'evidence': evidence, 'valuation': [], 'parity': par,
             'inputs_doc': inputs_doc}
 

@@ -2355,5 +2355,657 @@
   "m2_basis": "monthly",
   "costs_mode": "workbook",
   "txn_nowcast_source": "typed"
+ },
+ "costs_v2": {
+  "evidence": {
+   "series": {
+    "sebi": {
+     "FY21": 2.0658,
+     "FY22": 2.6795,
+     "FY23": 4.0498,
+     "FY24": 5.4062,
+     "FY25": 6.6265,
+     "FY26": 9.0494
+    },
+    "ipf": {
+     "FY21": 8.23,
+     "FY22": 13.601,
+     "FY23": 12.5511,
+     "FY24": 18.5431,
+     "FY25": 25.9411,
+     "FY26": 23.7528
+    },
+    "dp": {
+     "FY21": 4.3729,
+     "FY22": 5.8618,
+     "FY23": 9.6724,
+     "FY24": 13.6123,
+     "FY25": 17.0472,
+     "FY26": 23.7423
+    },
+    "it": {
+     "FY21": 19.9102,
+     "FY22": 26.4269,
+     "FY23": 38.3955,
+     "FY24": 63.3232,
+     "FY25": 113.1596,
+     "FY26": 162.2206
+    },
+    "kyc": {
+     "FY21": 20.0904,
+     "FY22": 35.532199999999996,
+     "FY23": 24.617099999999997,
+     "FY24": 36.571,
+     "FY25": 37.1404,
+     "FY26": 31.4366
+    },
+    "evoting_cost": {
+     "FY22": 2.1427,
+     "FY23": 4.8025,
+     "FY24": 6.2366,
+     "FY25": 7.9045,
+     "FY26": 8.2563
+    },
+    "ecas_cost": {
+     "FY21": 4.6272,
+     "FY22": 5.838,
+     "FY23": 5.4315,
+     "FY24": 9.4448,
+     "FY25": 9.5306,
+     "FY26": 7.9742
+    },
+    "sms": {
+     "FY21": 2.7173,
+     "FY22": 8.0389,
+     "FY23": 7.2245,
+     "FY24": 12.5426,
+     "FY25": 13.9714,
+     "FY26": 8.3726
+    },
+    "postage": {
+     "FY21": 1.3024,
+     "FY22": 5.2136,
+     "FY23": 2.791,
+     "FY24": 3.1245,
+     "FY25": 3.2069,
+     "FY26": 2.9742
+    },
+    "esign_cost": {
+     "FY22": 0.0,
+     "FY23": 0.0116,
+     "FY24": 2.1238,
+     "FY25": 9.7599,
+     "FY26": 14.5379
+    },
+    "csr": {
+     "FY21": 2.5405,
+     "FY22": 3.3249,
+     "FY23": 5.212,
+     "FY24": 7.0008,
+     "FY25": 8.8653,
+     "FY26": 10.4295
+    },
+    "other_exp_total": {
+     "FY21": 80.8739,
+     "FY22": 126.5112,
+     "FY23": 143.8009,
+     "FY24": 218.3981,
+     "FY25": 326.3572,
+     "FY26": 381.963
+    },
+    "dep": {
+     "FY21": 9.2005,
+     "FY22": 11.4628,
+     "FY23": 19.4804,
+     "FY24": 27.2337,
+     "FY25": 48.9843,
+     "FY26": 66.1936
+    },
+    "impairment": {
+     "FY21": 9.68,
+     "FY22": 7.4175,
+     "FY23": 7.0886,
+     "FY24": 8.042,
+     "FY25": 9.6314,
+     "FY26": 20.5408
+    },
+    "emp": {
+     "FY21": 41.3333,
+     "FY22": 50.5503,
+     "FY23": 80.854,
+     "FY24": 96.4253,
+     "FY25": 121.9256,
+     "FY26": 156.5354
+    },
+    "other_income": {
+     "FY21": 56.917,
+     "FY22": 54.5688,
+     "FY23": 65.8483,
+     "FY24": 95.0473,
+     "FY25": 116.9787,
+     "FY26": 93.5766
+    },
+    "pbt_pre_assoc": {
+     "FY21": 259.5234,
+     "FY22": 409.9592,
+     "FY23": 369.5777,
+     "FY24": 557.0947,
+     "FY25": 692.2625,
+     "FY26": 613.089
+    },
+    "assoc_fact": {
+     "FY26": -4.1035
+    },
+    "aic_ar": {
+     "FY21": 86.1189,
+     "FY22": 115.4021,
+     "FY23": 183.2151,
+     "FY24": 254.5997,
+     "FY25": 325.5533,
+     "FY26": 456.3619
+    },
+    "online_ar": {
+     "FY21": 56.1677,
+     "FY22": 119.9796,
+     "FY23": 91.8054,
+     "FY24": 159.4553,
+     "FY25": 207.3143,
+     "FY26": 149.516
+    },
+    "ecas_inc": {
+     "FY21": 12.5864,
+     "FY22": 16.2437,
+     "FY23": 22.8533,
+     "FY24": 34.1627,
+     "FY25": 46.8797,
+     "FY26": 50.3391
+    },
+    "evoting_inc": {
+     "FY21": 6.6183,
+     "FY22": 8.9971,
+     "FY23": 23.8903,
+     "FY24": 25.777,
+     "FY25": 33.798,
+     "FY26": 37.121
+    },
+    "esign_inc": {
+     "FY21": 0.0,
+     "FY22": 0.0008,
+     "FY23": 0.1476,
+     "FY24": 2.4525,
+     "FY25": 15.9756,
+     "FY26": 20.3189
+    },
+    "sa_pbt": {
+     "FY21": 206.3658,
+     "FY22": 337.3467,
+     "FY23": 344.4889,
+     "FY24": 472.7941,
+     "FY25": 593.5328,
+     "FY26": 603.5542
+    },
+    "sa_other_income": {
+     "FY21": 41.766,
+     "FY22": 65.3276,
+     "FY23": 93.4679,
+     "FY24": 101.9331,
+     "FY25": 136.3684,
+     "FY26": 135.4539
+    },
+    "headcount": {
+     "FY21": 221.0,
+     "FY22": 246.0,
+     "FY23": 279.0,
+     "FY24": 335.0,
+     "FY25": 403.0,
+     "FY26": 494.0
+    }
+   },
+   "src": {
+    "sebi": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 3]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 39]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 74]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 110]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 148]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 186]"
+    },
+    "ipf": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 10]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 46]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 82]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 118]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 156]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 194]"
+    },
+    "dp": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 16]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 54]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 92]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 128]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 166]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 204]"
+    },
+    "it": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 9]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 45]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 81]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 117]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 155]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 193]"
+    },
+    "kyc": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 2] + AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 12] + AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 18] + AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 22]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 37] + AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 38] + AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 56] + AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 61]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 73] + AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 79] + AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 94] + AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 98]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 109] + AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 115] + AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 130] + AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 135]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 147] + AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 153] + AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 168] + AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 173]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 185] + AR FY26 consolidated note 24, PDF p.323 [csv row 191] + AR FY26 consolidated note 24, PDF p.323 [csv row 206] + AR FY26 consolidated note 24, PDF p.323 [csv row 211]"
+    },
+    "evoting_cost": {
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 50]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 89]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 125]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 163]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 201]"
+    },
+    "ecas_cost": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 8]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 49]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 86]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 122]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 160]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 198]"
+    },
+    "sms": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 31]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 69]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 105]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 143]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 181]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 219]"
+    },
+    "postage": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 23]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 62]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 99]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 136]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 174]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 212]"
+    },
+    "esign_cost": {
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 51]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 88]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 124]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 162]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 200]"
+    },
+    "csr": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 11]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 47]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 84]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 120]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 158]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 196]"
+    },
+    "other_exp_total": {
+     "FY21": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 36]",
+     "FY22": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 72]",
+     "FY23": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 108]",
+     "FY24": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 146]",
+     "FY25": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 184]",
+     "FY26": "AR FY26 consolidated note 24, PDF p.323 [csv row 222]"
+    },
+    "dep": {
+     "FY21": "AR FY22 consolidated P&L prior-year column, PDF p.192 [csv row 252]",
+     "FY22": "AR FY22 consolidated P&L, PDF p.192 [csv row 257]",
+     "FY23": "AR FY24 consolidated P&L prior-year column, PDF p.240 [csv row 262]",
+     "FY24": "AR FY24 consolidated P&L, PDF p.240 [csv row 267]",
+     "FY25": "AR FY26 consolidated P&L prior-year column, PDF p.288 [csv row 272]",
+     "FY26": "AR FY26 consolidated P&L, PDF p.288 [csv row 277]"
+    },
+    "impairment": {
+     "FY21": "AR FY22 consolidated P&L prior-year column, PDF p.192 [csv row 253]",
+     "FY22": "AR FY22 consolidated P&L, PDF p.192 [csv row 258]",
+     "FY23": "AR FY24 consolidated P&L prior-year column, PDF p.240 [csv row 263]",
+     "FY24": "AR FY24 consolidated P&L, PDF p.240 [csv row 268]",
+     "FY25": "AR FY26 consolidated P&L prior-year column, PDF p.288 [csv row 273]",
+     "FY26": "AR FY26 consolidated P&L, PDF p.288 [csv row 278]"
+    },
+    "emp": {
+     "FY21": "AR FY22 consolidated P&L prior-year column, PDF p.192 [csv row 251]",
+     "FY22": "AR FY22 consolidated P&L, PDF p.192 [csv row 256]",
+     "FY23": "AR FY24 consolidated P&L prior-year column, PDF p.240 [csv row 261]",
+     "FY24": "AR FY24 consolidated P&L, PDF p.240 [csv row 266]",
+     "FY25": "AR FY26 consolidated P&L prior-year column, PDF p.288 [csv row 271]",
+     "FY26": "AR FY26 consolidated P&L, PDF p.288 [csv row 276]"
+    },
+    "other_income": {
+     "FY21": "AR FY22 consolidated P&L prior-year column, PDF p.192 [csv row 250]",
+     "FY22": "AR FY22 consolidated P&L, PDF p.192 [csv row 255]",
+     "FY23": "AR FY24 consolidated P&L prior-year column, PDF p.240 [csv row 260]",
+     "FY24": "AR FY24 consolidated P&L, PDF p.240 [csv row 265]",
+     "FY25": "AR FY26 consolidated P&L prior-year column, PDF p.288 [csv row 270]",
+     "FY26": "AR FY26 consolidated P&L, PDF p.288 [csv row 275]"
+    },
+    "pbt_pre_assoc": {
+     "FY21": "AR FY22 consolidated P&L prior-year column, PDF p.192 [csv row 254]",
+     "FY22": "AR FY22 consolidated P&L, PDF p.192 [csv row 259]",
+     "FY23": "AR FY24 consolidated P&L prior-year column, PDF p.240 [csv row 264]",
+     "FY24": "AR FY24 consolidated P&L, PDF p.240 [csv row 269]",
+     "FY25": "AR FY26 consolidated P&L prior-year column, PDF p.288 [csv row 274]",
+     "FY26": "AR FY26 consolidated P&L, PDF p.288 [csv row 279]"
+    },
+    "assoc_fact": {
+     "FY26": "AR FY26 consolidated P&L, PDF p.288 [csv row 280]"
+    },
+    "aic_ar": {
+     "FY21": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 281]",
+     "FY22": "AR FY22 note 19, PDF p.227 [csv row 282]",
+     "FY23": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 283]",
+     "FY24": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 284]",
+     "FY25": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 285]",
+     "FY26": "AR FY26 note 19, PDF p.321 [csv row 286]"
+    },
+    "online_ar": {
+     "FY21": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 293]",
+     "FY22": "AR FY22 note 19, PDF p.227 [csv row 294]",
+     "FY23": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 295]",
+     "FY24": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 296]",
+     "FY25": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 297]",
+     "FY26": "AR FY26 note 19, PDF p.321 [csv row 298]"
+    },
+    "ecas_inc": {
+     "FY21": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 299]",
+     "FY22": "AR FY22 note 19, PDF p.227 [csv row 300]",
+     "FY23": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 301]",
+     "FY24": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 302]",
+     "FY25": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 303]",
+     "FY26": "AR FY26 note 19, PDF p.321 [csv row 304]"
+    },
+    "evoting_inc": {
+     "FY21": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 305]",
+     "FY22": "AR FY22 note 19, PDF p.227 [csv row 306]",
+     "FY23": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 307]",
+     "FY24": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 308]",
+     "FY25": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 309]",
+     "FY26": "AR FY26 note 19, PDF p.321 [csv row 310]"
+    },
+    "esign_inc": {
+     "FY21": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 311]",
+     "FY22": "AR FY22 note 19, PDF p.227 [csv row 312]",
+     "FY23": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 313]",
+     "FY24": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 314]",
+     "FY25": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 315]",
+     "FY26": "AR FY26 note 19, PDF p.321 [csv row 316]"
+    },
+    "sa_pbt": {
+     "FY21": "AR FY21 standalone P&L, PDF p.109 [csv row 234]",
+     "FY22": "AR FY22 standalone P&L, PDF p.124 [csv row 237]",
+     "FY23": "AR FY24 standalone P&L prior-year column, PDF p.188 [csv row 240]",
+     "FY24": "AR FY24 standalone P&L, PDF p.188 [csv row 243]",
+     "FY25": "AR FY25 standalone P&L, PDF p.188 [csv row 246]",
+     "FY26": "AR FY26 standalone P&L, PDF p.226 [csv row 249]"
+    },
+    "sa_other_income": {
+     "FY21": "AR FY21 standalone P&L, PDF p.109 [csv row 232]",
+     "FY22": "AR FY22 standalone P&L, PDF p.124 [csv row 235]",
+     "FY23": "AR FY24 standalone P&L prior-year column, PDF p.188 [csv row 238]",
+     "FY24": "AR FY24 standalone P&L, PDF p.188 [csv row 241]",
+     "FY25": "AR FY25 standalone P&L, PDF p.188 [csv row 244]",
+     "FY26": "AR FY26 standalone P&L, PDF p.226 [csv row 247]"
+    },
+    "headcount": {
+     "FY21": "AR FY21 Directors Report Rule 5, PDF p.94 [csv row 223]",
+     "FY22": "AR FY22 PDF p.68 [csv row 224]",
+     "FY23": "AR FY23 PDF p.133 [csv row 225]",
+     "FY24": "AR FY24 PDF p.146 [csv row 226]",
+     "FY25": "AR FY25 PDF p.138 [csv row 227]",
+     "FY26": "AR FY26 PDF p.170 [csv row 228]"
+    }
+   },
+   "deck_q": {
+    "employee": {
+     "Q1FY23": 26.0,
+     "Q2FY23": 19.0,
+     "Q3FY23": 17.0,
+     "Q4FY23": 19.0,
+     "Q1FY24": 23.0,
+     "Q2FY24": 22.0,
+     "Q3FY24": 24.0,
+     "Q4FY24": 28.0,
+     "Q1FY25": 27.0,
+     "Q2FY25": 31.0,
+     "Q3FY25": 32.0,
+     "Q4FY25": 31.0,
+     "Q1FY26": 39.0,
+     "Q2FY26": 41.0,
+     "Q3FY26": 40.0,
+     "Q4FY26": 36.0,
+     "Q1FY27": 47.0,
+     "Q2FY27": 46.0
+    },
+    "it": {
+     "Q1FY23": 9.0,
+     "Q2FY23": 9.0,
+     "Q3FY23": 10.0,
+     "Q4FY23": 11.0,
+     "Q1FY24": 12.0,
+     "Q2FY24": 15.0,
+     "Q3FY24": 16.0,
+     "Q4FY24": 20.0,
+     "Q1FY25": 26.0,
+     "Q2FY25": 24.0,
+     "Q3FY25": 30.0,
+     "Q4FY25": 34.0,
+     "Q1FY26": 35.0,
+     "Q2FY26": 38.0,
+     "Q3FY26": 42.0,
+     "Q4FY26": 47.0,
+     "Q1FY27": 48.0,
+     "Q2FY27": 52.0
+    },
+    "sebi_ipf": {
+     "Q1FY23": 6.0,
+     "Q2FY23": 7.0,
+     "Q3FY23": 7.0,
+     "Q4FY23": 6.0,
+     "Q1FY24": 8.0,
+     "Q2FY24": 10.0,
+     "Q3FY24": 10.0,
+     "Q4FY24": 10.0,
+     "Q1FY25": 11.0,
+     "Q2FY25": 13.0,
+     "Q3FY25": 15.0,
+     "Q4FY25": 10.0,
+     "Q1FY26": 13.0,
+     "Q2FY26": 16.0,
+     "Q3FY26": 15.0,
+     "Q4FY26": 12.0,
+     "Q1FY27": 15.0,
+     "Q2FY27": 20.0
+    },
+    "other_admin": {
+     "Q1FY23": 28.0,
+     "Q2FY23": 27.0,
+     "Q3FY23": 27.0,
+     "Q4FY23": 26.0,
+     "Q1FY24": 33.0,
+     "Q2FY24": 38.0,
+     "Q3FY24": 41.0,
+     "Q4FY24": 41.0,
+     "Q1FY25": 49.0,
+     "Q2FY25": 66.0,
+     "Q3FY25": 52.0,
+     "Q4FY25": 54.0,
+     "Q1FY26": 57.0,
+     "Q2FY26": 63.0,
+     "Q3FY26": 65.0,
+     "Q4FY26": 70.0,
+     "Q1FY27": 64.0,
+     "Q2FY27": 69.0
+    },
+    "pbt": {
+     "Q1FY23": 76.59,
+     "Q2FY23": 107.37,
+     "Q3FY23": 99.33,
+     "Q4FY23": 81.86,
+     "Q1FY24": 97.86,
+     "Q2FY24": 144.75,
+     "Q3FY24": 145.0,
+     "Q4FY24": 168.4,
+     "Q1FY25": 174.63,
+     "Q2FY25": 224.69,
+     "Q3FY25": 168.38,
+     "Q4FY25": 127.2,
+     "Q1FY26": 151.18,
+     "Q2FY26": 182.65,
+     "Q3FY26": 171.93,
+     "Q4FY26": 103.22,
+     "Q1FY27": 166.67,
+     "Q2FY27": 230.39
+    },
+    "total_income": {
+     "Q1FY23": 146.0,
+     "Q2FY23": 170.0,
+     "Q3FY23": 161.0,
+     "Q4FY23": 144.0,
+     "Q1FY24": 174.0,
+     "Q2FY24": 230.0,
+     "Q3FY24": 236.0,
+     "Q4FY24": 267.0,
+     "Q1FY25": 287.0,
+     "Q2FY25": 359.0,
+     "Q3FY25": 298.0,
+     "Q4FY25": 256.0,
+     "Q1FY26": 295.0,
+     "Q2FY26": 341.0,
+     "Q3FY26": 334.0,
+     "Q4FY26": 268.0,
+     "Q1FY27": 341.0,
+     "Q2FY27": 417.0
+    }
+   },
+   "deck_fy": {
+    "employee": {
+     "FY23": 80.85,
+     "FY24": 96.43,
+     "FY25": 121.93,
+     "FY26": 156.54
+    },
+    "it": {
+     "FY23": 38.4,
+     "FY24": 63.32,
+     "FY25": 113.16,
+     "FY26": 162.22
+    },
+    "sebi_ipf": {
+     "FY23": 26.27,
+     "FY24": 37.56,
+     "FY25": 49.61,
+     "FY26": 56.54
+    },
+    "other_admin": {
+     "FY23": 105.7,
+     "FY24": 152.9,
+     "FY25": 222.31,
+     "FY26": 250.11
+    },
+    "pbt": {
+     "FY23": 365.15,
+     "FY24": 556.01,
+     "FY25": 694.9,
+     "FY26": 608.99
+    },
+    "total_income": {
+     "FY23": 620.94,
+     "FY24": 907.3,
+     "FY25": 1199.26,
+     "FY26": 1238.5
+    }
+   },
+   "deck_src": {
+    "total_income|FY23": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and L",
+    "employee|FY23": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+    "pbt|FY23": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and L",
+    "it|FY23": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.265, Note 24 Other expenses, row 'Computer ",
+    "sebi_ipf|FY23": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.265, Note 24 Other expenses rows (lakh): An",
+    "other_admin|FY23": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and L",
+    "total_income|FY24": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+    "employee|FY24": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+    "pbt|FY24": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+    "it|FY24": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.269, Note 24 Other expenses, row 'Computer ",
+    "sebi_ipf|FY24": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.269, Note 24 Other expenses rows (lakh): An",
+    "other_admin|FY24": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+    "total_income|FY25": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Statement of P&L, comparative March 31",
+    "employee|FY25": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, same",
+    "pbt|FY25": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.248, Consolidated Statement of Profit and L",
+    "it|FY25": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.282, Note 24 Other expenses, row 'Computer ",
+    "sebi_ipf|FY25": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.282, Note 24 Other expenses rows (lakh): An",
+    "other_admin|FY25": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.248, Consolidated Statement of Profit and L",
+    "total_income|FY26": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Consolidated Statement of Profit and L",
+    "employee|FY26": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Consolidated Statement of Profit and L",
+    "pbt|FY26": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Consolidated Statement of Profit and L",
+    "it|FY26": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.323, Note 24 Other expenses, row 'Computer ",
+    "sebi_ipf|FY26": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.323, Note 24 Other expenses rows (lakh): An",
+    "other_admin|FY26": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Consolidated Statement of Profit and L"
+   }
+  },
+  "levers": {
+   "sebi_pct_aic": 0.02,
+   "dp_pct_aic": 0.052,
+   "ipf_ratio": 0.046,
+   "kyc_pct_online": 0.21,
+   "evoting_cost_pct": 0.22,
+   "ecas_cost_pct": 0.16,
+   "sms_rs_per_account": 0.68,
+   "esign_cr_year": 14.5,
+   "csr_pct": 0.02,
+   "impairment_pct_oprev": 0.015,
+   "capex_cr_year": 120.0,
+   "associate_profit_year": 0.0,
+   "g_employee": 0.1625000000000001,
+   "g_employee_basis": {
+    "last_two_quarters": [
+     "Q1FY27",
+     "Q2FY27"
+    ],
+    "same_quarters_year_before": [
+     "Q1FY26",
+     "Q2FY26"
+    ]
+   },
+   "it_growth": {
+    "H2FY27": 0.36986301369863006,
+    "FY28": 0.31986301369863007,
+    "FY29": 0.2698630136986301,
+    "FY30": 0.2198630136986301
+   },
+   "admin_growth": {
+    "H2FY27": 0.10833333333333339,
+    "FY28": 0.10833333333333339,
+    "FY29": 0.10833333333333339,
+    "FY30": 0.10833333333333339
+   },
+   "fixed_fy26": 79.21660000000007,
+   "residual_year": 0.1776999999999589,
+   "dep_fy26": 66.1936,
+   "capex_fy26": 120.6992,
+   "dep_delta": 0.22428752215329184,
+   "fixed_phasing_by_quarter_no": {
+    "1": 0.2235294117647059,
+    "2": 0.24705882352941178,
+    "3": 0.2549019607843137,
+    "4": 0.27450980392156865
+   },
+   "pbt_hist": {
+    "FY21": 259.5234,
+    "FY22": 409.9592,
+    "FY23": 369.5777,
+    "FY24": 557.0947,
+    "FY25": 692.2625,
+    "FY26": 613.089
+   }
+  }
  }
 }

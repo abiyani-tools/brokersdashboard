@@ -138,7 +138,7 @@ def test_valuation_empty_and_run_record():
     run = BUILT['run']
     assert run['broker'] == 'CDSL' and run['as_of'] == '2026-12-04' and run['switches_on']['aic_source'] == 'm1'
     assert run['notes'] == 'CDSL model (parity, workbook 4 Dec 2026)' and run['engine_version']
-    assert 'no CDSL close' in run['valuation_note']
+    assert 'valuation.json' in run['valuation_note'] and 'wider columns' in run['valuation_note']
 
 
 def test_json_cli_writes_four_files(tmp_path):
@@ -183,7 +183,7 @@ def test_publish_refuses_when_parity_fails_and_writes_nothing():
     w = Writer()
     counts = P.publish(BUILT, w, 'rid')
     assert w.calls == ['sb_runs', 'sb_cdsl_model_lines', 'sb_cdsl_evidence', 'update']
-    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 11}
+    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 12}  # 11 panels + the costs_v2 evidence
 
 
 def test_db_publish_needs_env_key(monkeypatch):
@@ -282,7 +282,7 @@ def test_inputs_json_round_trips_into_run_model(tmp_path):
     from src.engine import cdsl_model as CM
     P.write_json(BUILT, str(tmp_path))
     doc = json.loads((tmp_path / 'inputs.json').read_text())
-    assert set(doc) == {'inputs', 'levers', 'switches'}
+    assert set(doc) == {'inputs', 'levers', 'switches', 'costs_v2'}  # costs_v2 evidence rides along for the UI toggle
     inputs = CM.inputs_from_json(doc['inputs'])
     base = CM.run_model(inputs)
     want = CM.run_model(CM.load_workbook_inputs(P.FIXTURE))

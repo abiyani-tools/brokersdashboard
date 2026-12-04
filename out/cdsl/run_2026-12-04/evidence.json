@@ -903,5 +903,296 @@
     "9_PL_Model rows 24 and 62 (actual quarters)"
    ]
   }
+ },
+ {
+  "panel": "costs",
+  "chart_key": "costs_v2",
+  "payload": {
+   "levers": {
+    "sebi_pct_aic": 0.02,
+    "dp_pct_aic": 0.052,
+    "ipf_ratio": 0.046,
+    "kyc_pct_online": 0.21,
+    "evoting_cost_pct": 0.22,
+    "ecas_cost_pct": 0.16,
+    "sms_rs_per_account": 0.68,
+    "esign_cr_year": 14.5,
+    "csr_pct": 0.02,
+    "impairment_pct_oprev": 0.015,
+    "capex_cr_year": 120.0,
+    "associate_profit_year": 0.0,
+    "g_employee": 0.1625000000000001,
+    "g_employee_basis": {
+     "last_two_quarters": [
+      "Q1FY27",
+      "Q2FY27"
+     ],
+     "same_quarters_year_before": [
+      "Q1FY26",
+      "Q2FY26"
+     ]
+    },
+    "it_growth": {
+     "H2FY27": 0.36986301369863006,
+     "FY28": 0.31986301369863007,
+     "FY29": 0.2698630136986301,
+     "FY30": 0.2198630136986301
+    },
+    "admin_growth": {
+     "H2FY27": 0.10833333333333339,
+     "FY28": 0.10833333333333339,
+     "FY29": 0.10833333333333339,
+     "FY30": 0.10833333333333339
+    },
+    "fixed_fy26": 79.21660000000007,
+    "residual_year": 0.1776999999999589,
+    "dep_fy26": 66.1936,
+    "capex_fy26": 120.6992,
+    "dep_delta": 0.22428752215329184,
+    "fixed_phasing_by_quarter_no": {
+     "1": 0.2235294117647059,
+     "2": 0.24705882352941178,
+     "3": 0.2549019607843137,
+     "4": 0.27450980392156865
+    },
+    "pbt_hist": {
+     "FY21": 259.5234,
+     "FY22": 409.9592,
+     "FY23": 369.5777,
+     "FY24": 557.0947,
+     "FY25": 692.2625,
+     "FY26": 613.089
+    }
+   },
+   "ipf_ratio_by_year": [
+    {
+     "fy": "FY21",
+     "ipf": 8.23,
+     "pbt": 259.5234,
+     "other_income": 56.917,
+     "ratio": 0.04062063192475658,
+     "standalone_ratio": 0.05000006075341525
+    },
+    {
+     "fy": "FY22",
+     "ipf": 13.601,
+     "pbt": 409.9592,
+     "other_income": 54.5688,
+     "ratio": 0.03827058918867814,
+     "standalone_ratio": 0.050000165429559915
+    },
+    {
+     "fy": "FY23",
+     "ipf": 12.5511,
+     "pbt": 369.5777,
+     "other_income": 65.8483,
+     "ratio": 0.041323296328903296,
+     "standalone_ratio": 0.05000019918652224
+    },
+    {
+     "fy": "FY24",
+     "ipf": 18.5431,
+     "pbt": 557.0947,
+     "other_income": 95.0473,
+     "ratio": 0.04013246260015747,
+     "standalone_ratio": 0.05000013482140209
+    },
+    {
+     "fy": "FY25",
+     "ipf": 25.9411,
+     "pbt": 692.2625,
+     "other_income": 116.9787,
+     "ratio": 0.04509270033329636,
+     "standalone_ratio": 0.0567434822134007
+    },
+    {
+     "fy": "FY26",
+     "ipf": 23.7528,
+     "pbt": 613.089,
+     "other_income": 93.5766,
+     "ratio": 0.0457213340817274,
+     "standalone_ratio": 0.050742971111105886
+    }
+   ],
+   "capex_consolidated": {
+    "FY21": 18.0785,
+    "FY22": 25.238999999999997,
+    "FY23": 205.5892,
+    "FY24": 73.4554,
+    "FY25": 155.7533,
+    "FY26": 120.6992
+   },
+   "capex_standalone": {
+    "FY21": 15.994000000000002,
+    "FY22": 23.0802,
+    "FY23": 192.92919999999998,
+    "FY24": 65.5256,
+    "FY25": 74.5598,
+    "FY26": 91.32369999999999
+   },
+   "depreciation_fit": {
+    "rows": [
+     {
+      "fy": "FY24",
+      "dep": 27.2337,
+      "dep_prev": 19.4804,
+      "capex_prev_ex_bldg": 32.61100000000002,
+      "capex_ex_bldg": 73.4554,
+      "bracket": 33.552800000000005,
+      "delta": 0.23107758517918023,
+      "dep_pred": 27.00587437330497,
+      "diff": -0.22782562669502937
+     },
+     {
+      "fy": "FY25",
+      "dep": 48.9843,
+      "dep_prev": 27.2337,
+      "capex_prev_ex_bldg": 73.4554,
+      "capex_ex_bldg": 155.7533,
+      "bracket": 87.37065,
+      "delta": 0.24894629947242009,
+      "dep_pred": 46.8298465974225,
+      "diff": -2.154453402577495
+     },
+     {
+      "fy": "FY26",
+      "dep": 66.1936,
+      "dep_prev": 48.9843,
+      "capex_prev_ex_bldg": 155.7533,
+      "capex_ex_bldg": 120.6992,
+      "bracket": 89.24195,
+      "delta": 0.1928386818082752,
+      "dep_pred": 69.00015583762796,
+      "diff": 2.806555837627954
+     }
+    ],
+    "delta": 0.22428752215329184
+   },
+   "csr_basis": [
+    {
+     "basis": "consolidated PBT before associate",
+     "fy": "FY24",
+     "preceding": [
+      "FY21",
+      "FY22",
+      "FY23"
+     ],
+     "avg": 346.3534333333334,
+     "csr_2pct": 6.927068666666668,
+     "spent": 7.0008,
+     "required": null
+    },
+    {
+     "basis": "consolidated PBT before associate",
+     "fy": "FY25",
+     "preceding": [
+      "FY22",
+      "FY23",
+      "FY24"
+     ],
+     "avg": 445.5438666666667,
+     "csr_2pct": 8.910877333333334,
+     "spent": 8.8653,
+     "required": 8.6042
+    },
+    {
+     "basis": "consolidated PBT before associate",
+     "fy": "FY26",
+     "preceding": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "avg": 539.6449666666666,
+     "csr_2pct": 10.792899333333333,
+     "spent": 10.4295,
+     "required": 10.2614
+    },
+    {
+     "basis": "standalone PBT",
+     "fy": "FY24",
+     "preceding": [
+      "FY21",
+      "FY22",
+      "FY23"
+     ],
+     "avg": 296.0671333333333,
+     "csr_2pct": 5.921342666666666,
+     "spent": 7.0008,
+     "required": null
+    },
+    {
+     "basis": "standalone PBT",
+     "fy": "FY25",
+     "preceding": [
+      "FY22",
+      "FY23",
+      "FY24"
+     ],
+     "avg": 384.87656666666663,
+     "csr_2pct": 7.697531333333333,
+     "spent": 8.8653,
+     "required": 8.6042
+    },
+    {
+     "basis": "standalone PBT",
+     "fy": "FY26",
+     "preceding": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "avg": 470.27193333333327,
+     "csr_2pct": 9.405438666666665,
+     "spent": 10.4295,
+     "required": 10.2614
+    }
+   ],
+   "ar_components": {
+    "FY25": {
+     "employee": 121.9256,
+     "it": 113.1596,
+     "sebi_fee": 6.6265,
+     "ipf": 25.9411,
+     "dp_incentive": 17.0472,
+     "fixed": 73.20379999999996,
+     "kyc": 37.1404,
+     "evoting_cost": 7.9045,
+     "ecas_cost": 9.5306,
+     "sms": 17.1783,
+     "esign": 9.7599,
+     "csr": 8.8653,
+     "depreciation": 48.9843,
+     "impairment": 9.6314,
+     "residual": 0.11150000000009186,
+     "associate": 2.637499999999932
+    },
+    "FY26": {
+     "employee": 156.5354,
+     "it": 162.2206,
+     "sebi_fee": 9.0494,
+     "ipf": 23.7528,
+     "dp_incentive": 23.7423,
+     "fixed": 79.21660000000007,
+     "kyc": 31.4366,
+     "evoting_cost": 8.2563,
+     "ecas_cost": 7.9742,
+     "sms": 11.3468,
+     "esign": 14.5379,
+     "csr": 10.4295,
+     "depreciation": 66.1936,
+     "impairment": 20.5408,
+     "residual": 0.1776999999999589,
+     "associate": -4.1035
+    }
+   },
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26 notes, pages in each fact)",
+    "data/extracted/cdsl_pl_history.json (deck quarterly lines, AR annual P&L)",
+    "out/checks/cdsl_cost_evidence_audit.md section 1c (cash-flow capex lines and pages)",
+    "docs/CDSL_DASHBOARD_SPEC.md section 3.5 (Tusk defaults) and section 9 (AB D1-D4)"
+   ]
+  }
  }
 ]
