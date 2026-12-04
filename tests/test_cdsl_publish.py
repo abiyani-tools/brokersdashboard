@@ -264,3 +264,18 @@ def test_migration_parses_and_creates_exactly_five_tables():
     assert 'NOT YET APPLIED' in sql and not SECRET.search(body)
     assert "check (tag in ('actual', 'estimate', 'scenario'))" in body
     assert "check (set_by in ('AB', 'Tusk default', 'workbook'))" in body
+
+
+# ---------------------------------------------------------------- inputs.json for the browser (dashboard/js/35-cdsl-model.js)
+def test_inputs_json_round_trips_into_run_model(tmp_path):
+    from src.engine import cdsl_model as CM
+    P.write_json(BUILT, str(tmp_path))
+    doc = json.loads((tmp_path / 'inputs.json').read_text())
+    assert set(doc) == {'inputs', 'levers', 'switches'}
+    inputs = CM.inputs_from_json(doc['inputs'])
+    base = CM.run_model(inputs)
+    want = CM.run_model(CM.load_workbook_inputs(P.FIXTURE))
+    assert base['rows'] == want['rows']
+    # the default levers shipped with it are the workbook's, and feeding them back as overrides changes nothing
+    assert json.loads(json.dumps(CM.default_levers(inputs))) == doc['levers']
+    assert CM.run_model(inputs, CM.default_levers(inputs))['rows'] == want['rows']

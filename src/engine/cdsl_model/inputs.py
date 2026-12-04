@@ -271,6 +271,13 @@ def load_workbook_inputs(fixture_path):
     return inp
 
 
+def inputs_from_json(doc):
+    """Inverse of json.dumps(inputs): JSON turns the integer P&L row keys of `pl_actual` into text, restore them."""
+    out = dict(doc)
+    out['pl_actual'] = {int(r): cells for r, cells in doc['pl_actual'].items()}
+    return out
+
+
 def _col13(qkey):
     """Column letter on sheets 10..13 (D..Q) for a projected quarter (P&L column minus 10)."""
     from .periods import col_letter

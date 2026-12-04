@@ -240,7 +240,10 @@ def build_run(path=FIXTURE):
            'switches_on': {k: v for k, v in model['switches'].items()}, 'as_of': as_of(fx), 'notes': NOTES,
            'workbook_sha256': fx['meta']['sha256'], 'valuation_note': VALUATION_NOTE,
            'counts': {'sb_cdsl_model_lines': len(lines), 'sb_cdsl_evidence': len(evidence), 'sb_cdsl_valuation': 0}}
-    return {'run': run, 'model_lines': lines, 'evidence': evidence, 'valuation': [], 'parity': par}
+    # the browser recomputes scenarios from this (dashboard/js/35-cdsl-model.js): inputs + default levers, plain JSON
+    inputs_doc = {'inputs': inputs, 'levers': CM.default_levers(inputs), 'switches': model['switches']}
+    return {'run': run, 'model_lines': lines, 'evidence': evidence, 'valuation': [], 'parity': par,
+            'inputs_doc': inputs_doc}
 
 
 def check_finite(rows):
@@ -256,6 +259,9 @@ def write_json(built, outdir):
         with open(os.path.join(outdir, name + '.json'), 'w') as fh:
             json.dump(built[name], fh, indent=1, sort_keys=False)
             fh.write('\n')
+    with open(os.path.join(outdir, 'inputs.json'), 'w') as fh:
+        json.dump(built['inputs_doc'], fh, indent=1, sort_keys=False)
+        fh.write('\n')
 
 
 def publish(built, writer, run_id):

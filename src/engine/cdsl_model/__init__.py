@@ -16,7 +16,7 @@ Row numbers are the 9_PL_Model rows (10..62).  Switches (all default to workbook
 from __future__ import annotations
 
 from .periods import QUARTERS, FYS, QCOLS, FYCOLS, PERIOD_COLS, N_ACTUAL
-from .inputs import load_workbook_inputs
+from .inputs import load_workbook_inputs, inputs_from_json
 from .levers import compute_levers
 from .pl import run as _run, DEFAULT_SWITCHES
 
