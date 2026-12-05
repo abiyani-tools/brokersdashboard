@@ -905,6 +905,5396 @@
   }
  },
  {
+  "panel": "aic",
+  "chart_key": "m1_up_down",
+  "payload": {
+   "rows": [
+    {
+     "type": "Market up (Nifty 500 QoQ > 0)",
+     "quarters": 27,
+     "avg_organic_qoq": 0.0285146310269,
+     "quarters_organic_negative": 8,
+     "avg_total_qoq": 0.0412235594057
+    },
+    {
+     "type": "Market down (Nifty 500 QoQ <= 0)",
+     "quarters": 16,
+     "avg_organic_qoq": 0.0288014391762,
+     "quarters_organic_negative": 3,
+     "avg_total_qoq": 0.038150442169
+    }
+   ],
+   "quarters": [
+    {
+     "quarter": "Mar-2016",
+     "n500_qoq": -0.0405368229302,
+     "organic_qoq": 0.0184678435629,
+     "total_qoq": 0.0285245760878
+    },
+    {
+     "quarter": "Jun-2016",
+     "n500_qoq": 0.0819339290004,
+     "organic_qoq": -0.00514226796271,
+     "total_qoq": 0.00294182266424
+    },
+    {
+     "quarter": "Sep-2016",
+     "n500_qoq": 0.0593126862251,
+     "organic_qoq": -0.00508002559275,
+     "total_qoq": 0.0105187034404
+    },
+    {
+     "quarter": "Dec-2016",
+     "n500_qoq": -0.0557212113836,
+     "organic_qoq": 0.0208192781873,
+     "total_qoq": 0.0258868172537
+    },
+    {
+     "quarter": "Mar-2017",
+     "n500_qoq": 0.144963338489,
+     "organic_qoq": -0.00688195999235,
+     "total_qoq": -0.0024866242502
+    },
+    {
+     "quarter": "Jun-2017",
+     "n500_qoq": 0.0420947961551,
+     "organic_qoq": 0.00752373903673,
+     "total_qoq": 0.0132550362487
+    },
+    {
+     "quarter": "Sep-2017",
+     "n500_qoq": 0.0322147006577,
+     "organic_qoq": 0.0180085916244,
+     "total_qoq": 0.0454928116675
+    },
+    {
+     "quarter": "Dec-2017",
+     "n500_qoq": 0.103563953488,
+     "organic_qoq": -0.0213548143616,
+     "total_qoq": 0.000333537421975
+    },
+    {
+     "quarter": "Mar-2018",
+     "n500_qoq": -0.0609599974712,
+     "organic_qoq": 0.0212760992296,
+     "total_qoq": 0.0353588781031
+    },
+    {
+     "quarter": "Jun-2018",
+     "n500_qoq": 0.028091022318,
+     "organic_qoq": 0.00773520289727,
+     "total_qoq": 0.0135072539135
+    },
+    {
+     "quarter": "Sep-2018",
+     "n500_qoq": -0.00506960474546,
+     "organic_qoq": 0.010096324784,
+     "total_qoq": 0.0161822023014
+    },
+    {
+     "quarter": "Dec-2018",
+     "n500_qoq": 0.005923650724,
+     "organic_qoq": 0.0226226070483,
+     "total_qoq": 0.0247561459218
+    },
+    {
+     "quarter": "Mar-2019",
+     "n500_qoq": 0.0538386041439,
+     "organic_qoq": -0.00290865638325,
+     "total_qoq": 0.0012442462596
+    },
+    {
+     "quarter": "Jun-2019",
+     "n500_qoq": -0.000595010192783,
+     "organic_qoq": 0.0103515577065,
+     "total_qoq": 0.0139470235148
+    },
+    {
+     "quarter": "Sep-2019",
+     "n500_qoq": -0.0328278775517,
+     "organic_qoq": 0.0111267200098,
+     "total_qoq": 0.0101373692618
+    },
+    {
+     "quarter": "Dec-2019",
+     "n500_qoq": 0.0569163570962,
+     "organic_qoq": 0.022822591096,
+     "total_qoq": 0.0242296662928
+    },
+    {
+     "quarter": "Mar-2020",
+     "n500_qoq": -0.291292523208,
+     "organic_qoq": 0.0593581486764,
+     "total_qoq": 0.0784615657275
+    },
+    {
+     "quarter": "Jun-2020",
+     "n500_qoq": 0.211248079465,
+     "organic_qoq": 0.091244315911,
+     "total_qoq": 0.0912986784613
+    },
+    {
+     "quarter": "Sep-2020",
+     "n500_qoq": 0.102297399349,
+     "organic_qoq": 0.0685723241898,
+     "total_qoq": 0.0767537095838
+    },
+    {
+     "quarter": "Dec-2020",
+     "n500_qoq": 0.232991677148,
+     "organic_qoq": 0.00304529200698,
+     "total_qoq": 0.00803588033369
+    },
+    {
+     "quarter": "Mar-2021",
+     "n500_qoq": 0.0690553293455,
+     "organic_qoq": 0.066354894747,
+     "total_qoq": 0.0878455502941
+    },
+    {
+     "quarter": "Jun-2021",
+     "n500_qoq": 0.0941918351105,
+     "organic_qoq": 0.107874337022,
+     "total_qoq": 0.111664084756
+    },
+    {
+     "quarter": "Sep-2021",
+     "n500_qoq": 0.117199995547,
+     "organic_qoq": 0.0791734931485,
+     "total_qoq": 0.111881712023
+    },
+    {
+     "quarter": "Dec-2021",
+     "n500_qoq": -0.00375017023581,
+     "organic_qoq": 0.121015529726,
+     "total_qoq": 0.139471316701
+    },
+    {
+     "quarter": "Mar-2022",
+     "n500_qoq": -0.00678171803524,
+     "organic_qoq": 0.0928386213429,
+     "total_qoq": 0.102915513024
+    },
+    {
+     "quarter": "Jun-2022",
+     "n500_qoq": -0.101174930343,
+     "organic_qoq": 0.0451678637563,
+     "total_qoq": 0.0645526628132
+    },
+    {
+     "quarter": "Sep-2022",
+     "n500_qoq": 0.107697076762,
+     "organic_qoq": 0.0183605132609,
+     "total_qoq": 0.0218459886539
+    },
+    {
+     "quarter": "Dec-2022",
+     "n500_qoq": 0.0417752632448,
+     "organic_qoq": 0.00224040505993,
+     "total_qoq": 0.00973479353445
+    },
+    {
+     "quarter": "Mar-2023",
+     "n500_qoq": -0.0576741958139,
+     "organic_qoq": 0.0129832952512,
+     "total_qoq": 0.0142056032895
+    },
+    {
+     "quarter": "Jun-2023",
+     "n500_qoq": 0.128600720573,
+     "organic_qoq": -0.00540040864554,
+     "total_qoq": -0.00432822891266
+    },
+    {
+     "quarter": "Sep-2023",
+     "n500_qoq": 0.0525015216068,
+     "organic_qoq": 0.0444399362097,
+     "total_qoq": 0.0685076443765
+    },
+    {
+     "quarter": "Dec-2023",
+     "n500_qoq": 0.123552849196,
+     "organic_qoq": 0.038952715674,
+     "total_qoq": 0.056266691897
+    },
+    {
+     "quarter": "Mar-2024",
+     "n500_qoq": 0.0425134398571,
+     "organic_qoq": 0.110164579148,
+     "total_qoq": 0.119687484184
+    },
+    {
+     "quarter": "Jun-2024",
+     "n500_qoq": 0.113776002646,
+     "organic_qoq": 0.0667898933711,
+     "total_qoq": 0.0697855604736
+    },
+    {
+     "quarter": "Sep-2024",
+     "n500_qoq": 0.0747128729549,
+     "organic_qoq": 0.0670277345557,
+     "total_qoq": 0.10343573058
+    },
+    {
+     "quarter": "Dec-2024",
+     "n500_qoq": -0.0771204197119,
+     "organic_qoq": 0.0435797906327,
+     "total_qoq": 0.0535443880255
+    },
+    {
+     "quarter": "Mar-2025",
+     "n500_qoq": -0.0462941444622,
+     "organic_qoq": 0.0148898354029,
+     "total_qoq": 0.024694726963
+    },
+    {
+     "quarter": "Jun-2025",
+     "n500_qoq": 0.106733740871,
+     "organic_qoq": -0.0108184332938,
+     "total_qoq": -0.000966279044243
+    },
+    {
+     "quarter": "Sep-2025",
+     "n500_qoq": -0.0373922395542,
+     "organic_qoq": -0.00701039504335,
+     "total_qoq": 0.00694884397123
+    },
+    {
+     "quarter": "Dec-2025",
+     "n500_qoq": 0.0500327701558,
+     "organic_qoq": -0.0170264009046,
+     "total_qoq": 0.0126978994769
+    },
+    {
+     "quarter": "Mar-2026",
+     "n500_qoq": -0.14006212416,
+     "organic_qoq": -0.00752284730913,
+     "total_qoq": -0.00347187675454
+    },
+    {
+     "quarter": "Jun-2026",
+     "n500_qoq": 0.120206254369,
+     "organic_qoq": 0.00155483885769,
+     "total_qoq": 0.0350966037016
+    },
+    {
+     "quarter": "Sep-2026",
+     "n500_qoq": -0.040161943672,
+     "organic_qoq": -0.00661463909757,
+     "total_qoq": -0.000952535579463
+    }
+   ],
+   "cached_8b": {
+    "up_quarters": 27,
+    "up_avg_organic": 0.0285146310269,
+    "up_organic_negative": 8,
+    "down_quarters": 16,
+    "down_avg_organic": 0.0288014391762,
+    "down_organic_negative": 3
+   },
+   "n_quarters": 43,
+   "note": "Organic = the same companies in both quarters; Nifty 500 QoQ from niftyindices.com closes. Cached 8b rows 27-28 are shown as a check, not used.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "8a_Mkt_Data rows 8-50 (M, O) from shareholder_db_master.xlsx",
+    "8b_Mkt_Results rows 27-28 (cached check)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_organic_vs_new",
+  "payload": {
+   "rows": [
+    {
+     "quarter": "Mar-2016",
+     "cleaned_holders_cr": 8.9191984,
+     "same_cos_prior_cr": 8.6538474,
+     "same_cos_this_cr": 8.8136653,
+     "new_isin_holders_cr": 0.0879808,
+     "seasoned_organic_qoq": 0.0184751625045,
+     "total_qoq": 0.0285245760878,
+     "organic_qoq": 0.0184678435629,
+     "new_isin_contribution": 0.0101455770985,
+     "n500_qoq": -0.0405368229302
+    },
+    {
+     "quarter": "Jun-2016",
+     "cleaned_holders_cr": 8.9454371,
+     "same_cos_prior_cr": 8.8909019,
+     "same_cos_this_cr": 8.8451825,
+     "new_isin_holders_cr": 0.0738718,
+     "seasoned_organic_qoq": -0.00458460343578,
+     "total_qoq": 0.00294182266424,
+     "organic_qoq": -0.00514226796271,
+     "new_isin_contribution": 0.0082823362243,
+     "n500_qoq": 0.0819339290004
+    },
+    {
+     "quarter": "Sep-2016",
+     "cleaned_holders_cr": 9.0395315,
+     "same_cos_prior_cr": 8.9320613,
+     "same_cos_this_cr": 8.8866862,
+     "new_isin_holders_cr": 0.1396576,
+     "seasoned_organic_qoq": -0.00283226312646,
+     "total_qoq": 0.0105187034404,
+     "organic_qoq": -0.00508002559275,
+     "new_isin_contribution": 0.0156121605282,
+     "n500_qoq": 0.0593126862251
+    },
+    {
+     "quarter": "Dec-2016",
+     "cleaned_holders_cr": 9.2735362,
+     "same_cos_prior_cr": 9.0325754,
+     "same_cos_this_cr": 9.2206271,
+     "new_isin_holders_cr": 0.0445915,
+     "seasoned_organic_qoq": 0.0229988998143,
+     "total_qoq": 0.0258868172537,
+     "organic_qoq": 0.0208192781873,
+     "new_isin_contribution": 0.004932943704,
+     "n500_qoq": -0.0557212113836
+    },
+    {
+     "quarter": "Mar-2017",
+     "cleaned_holders_cr": 9.2504764,
+     "same_cos_prior_cr": 9.2706729,
+     "same_cos_this_cr": 9.2068725,
+     "new_isin_holders_cr": 0.0416913,
+     "seasoned_organic_qoq": -0.00313886376837,
+     "total_qoq": -0.0024866242502,
+     "organic_qoq": -0.00688195999235,
+     "new_isin_contribution": 0.00449572839323,
+     "n500_qoq": 0.144963338489
+    },
+    {
+     "quarter": "Jun-2017",
+     "cleaned_holders_cr": 9.3730918,
+     "same_cos_prior_cr": 9.2474898,
+     "same_cos_this_cr": 9.3170655,
+     "new_isin_holders_cr": 0.0536749,
+     "seasoned_organic_qoq": 0.00992490029908,
+     "total_qoq": 0.0132550362487,
+     "organic_qoq": 0.00752373903673,
+     "new_isin_contribution": 0.00580239305297,
+     "n500_qoq": 0.0420947961551
+    },
+    {
+     "quarter": "Sep-2017",
+     "cleaned_holders_cr": 9.7995001,
+     "same_cos_prior_cr": 9.3661683,
+     "same_cos_this_cr": 9.5348398,
+     "new_isin_holders_cr": 0.2578796,
+     "seasoned_organic_qoq": 0.0191193461239,
+     "total_qoq": 0.0454928116675,
+     "organic_qoq": 0.0180085916244,
+     "new_isin_contribution": 0.0275127573166,
+     "n500_qoq": 0.0322147006577
+    },
+    {
+     "quarter": "Dec-2017",
+     "cleaned_holders_cr": 9.8027686,
+     "same_cos_prior_cr": 9.7929018,
+     "same_cos_this_cr": 9.5837762,
+     "new_isin_holders_cr": 0.2123128,
+     "seasoned_organic_qoq": -0.0190128451686,
+     "total_qoq": 0.000333537421975,
+     "organic_qoq": -0.0213548143616,
+     "new_isin_contribution": 0.0216656765992,
+     "n500_qoq": 0.103563953488
+    },
+    {
+     "quarter": "Mar-2018",
+     "cleaned_holders_cr": 10.1493835,
+     "same_cos_prior_cr": 9.7959357,
+     "same_cos_this_cr": 10.004355,
+     "new_isin_holders_cr": 0.1391739,
+     "seasoned_organic_qoq": 0.0252238178409,
+     "total_qoq": 0.0353588781031,
+     "organic_qoq": 0.0212760992296,
+     "new_isin_contribution": 0.0141974074549,
+     "n500_qoq": -0.0609599974712
+    },
+    {
+     "quarter": "Jun-2018",
+     "cleaned_holders_cr": 10.2864738,
+     "same_cos_prior_cr": 10.1351834,
+     "same_cos_this_cr": 10.2135811,
+     "new_isin_holders_cr": 0.0632603,
+     "seasoned_organic_qoq": 0.0145072442642,
+     "total_qoq": 0.0135072539135,
+     "organic_qoq": 0.00773520289727,
+     "new_isin_contribution": 0.00623292045275,
+     "n500_qoq": 0.028091022318
+    },
+    {
+     "quarter": "Sep-2018",
+     "cleaned_holders_cr": 10.4529316,
+     "same_cos_prior_cr": 10.2727975,
+     "same_cos_this_cr": 10.376515,
+     "new_isin_holders_cr": 0.0680842,
+     "seasoned_organic_qoq": 0.0137235852724,
+     "total_qoq": 0.0161822023014,
+     "organic_qoq": 0.010096324784,
+     "new_isin_contribution": 0.00661880847837,
+     "n500_qoq": -0.00506960474546
+    },
+    {
+     "quarter": "Dec-2018",
+     "cleaned_holders_cr": 10.7117059,
+     "same_cos_prior_cr": 10.4481371,
+     "same_cos_this_cr": 10.6845012,
+     "new_isin_holders_cr": 0.0191233,
+     "seasoned_organic_qoq": 0.0231898729331,
+     "total_qoq": 0.0247561459218,
+     "organic_qoq": 0.0226226070483,
+     "new_isin_contribution": 0.00182946762992,
+     "n500_qoq": 0.005923650724
+    },
+    {
+     "quarter": "Mar-2019",
+     "cleaned_holders_cr": 10.7250339,
+     "same_cos_prior_cr": 10.7027424,
+     "same_cos_this_cr": 10.6716118,
+     "new_isin_holders_cr": 0.0477293,
+     "seasoned_organic_qoq": -0.00230462913183,
+     "total_qoq": 0.0012442462596,
+     "organic_qoq": -0.00290865638325,
+     "new_isin_contribution": 0.00445580754789,
+     "n500_qoq": 0.0538386041439
+    },
+    {
+     "quarter": "Jun-2019",
+     "cleaned_holders_cr": 10.8746162,
+     "same_cos_prior_cr": 10.7201547,
+     "same_cos_this_cr": 10.831125,
+     "new_isin_holders_cr": 0.0386239,
+     "seasoned_organic_qoq": 0.0104128078231,
+     "total_qoq": 0.0139470235148,
+     "organic_qoq": 0.0103515577065,
+     "new_isin_contribution": 0.00360128465421,
+     "n500_qoq": -0.000595010192783
+    },
+    {
+     "quarter": "Sep-2019",
+     "cleaned_holders_cr": 10.9848562,
+     "same_cos_prior_cr": 10.8401128,
+     "same_cos_this_cr": 10.9607277,
+     "new_isin_holders_cr": 0.0152229,
+     "seasoned_organic_qoq": 0.0118073966019,
+     "total_qoq": 0.0101373692618,
+     "organic_qoq": 0.0111267200098,
+     "new_isin_contribution": 0.00139985630022,
+     "n500_qoq": -0.0328278775517
+    },
+    {
+     "quarter": "Dec-2019",
+     "cleaned_holders_cr": 11.2510156,
+     "same_cos_prior_cr": 10.9591106,
+     "same_cos_this_cr": 11.2092259,
+     "new_isin_holders_cr": 0.0332668,
+     "seasoned_organic_qoq": 0.0216844394226,
+     "total_qoq": 0.0242296662928,
+     "organic_qoq": 0.022822591096,
+     "new_isin_contribution": 0.00302842380404,
+     "n500_qoq": 0.0569163570962
+    },
+    {
+     "quarter": "Mar-2020",
+     "cleaned_holders_cr": 12.1337879,
+     "same_cos_prior_cr": 11.2438126,
+     "same_cos_this_cr": 11.9112245,
+     "new_isin_holders_cr": 0.2142657,
+     "seasoned_organic_qoq": 0.0581800873593,
+     "total_qoq": 0.0784615657275,
+     "organic_qoq": 0.0593581486764,
+     "new_isin_contribution": 0.0190441207814,
+     "n500_qoq": -0.291292523208
+    },
+    {
+     "quarter": "Jun-2020",
+     "cleaned_holders_cr": 13.2415867,
+     "same_cos_prior_cr": 12.1261296,
+     "same_cos_this_cr": 13.23257,
+     "new_isin_holders_cr": 0.0031902,
+     "seasoned_organic_qoq": 0.092800103396,
+     "total_qoq": 0.0912986784613,
+     "organic_qoq": 0.091244315911,
+     "new_isin_contribution": 0.000262918721366,
+     "n500_qoq": 0.211248079465
+    },
+    {
+     "quarter": "Sep-2020",
+     "cleaned_holders_cr": 14.2579276,
+     "same_cos_prior_cr": 13.2352288,
+     "same_cos_this_cr": 14.1427992,
+     "new_isin_holders_cr": 0.1087461,
+     "seasoned_organic_qoq": 0.0736123067174,
+     "total_qoq": 0.0767537095838,
+     "organic_qoq": 0.0685723241898,
+     "new_isin_contribution": 0.00821246746812,
+     "n500_qoq": 0.102297399349
+    },
+    {
+     "quarter": "Dec-2020",
+     "cleaned_holders_cr": 14.3725026,
+     "same_cos_prior_cr": 14.2420825,
+     "same_cos_this_cr": 14.2854538,
+     "new_isin_holders_cr": 0.0783098,
+     "seasoned_organic_qoq": 0.00368055473521,
+     "total_qoq": 0.00803588033369,
+     "organic_qoq": 0.00304529200698,
+     "new_isin_contribution": 0.00549236903125,
+     "n500_qoq": 0.232991677148
+    },
+    {
+     "quarter": "Mar-2021",
+     "cleaned_holders_cr": 15.635063,
+     "same_cos_prior_cr": 14.3454014,
+     "same_cos_this_cr": 15.297289,
+     "new_isin_holders_cr": 0.3115754,
+     "seasoned_organic_qoq": 0.0692459933998,
+     "total_qoq": 0.0878455502941,
+     "organic_qoq": 0.066354894747,
+     "new_isin_contribution": 0.021678576701,
+     "n500_qoq": 0.0690553293455
+    },
+    {
+     "quarter": "Jun-2021",
+     "cleaned_holders_cr": 17.380938,
+     "same_cos_prior_cr": 15.6049747,
+     "same_cos_this_cr": 17.288351,
+     "new_isin_holders_cr": 0.06758,
+     "seasoned_organic_qoq": 0.108683933482,
+     "total_qoq": 0.111664084756,
+     "organic_qoq": 0.107874337022,
+     "new_isin_contribution": 0.00432233627712,
+     "n500_qoq": 0.0941918351105
+    },
+    {
+     "quarter": "Sep-2021",
+     "cleaned_holders_cr": 19.3255471,
+     "same_cos_prior_cr": 17.3777289,
+     "same_cos_this_cr": 18.7535844,
+     "new_isin_holders_cr": 0.5617108,
+     "seasoned_organic_qoq": 0.075093593346,
+     "total_qoq": 0.111881712023,
+     "organic_qoq": 0.0791734931485,
+     "new_isin_contribution": 0.0323176344108,
+     "n500_qoq": 0.117199995547
+    },
+    {
+     "quarter": "Dec-2021",
+     "cleaned_holders_cr": 22.0209066,
+     "same_cos_prior_cr": 19.3039588,
+     "same_cos_this_cr": 21.6400376,
+     "new_isin_holders_cr": 0.3617112,
+     "seasoned_organic_qoq": 0.12676935698,
+     "total_qoq": 0.139471316701,
+     "organic_qoq": 0.121015529726,
+     "new_isin_contribution": 0.018716737908,
+     "n500_qoq": -0.00375017023581
+    },
+    {
+     "quarter": "Mar-2022",
+     "cleaned_holders_cr": 24.2871995,
+     "same_cos_prior_cr": 21.9973915,
+     "same_cos_this_cr": 24.039599,
+     "new_isin_holders_cr": 0.2193477,
+     "seasoned_organic_qoq": 0.0937097159588,
+     "total_qoq": 0.102915513024,
+     "organic_qoq": 0.0928386213429,
+     "new_isin_contribution": 0.00996088417177,
+     "n500_qoq": -0.00678171803524
+    },
+    {
+     "quarter": "Jun-2022",
+     "cleaned_holders_cr": 25.8550029,
+     "same_cos_prior_cr": 24.2581519,
+     "same_cos_this_cr": 25.3538408,
+     "new_isin_holders_cr": 0.4699606,
+     "seasoned_organic_qoq": 0.0462570709135,
+     "total_qoq": 0.0645526628132,
+     "organic_qoq": 0.0451678637563,
+     "new_isin_contribution": 0.0193501354489,
+     "n500_qoq": -0.101174930343
+    },
+    {
+     "quarter": "Sep-2022",
+     "cleaned_holders_cr": 26.419831,
+     "same_cos_prior_cr": 25.8370446,
+     "same_cos_this_cr": 26.311426,
+     "new_isin_holders_cr": 0.0907108,
+     "seasoned_organic_qoq": 0.0205150373449,
+     "total_qoq": 0.0218459886539,
+     "organic_qoq": 0.0183605132609,
+     "new_isin_contribution": 0.00350844284763,
+     "n500_qoq": 0.107697076762
+    },
+    {
+     "quarter": "Dec-2022",
+     "cleaned_holders_cr": 26.6770226,
+     "same_cos_prior_cr": 26.4092869,
+     "same_cos_this_cr": 26.4684544,
+     "new_isin_holders_cr": 0.1965658,
+     "seasoned_organic_qoq": 0.00188578005682,
+     "total_qoq": 0.00973479353445,
+     "organic_qoq": 0.00224040505993,
+     "new_isin_contribution": 0.00744008544188,
+     "n500_qoq": 0.0417752632448
+    },
+    {
+     "quarter": "Mar-2023",
+     "cleaned_holders_cr": 27.0559858,
+     "same_cos_prior_cr": 26.6605506,
+     "same_cos_this_cr": 27.0066924,
+     "new_isin_holders_cr": 0.038275,
+     "seasoned_organic_qoq": 0.0142558863438,
+     "total_qoq": 0.0142056032895,
+     "organic_qoq": 0.0129832952512,
+     "new_isin_contribution": 0.00143475531636,
+     "n500_qoq": -0.0576741958139
+    },
+    {
+     "quarter": "Jun-2023",
+     "cleaned_holders_cr": 26.9388813,
+     "same_cos_prior_cr": 27.0173999,
+     "same_cos_this_cr": 26.8714949,
+     "new_isin_holders_cr": 0.0519923,
+     "seasoned_organic_qoq": -0.00535880139569,
+     "total_qoq": -0.00432822891266,
+     "organic_qoq": -0.00540040864554,
+     "new_isin_contribution": 0.00192165609431,
+     "n500_qoq": 0.128600720573
+    },
+    {
+     "quarter": "Sep-2023",
+     "cleaned_holders_cr": 28.7844006,
+     "same_cos_prior_cr": 26.9265283,
+     "same_cos_this_cr": 28.1231415,
+     "new_isin_holders_cr": 0.646595,
+     "seasoned_organic_qoq": 0.0440212364265,
+     "total_qoq": 0.0685076443765,
+     "organic_qoq": 0.0444399362097,
+     "new_isin_contribution": 0.0240022958934,
+     "n500_qoq": 0.0525015216068
+    },
+    {
+     "quarter": "Dec-2023",
+     "cleaned_holders_cr": 30.4040036,
+     "same_cos_prior_cr": 28.7612707,
+     "same_cos_this_cr": 29.8816003,
+     "new_isin_holders_cr": 0.4979475,
+     "seasoned_organic_qoq": 0.0393377467674,
+     "total_qoq": 0.056266691897,
+     "organic_qoq": 0.038952715674,
+     "new_isin_contribution": 0.0172992137971,
+     "n500_qoq": 0.123552849196
+    },
+    {
+     "quarter": "Mar-2024",
+     "cleaned_holders_cr": 34.0429823,
+     "same_cos_prior_cr": 30.3717395,
+     "same_cos_this_cr": 33.7176294,
+     "new_isin_holders_cr": 0.2695927,
+     "seasoned_organic_qoq": 0.109852804345,
+     "total_qoq": 0.119687484184,
+     "organic_qoq": 0.110164579148,
+     "new_isin_contribution": 0.00886701315875,
+     "n500_qoq": 0.0425134398571
+    },
+    {
+     "quarter": "Jun-2024",
+     "cleaned_holders_cr": 36.4186909,
+     "same_cos_prior_cr": 33.9875464,
+     "same_cos_this_cr": 36.257571,
+     "new_isin_holders_cr": 0.1125799,
+     "seasoned_organic_qoq": 0.0696817578408,
+     "total_qoq": 0.0697855604736,
+     "organic_qoq": 0.0667898933711,
+     "new_isin_contribution": 0.00330699287765,
+     "n500_qoq": 0.113776002646
+    },
+    {
+     "quarter": "Sep-2024",
+     "cleaned_holders_cr": 40.1856848,
+     "same_cos_prior_cr": 36.3769448,
+     "same_cos_this_cr": 38.815209,
+     "new_isin_holders_cr": 1.3108553,
+     "seasoned_organic_qoq": 0.0692124549973,
+     "total_qoq": 0.10343573058,
+     "organic_qoq": 0.0670277345557,
+     "new_isin_contribution": 0.0359940258039,
+     "n500_qoq": 0.0747128729549
+    },
+    {
+     "quarter": "Dec-2024",
+     "cleaned_holders_cr": 42.3374027,
+     "same_cos_prior_cr": 40.11229,
+     "same_cos_this_cr": 41.8603752,
+     "new_isin_holders_cr": 0.403544,
+     "seasoned_organic_qoq": 0.0500696990005,
+     "total_qoq": 0.0535443880255,
+     "organic_qoq": 0.0435797906327,
+     "new_isin_contribution": 0.0100419839057,
+     "n500_qoq": -0.0771204197119
+    },
+    {
+     "quarter": "Mar-2025",
+     "cleaned_holders_cr": 43.3829133,
+     "same_cos_prior_cr": 42.2454502,
+     "same_cos_this_cr": 42.874478,
+     "new_isin_holders_cr": 0.4059437,
+     "seasoned_organic_qoq": 0.0163385750287,
+     "total_qoq": 0.024694726963,
+     "organic_qoq": 0.0148898354029,
+     "new_isin_contribution": 0.00958829956756,
+     "n500_qoq": -0.0462941444622
+    },
+    {
+     "quarter": "Jun-2025",
+     "cleaned_holders_cr": 43.3409933,
+     "same_cos_prior_cr": 43.1622849,
+     "same_cos_this_cr": 42.6953366,
+     "new_isin_holders_cr": 0.4531861,
+     "seasoned_organic_qoq": -0.00944035174204,
+     "total_qoq": -0.000966279044243,
+     "organic_qoq": -0.0108184332938,
+     "new_isin_contribution": 0.0104461887303,
+     "n500_qoq": 0.106733740871
+    },
+    {
+     "quarter": "Sep-2025",
+     "cleaned_holders_cr": 43.6421631,
+     "same_cos_prior_cr": 43.2238409,
+     "same_cos_this_cr": 42.9208247,
+     "new_isin_holders_cr": 0.5732251,
+     "seasoned_organic_qoq": -0.0026371539464,
+     "total_qoq": 0.00694884397123,
+     "organic_qoq": -0.00701039504335,
+     "new_isin_contribution": 0.0132259336105,
+     "n500_qoq": -0.0373922395542
+    },
+    {
+     "quarter": "Dec-2025",
+     "cleaned_holders_cr": 44.1963269,
+     "same_cos_prior_cr": 43.4816086,
+     "same_cos_this_cr": 42.7412733,
+     "new_isin_holders_cr": 1.2907107,
+     "seasoned_organic_qoq": -0.0138114936004,
+     "total_qoq": 0.0126978994769,
+     "organic_qoq": -0.0170264009046,
+     "new_isin_contribution": 0.0295748562472,
+     "n500_qoq": 0.0500327701558
+    },
+    {
+     "quarter": "Mar-2026",
+     "cleaned_holders_cr": 44.0428827,
+     "same_cos_prior_cr": 44.0232915,
+     "same_cos_this_cr": 43.692111,
+     "new_isin_holders_cr": 0.2371342,
+     "seasoned_organic_qoq": -0.00391389189268,
+     "total_qoq": -0.00347187675454,
+     "organic_qoq": -0.00752284730913,
+     "new_isin_contribution": 0.00536547302984,
+     "n500_qoq": -0.14006212416
+    },
+    {
+     "quarter": "Jun-2026",
+     "cleaned_holders_cr": 45.5886383,
+     "same_cos_prior_cr": 43.7240809,
+     "same_cos_this_cr": 43.7920648,
+     "new_isin_holders_cr": 1.706504,
+     "seasoned_organic_qoq": 0.00218631781746,
+     "total_qoq": 0.0350966037016,
+     "organic_qoq": 0.00155483885769,
+     "new_isin_contribution": 0.0387464192938,
+     "n500_qoq": 0.120206254369
+    },
+    {
+     "quarter": "Sep-2026",
+     "cleaned_holders_cr": 45.5452135,
+     "same_cos_prior_cr": 45.2488179,
+     "same_cos_this_cr": 44.9495133,
+     "new_isin_holders_cr": 0.5019253,
+     "seasoned_organic_qoq": -0.00110234487671,
+     "total_qoq": -0.000952535579463,
+     "organic_qoq": -0.00661463909757,
+     "new_isin_contribution": 0.0110098769938,
+     "n500_qoq": -0.040161943672
+    }
+   ],
+   "cumulative_organic": {
+    "from": "Jun-2025",
+    "to": "Sep-2026",
+    "quarters": 6,
+    "value": -0.046599056045,
+    "cached_8b_C40": -0.046599056045
+   },
+   "cleaned_growth": {
+    "from": "Mar-2025",
+    "to": "Sep-2026",
+    "value": 0.0498422082687,
+    "cached_8b_C41": 0.0498422082687
+   },
+   "definitions": {
+    "organic_qoq": "same-company holders this quarter / prior quarter - 1 (each company must have a valid count in both)",
+    "new_isin_contribution": "holders of companies appearing for the first time that quarter (IPOs, demergers, coverage additions) / prior-quarter total holders",
+    "seasoned_organic_qoq": "organic growth of companies listed 5+ quarters"
+   },
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "8a_Mkt_Data rows 8-50 (G:N) from shareholder_db_master.xlsx, cleaned (3a_Spikes, 3b_Fills)",
+    "8b_Mkt_Results C40:C41"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m1_implied_folios_monthly",
+  "payload": {
+   "rows": [
+    {
+     "month": "2022-04",
+     "avg_fy": "FY23",
+     "accounts_lakh": 650.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 3.0
+    },
+    {
+     "month": "2022-05",
+     "avg_fy": "FY23",
+     "accounts_lakh": 672.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.90178571429
+    },
+    {
+     "month": "2022-06",
+     "avg_fy": "FY23",
+     "accounts_lakh": 685.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.84671532847
+    },
+    {
+     "month": "2022-07",
+     "avg_fy": "FY23",
+     "accounts_lakh": 699.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.78969957082
+    },
+    {
+     "month": "2022-08",
+     "avg_fy": "FY23",
+     "accounts_lakh": 717.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.71966527197
+    },
+    {
+     "month": "2022-09",
+     "avg_fy": "FY23",
+     "accounts_lakh": 734.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.65667574932
+    },
+    {
+     "month": "2022-10",
+     "avg_fy": "FY23",
+     "accounts_lakh": 748.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.60695187166
+    },
+    {
+     "month": "2022-11",
+     "avg_fy": "FY23",
+     "accounts_lakh": 762.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.55905511811
+    },
+    {
+     "month": "2022-12",
+     "avg_fy": "FY23",
+     "accounts_lakh": 779.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.50320924262
+    },
+    {
+     "month": "2023-01",
+     "avg_fy": "FY23",
+     "accounts_lakh": 797.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.44667503137
+    },
+    {
+     "month": "2023-02",
+     "avg_fy": "FY23",
+     "accounts_lakh": 814.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.39557739558
+    },
+    {
+     "month": "2023-03",
+     "avg_fy": "FY23",
+     "accounts_lakh": 830.0,
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.34939759036
+    },
+    {
+     "month": "2023-04",
+     "avg_fy": "FY24",
+     "accounts_lakh": 844.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.69668246445
+    },
+    {
+     "month": "2023-05",
+     "avg_fy": "FY24",
+     "accounts_lakh": 862.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.6403712297
+    },
+    {
+     "month": "2023-06",
+     "avg_fy": "FY24",
+     "accounts_lakh": 882.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.58049886621
+    },
+    {
+     "month": "2023-07",
+     "avg_fy": "FY24",
+     "accounts_lakh": 907.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.50937155458
+    },
+    {
+     "month": "2023-08",
+     "avg_fy": "FY24",
+     "accounts_lakh": 936.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.43162393162
+    },
+    {
+     "month": "2023-09",
+     "avg_fy": "FY24",
+     "accounts_lakh": 962.00036,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.36590348054
+    },
+    {
+     "month": "2023-10",
+     "avg_fy": "FY24",
+     "accounts_lakh": 985.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.31065989848
+    },
+    {
+     "month": "2023-11",
+     "avg_fy": "FY24",
+     "accounts_lakh": 1009.7287,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.2540708212
+    },
+    {
+     "month": "2023-12",
+     "avg_fy": "FY24",
+     "accounts_lakh": 1047.21142,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.17339111905
+    },
+    {
+     "month": "2024-01",
+     "avg_fy": "FY24",
+     "accounts_lakh": 1088.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.09191176471
+    },
+    {
+     "month": "2024-02",
+     "avg_fy": "FY24",
+     "accounts_lakh": 1128.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.01773049645
+    },
+    {
+     "month": "2024-03",
+     "avg_fy": "FY24",
+     "accounts_lakh": 1156.0,
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 1.96885813149
+    },
+    {
+     "month": "2024-04",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1184.0,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.80912162162
+    },
+    {
+     "month": "2024-05",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1216.28451,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.73455755841
+    },
+    {
+     "month": "2024-06",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1254.94403,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.65031740101
+    },
+    {
+     "month": "2024-07",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1296.33061,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.56570351293
+    },
+    {
+     "month": "2024-08",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1334.35655,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.49258715746
+    },
+    {
+     "month": "2024-09",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1373.37476,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.42177160734
+    },
+    {
+     "month": "2024-10",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1404.0,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.36894586895
+    },
+    {
+     "month": "2024-11",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1432.52892,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.32176813575
+    },
+    {
+     "month": "2024-12",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1465.35315,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.26976002338
+    },
+    {
+     "month": "2025-01",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1493.19127,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.22744404339
+    },
+    {
+     "month": "2025-02",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1512.36779,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.19920050003
+    },
+    {
+     "month": "2025-03",
+     "avg_fy": "FY25",
+     "accounts_lakh": 1529.84202,
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.17408069364
+    },
+    {
+     "month": "2025-04",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1546.98198,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.50358443089
+    },
+    {
+     "month": "2025-05",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1565.4572,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.47403761661
+    },
+    {
+     "month": "2025-06",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1586.47958,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.44125423915
+    },
+    {
+     "month": "2025-07",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1611.14428,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.40388154436
+    },
+    {
+     "month": "2025-08",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1631.73936,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.37354083314
+    },
+    {
+     "month": "2025-09",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1651.74182,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.3447974454
+    },
+    {
+     "month": "2025-10",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1677.3772,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.30896187214
+    },
+    {
+     "month": "2025-11",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1700.15863,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.2780227278
+    },
+    {
+     "month": "2025-12",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1727.46099,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.24201879083
+    },
+    {
+     "month": "2026-01",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1759.0227,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.20179080122
+    },
+    {
+     "month": "2026-02",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1782.82918,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.17238984163
+    },
+    {
+     "month": "2026-03",
+     "avg_fy": "FY26",
+     "accounts_lakh": 1801.23835,
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "implied_folios_per_account": 2.15018739746
+    },
+    {
+     "month": "2026-04",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1820.51087,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.21119337887
+    },
+    {
+     "month": "2026-05",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1838.26328,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.18983952174
+    },
+    {
+     "month": "2026-06",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1859.20991,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.1651678814
+    },
+    {
+     "month": "2026-07",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1882.58094,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.1382887165
+    },
+    {
+     "month": "2026-08",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1909.97499,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.10762004894
+    },
+    {
+     "month": "2026-09",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1934.06915,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.08136383433
+    },
+    {
+     "month": "2026-10",
+     "avg_fy": "FY27",
+     "accounts_lakh": 1962.61235,
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "implied_folios_per_account": 2.05109357531
+    }
+   ],
+   "fys": [
+    {
+     "avg_fy": "FY23",
+     "folios_cr": 19.5,
+     "basis": "actual billed folios",
+     "months": 12,
+     "min": 2.34939759036,
+     "max": 3.0,
+     "mean_of_months": 2.64795065705,
+     "k_monthly_basis": 2.66302492318
+    },
+    {
+     "avg_fy": "FY24",
+     "folios_cr": 22.76,
+     "basis": "actual billed folios",
+     "months": 12,
+     "min": 1.96885813149,
+     "max": 2.69668246445,
+     "mean_of_months": 2.33675614654,
+     "k_monthly_basis": 2.34559769924
+    },
+    {
+     "avg_fy": "FY25",
+     "folios_cr": 33.26,
+     "basis": "actual billed folios",
+     "months": 12,
+     "min": 2.17408069364,
+     "max": 2.80912162162,
+     "mean_of_months": 2.43627151033,
+     "k_monthly_basis": 2.4471397999
+    },
+    {
+     "avg_fy": "FY26",
+     "folios_cr": 38.73,
+     "basis": "actual billed folios",
+     "months": 12,
+     "min": 2.15018739746,
+     "max": 2.50358443089,
+     "mean_of_months": 2.32453896172,
+     "k_monthly_basis": 2.33478128128
+    },
+    {
+     "avg_fy": "FY27",
+     "folios_cr": 40.2550158191,
+     "basis": "Method 1 nowcast of the FY28 bill (not yet billed)",
+     "months": 7,
+     "min": 2.05109357531,
+     "max": 2.21119337887,
+     "mean_of_months": 2.13493813673,
+     "k_monthly_basis": null
+    }
+   ],
+   "note": "Implied folios per account = folios billed in April after the FY (Cr x 100) / CDSL BO accounts at the month-end (lakh). The model calibrates k on the average of the 12 monthly intervals (column k_monthly_basis); this shows how far each month sits from it.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "1_Inputs C6:C9 (billed folios)",
+    "7_FY28_Estimate B5:B8",
+    "data/extracted/cdsl_market_series.json (cdsl_bo_lakh)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m2_bo_monthly",
+  "payload": {
+   "rows": [
+    {
+     "month": "2022-03",
+     "accounts_lakh": 630.0,
+     "official_lakh": 629.97046,
+     "source_ref": "SEBI Monthly Bulletin april-2023 issue, depository table (year-ago column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-04",
+     "accounts_lakh": 650.0,
+     "official_lakh": 650.35578,
+     "source_ref": "SEBI Monthly Bulletin may-2023 issue, depository table (year-ago column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-05",
+     "accounts_lakh": 672.0,
+     "official_lakh": 671.55919,
+     "source_ref": "SEBI Monthly Bulletin july-2022 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-06",
+     "accounts_lakh": 685.0,
+     "official_lakh": 685.3217,
+     "source_ref": "SEBI Monthly Bulletin july-2022 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-07",
+     "accounts_lakh": 699.0,
+     "official_lakh": 699.03639,
+     "source_ref": "SEBI Monthly Bulletin august-2023 issue, depository table (year-ago column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-08",
+     "accounts_lakh": 717.0,
+     "official_lakh": 716.50886,
+     "source_ref": "SEBI Monthly Bulletin september-2023 issue, depository table (year-ago column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-09",
+     "accounts_lakh": 734.0,
+     "official_lakh": 733.54239,
+     "source_ref": "SEBI Monthly Bulletin october-2023 issue, depository table (year-ago column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-10",
+     "accounts_lakh": 748.0,
+     "official_lakh": 748.1085,
+     "source_ref": "SEBI Monthly Bulletin december-2022 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-11",
+     "accounts_lakh": 762.0,
+     "official_lakh": 761.94036,
+     "source_ref": "SEBI Monthly Bulletin december-2022 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2022-12",
+     "accounts_lakh": 779.0,
+     "official_lakh": 778.94769,
+     "source_ref": "SEBI Monthly Bulletin february-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-01",
+     "accounts_lakh": 797.0,
+     "official_lakh": 796.78589,
+     "source_ref": "SEBI Monthly Bulletin february-2023 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-02",
+     "accounts_lakh": 814.0,
+     "official_lakh": 813.73441,
+     "source_ref": "SEBI Monthly Bulletin april-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-03",
+     "accounts_lakh": 830.0,
+     "official_lakh": 830.01541,
+     "source_ref": "SEBI Monthly Bulletin april-2023 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-04",
+     "accounts_lakh": 844.0,
+     "official_lakh": 843.65181,
+     "source_ref": "SEBI Monthly Bulletin june-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-05",
+     "accounts_lakh": 862.0,
+     "official_lakh": 862.2513,
+     "source_ref": "SEBI Monthly Bulletin july-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-06",
+     "accounts_lakh": 882.0,
+     "official_lakh": 881.71228,
+     "source_ref": "SEBI Monthly Bulletin august-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-07",
+     "accounts_lakh": 907.0,
+     "official_lakh": 907.31547,
+     "source_ref": "SEBI Monthly Bulletin august-2023 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-08",
+     "accounts_lakh": 936.0,
+     "official_lakh": 935.73724,
+     "source_ref": "SEBI Monthly Bulletin october-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-09",
+     "accounts_lakh": 962.00036,
+     "official_lakh": 962.00036,
+     "source_ref": "SEBI Monthly Bulletin november-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-10",
+     "accounts_lakh": 985.0,
+     "official_lakh": 985.41568,
+     "source_ref": "SEBI Monthly Bulletin december-2023 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-11",
+     "accounts_lakh": 1009.7287,
+     "official_lakh": 1009.7287,
+     "source_ref": "SEBI Monthly Bulletin december-2023 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2023-12",
+     "accounts_lakh": 1047.21142,
+     "official_lakh": 1047.21142,
+     "source_ref": "SEBI Monthly Bulletin february-2024 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2024-01",
+     "accounts_lakh": 1088.0,
+     "official_lakh": 1088.44054,
+     "source_ref": "SEBI Monthly Bulletin february-2024 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2024-02",
+     "accounts_lakh": 1128.0,
+     "official_lakh": 1127.82754,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, depository table (previous column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2024-03",
+     "accounts_lakh": 1156.0,
+     "official_lakh": 1156.05419,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2024-04",
+     "accounts_lakh": 1184.0,
+     "official_lakh": 1183.91409,
+     "source_ref": "SEBI Monthly Bulletin may-2024 issue, depository table (latest column), sheet/table 61 row 7"
+    },
+    {
+     "month": "2024-05",
+     "accounts_lakh": 1216.28451,
+     "official_lakh": 1216.28451,
+     "source_ref": "SEBI Monthly Bulletin july-2024 issue, depository table (previous column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-06",
+     "accounts_lakh": 1254.94403,
+     "official_lakh": 1254.94403,
+     "source_ref": "SEBI Monthly Bulletin july-2024 issue, depository table (latest column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-07",
+     "accounts_lakh": 1296.33061,
+     "official_lakh": 1296.33061,
+     "source_ref": "SEBI Monthly Bulletin september-2024 issue, depository table (previous column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-08",
+     "accounts_lakh": 1334.35655,
+     "official_lakh": 1334.35655,
+     "source_ref": "SEBI Monthly Bulletin october-2024 issue, depository table (previous column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-09",
+     "accounts_lakh": 1373.37476,
+     "official_lakh": 1373.37476,
+     "source_ref": "SEBI Monthly Bulletin november-2024 issue, depository table (previous column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-10",
+     "accounts_lakh": 1404.0,
+     "official_lakh": 1404.31102,
+     "source_ref": "SEBI Monthly Bulletin december-2024 issue, depository table (previous column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-11",
+     "accounts_lakh": 1432.52892,
+     "official_lakh": 1432.52892,
+     "source_ref": "SEBI Monthly Bulletin december-2024 issue, depository table (latest column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2024-12",
+     "accounts_lakh": 1465.35315,
+     "official_lakh": 1465.35315,
+     "source_ref": "SEBI Monthly Bulletin february-2025_annex issue, depository table (previous column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2025-01",
+     "accounts_lakh": 1493.19127,
+     "official_lakh": 1493.19127,
+     "source_ref": "SEBI Monthly Bulletin february-2025_annex issue, depository table (latest column), sheet/table 61  row 7"
+    },
+    {
+     "month": "2025-02",
+     "accounts_lakh": 1512.36779,
+     "official_lakh": 1512.36779,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, depository table (previous column), sheet/table 59 row 7"
+    },
+    {
+     "month": "2025-03",
+     "accounts_lakh": 1529.84202,
+     "official_lakh": 1529.84202,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, depository table (latest column), sheet/table 59 row 7"
+    },
+    {
+     "month": "2025-04",
+     "accounts_lakh": 1546.98198,
+     "official_lakh": 1546.98198,
+     "source_ref": "SEBI Monthly Bulletin june-2025 issue, depository table (previous column), sheet/table 60 row 8"
+    },
+    {
+     "month": "2025-05",
+     "accounts_lakh": 1565.4572,
+     "official_lakh": 1565.4572,
+     "source_ref": "SEBI Monthly Bulletin july-2025 issue, depository table (previous column), sheet/table 60 row 8"
+    },
+    {
+     "month": "2025-06",
+     "accounts_lakh": 1586.47958,
+     "official_lakh": 1586.47958,
+     "source_ref": "SEBI Monthly Bulletin august-2025 issue, depository table (previous column), sheet/table 60 row 8"
+    },
+    {
+     "month": "2025-07",
+     "accounts_lakh": 1611.14428,
+     "official_lakh": 1611.14428,
+     "source_ref": "SEBI Monthly Bulletin august-2025 issue, depository table (latest column), sheet/table 60 row 8"
+    },
+    {
+     "month": "2025-08",
+     "accounts_lakh": 1631.73936,
+     "official_lakh": 1631.73936,
+     "source_ref": "SEBI Monthly Bulletin october-2025 issue, depository table (previous column), sheet/table 56 row 8"
+    },
+    {
+     "month": "2025-09",
+     "accounts_lakh": 1651.74182,
+     "official_lakh": 1651.74182,
+     "source_ref": "SEBI Monthly Bulletin november-2025 issue, depository table (previous column), sheet/table 56 row 8"
+    },
+    {
+     "month": "2025-10",
+     "accounts_lakh": 1677.3772,
+     "official_lakh": 1677.3772,
+     "source_ref": "SEBI Monthly Bulletin december-2025 issue, depository table (previous column), sheet/table 56 row 8"
+    },
+    {
+     "month": "2025-11",
+     "accounts_lakh": 1700.15863,
+     "official_lakh": 1700.15863,
+     "source_ref": "SEBI Monthly Bulletin december-2025 issue, depository table (latest column), sheet/table 56 row 8"
+    },
+    {
+     "month": "2025-12",
+     "accounts_lakh": 1727.46099,
+     "official_lakh": 1727.46099,
+     "source_ref": "SEBI Monthly Bulletin february-2026 issue, depository table (previous column), sheet/table 56 row 8"
+    },
+    {
+     "month": "2026-01",
+     "accounts_lakh": 1759.0227,
+     "official_lakh": 1759.0227,
+     "source_ref": "SEBI Monthly Bulletin february-2026 issue, depository table (latest column), sheet/table 56 row 8"
+    },
+    {
+     "month": "2026-02",
+     "accounts_lakh": 1782.82918,
+     "official_lakh": 1782.82918,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, depository table (previous column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-03",
+     "accounts_lakh": 1801.23835,
+     "official_lakh": 1801.23835,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, depository table (latest column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-04",
+     "accounts_lakh": 1820.51087,
+     "official_lakh": 1820.51087,
+     "source_ref": "SEBI Monthly Bulletin jun-2026 issue, depository table (previous column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-05",
+     "accounts_lakh": 1838.26328,
+     "official_lakh": 1838.26328,
+     "source_ref": "SEBI Monthly Bulletin july-2026 issue, depository table (previous column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-06",
+     "accounts_lakh": 1859.20991,
+     "official_lakh": 1859.20991,
+     "source_ref": "SEBI Monthly Bulletin august-2026 issue, depository table (previous column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-07",
+     "accounts_lakh": 1882.58094,
+     "official_lakh": 1882.58094,
+     "source_ref": "SEBI Monthly Bulletin august-2026 issue, depository table (latest column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-08",
+     "accounts_lakh": 1909.97499,
+     "official_lakh": 1909.97499,
+     "source_ref": "SEBI Monthly Bulletin september-2026 issue, depository table (latest column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-09",
+     "accounts_lakh": 1934.06915,
+     "official_lakh": 1934.07,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, depository table (previous column), sheet/table 63 row 8"
+    },
+    {
+     "month": "2026-10",
+     "accounts_lakh": 1962.61235,
+     "official_lakh": 1962.61,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, depository table (latest column), sheet/table 63 row 8"
+    }
+   ],
+   "fy_average_lakh": {
+    "FY23": 732.25,
+    "FY24": 970.328373333,
+    "FY25": 1359.13771667,
+    "FY26": 1658.82775875
+   },
+   "note": "accounts_lakh is the value the model uses (CDSL_BO_accounts_monthly.csv, whole lakh before Nov-26); official_lakh is the SEBI bulletin / cdslindia.com value in data/extracted/cdsl_market_series.json",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_market_series.json (cdsl_bo_lakh, SEBI bulletin and cdslindia.com)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
+  "chart_key": "m2_active_accounts",
+  "payload": {
+   "status": "source_needed",
+   "note": "[SOURCE NEEDED: AB's reasons for rejecting active accounts as the Method 2 base (build plan section 3c, CDSL_AIC_Tracker_Build_Plan.md). That file is not in this repository; the text is shown here as soon as it is supplied. The spec (section 5, Tab 1) asks for the note; no figure is shown for it.]",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "docs/CDSL_DASHBOARD_SPEC.md section 5 Tab 1 (build plan section 3c)"
+   ]
+  }
+ },
+ {
+  "panel": "txn",
+  "chart_key": "txn_backtest",
+  "payload": {
+   "rows": [
+    {
+     "quarter": "Q3FY25",
+     "charges_cr": 59,
+     "cash_trades_mn": 2515.490139,
+     "sessions": 62,
+     "debits_mn": 168.571428571,
+     "trades_per_debit": 14.9223991297,
+     "revenue_per_trade_rs": 0.234546735387,
+     "predicted_cr": null,
+     "miss": null,
+     "ratio_used": null
+    },
+    {
+     "quarter": "Q4FY25",
+     "charges_cr": 49,
+     "cash_trades_mn": 2568.062492,
+     "sessions": 62,
+     "debits_mn": 140.0,
+     "trades_per_debit": 18.3433035143,
+     "revenue_per_trade_rs": 0.190805325621,
+     "predicted_cr": null,
+     "miss": null,
+     "ratio_used": null
+    },
+    {
+     "quarter": "Q1FY26",
+     "charges_cr": 62,
+     "cash_trades_mn": 2345.740864,
+     "sessions": 61,
+     "debits_mn": 177.142857143,
+     "trades_per_debit": 13.2420855226,
+     "revenue_per_trade_rs": 0.26430882009,
+     "predicted_cr": 49.3607071035,
+     "miss": -0.203859562847,
+     "ratio_used": 16.632851322
+    },
+    {
+     "quarter": "Q2FY26",
+     "charges_cr": 59,
+     "cash_trades_mn": 2256.051199,
+     "sessions": 64,
+     "debits_mn": 168.571428571,
+     "trades_per_debit": 13.3833545703,
+     "revenue_per_trade_rs": 0.261518887631,
+     "predicted_cr": 49.9989358199,
+     "miss": -0.152560409833,
+     "ratio_used": 15.7926945184
+    },
+    {
+     "quarter": "Q3FY26",
+     "charges_cr": 60,
+     "cash_trades_mn": 2116.998006,
+     "sessions": 62,
+     "debits_mn": 171.428571429,
+     "trades_per_debit": 12.349155035,
+     "revenue_per_trade_rs": 0.283420200822,
+     "predicted_cr": 55.6572435621,
+     "miss": -0.0723792739648,
+     "ratio_used": 13.3127200465
+    },
+    {
+     "quarter": "Q4FY26",
+     "charges_cr": 59,
+     "cash_trades_mn": 2401.643445,
+     "sessions": 60,
+     "debits_mn": 168.571428571,
+     "trades_per_debit": 14.2470373856,
+     "revenue_per_trade_rs": 0.245665109543,
+     "predicted_cr": 65.3317704835,
+     "miss": 0.107318143788,
+     "ratio_used": 12.8662548027
+    },
+    {
+     "quarter": "Q1FY27",
+     "charges_cr": 66,
+     "cash_trades_mn": 2536.788772,
+     "sessions": 60,
+     "debits_mn": 188.571428571,
+     "trades_per_debit": 13.4526677303,
+     "revenue_per_trade_rs": 0.260171444814,
+     "predicted_cr": 66.767156453,
+     "miss": 0.0116235826213,
+     "ratio_used": 13.2980962103
+    },
+    {
+     "quarter": "Q2FY27",
+     "charges_cr": 68,
+     "cash_trades_mn": 2691.953358,
+     "sessions": 65,
+     "debits_mn": 194.285714286,
+     "trades_per_debit": 13.8556422838,
+     "revenue_per_trade_rs": 0.252604673844,
+     "predicted_cr": 68.0284263936,
+     "miss": 0.000418035199377,
+     "ratio_used": 13.8498525579
+    }
+   ],
+   "rs_per_debit": 3.5,
+   "rule": "predicted charges = quarter cash trades / average trades-per-debit of the last 2 reported quarters x Rs per debit (src/engine/cdsl.py); miss = predicted / reported - 1",
+   "spec_quoted": [
+    {
+     "quarter": "Q1FY27",
+     "miss": 0.011
+    },
+    {
+     "quarter": "Q2FY27",
+     "miss": 0.0
+    }
+   ],
+   "note": "The spec (section 5, Tab 2) quotes +1.1% for Q1 FY27 and 0.0% for Q2 FY27 from AB's 24 Nov engine run; the rows above are recomputed from the workbook trade sums and reported charges (Rs crore, whole crore in the deck), so they can differ by rounding. [SOURCE NEEDED: the 24 Nov run's trade counts, if the last 0.1 point must be reconciled.] Quarters before Q1 FY26 have no two prior quarters at the Rs 3.50 tariff; Q1 and Q2 FY26 sit on the Oct-2024 tariff change and are shown for completeness only.",
+   "cash_trades_source": "AB's brokers workbook '20260714_brokers dashboard v2.xlsx' (New Model - 09.11.26, sha256 b79f0b11d678ce3b), sheet 'backtesting cash', column N 'Total trades' (NSE + BSE cash-market trades, mn) summed over the sessions of the quarter in column E",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cash_trades_quarterly.json (sheet 'backtesting cash' of AB's 9 Nov 2026 workbook)",
+    "9_PL_Model row 24 (reported charges)",
+    "src/engine/cdsl.py (trailing 2-quarter ratio)"
+   ]
+  }
+ },
+ {
+  "panel": "ipo",
+  "chart_key": "ipo_counts_monthly",
+  "payload": {
+   "rows": [
+    {
+     "month": "2023-04",
+     "mainboard_ipos": 2,
+     "mainboard_raised_cr": 930.9998,
+     "sme_ipos": 8,
+     "sme_raised_cr": 179.4076,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-04 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-05",
+     "mainboard_ipos": 1,
+     "mainboard_raised_cr": 4326.355,
+     "sme_ipos": 7,
+     "sme_raised_cr": 157.2753,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-05 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-06",
+     "mainboard_ipos": 1,
+     "mainboard_raised_cr": 606.5,
+     "sme_ipos": 17,
+     "sme_raised_cr": 680.0802,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-06 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-07",
+     "mainboard_ipos": 6,
+     "mainboard_raised_cr": 3175.24,
+     "sme_ipos": 15,
+     "sme_raised_cr": 434.7356,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-07 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-08",
+     "mainboard_ipos": 6,
+     "mainboard_raised_cr": 4646.34,
+     "sme_ipos": 15,
+     "sme_raised_cr": 477.97,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-08 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-09",
+     "mainboard_ipos": 11,
+     "mainboard_raised_cr": 8758.23,
+     "sme_ipos": 20,
+     "sme_raised_cr": 526.76,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-09 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-10",
+     "mainboard_ipos": 6,
+     "mainboard_raised_cr": 4478.3,
+     "sme_ipos": 24,
+     "sme_raised_cr": 680.02,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-10 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-11",
+     "mainboard_ipos": 10,
+     "mainboard_raised_cr": 13015.6741,
+     "sme_ipos": 16,
+     "sme_raised_cr": 415.38,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-11 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2023-12",
+     "mainboard_ipos": 12,
+     "mainboard_raised_cr": 8931.78,
+     "sme_ipos": 19,
+     "sme_raised_cr": 602.0,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2023-12 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-01",
+     "mainboard_ipos": 4,
+     "mainboard_raised_cr": 2955.6803,
+     "sme_ipos": 18,
+     "sme_raised_cr": 463.0478,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-01 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-02",
+     "mainboard_ipos": 9,
+     "mainboard_raised_cr": 6919.71,
+     "sme_ipos": 20,
+     "sme_raised_cr": 764.3982,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-02 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-03",
+     "mainboard_ipos": 8,
+     "mainboard_raised_cr": 3115.0381,
+     "sme_ipos": 17,
+     "sme_raised_cr": 714.3902,
+     "source_ref": "SEBI Monthly Bulletin april-2024 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-03 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-04",
+     "mainboard_ipos": 3,
+     "mainboard_raised_cr": 5054.6736,
+     "sme_ipos": 23,
+     "sme_raised_cr": 672.7267,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-04 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-05",
+     "mainboard_ipos": 5,
+     "mainboard_raised_cr": 9606.1314,
+     "sme_ipos": 21,
+     "sme_raised_cr": 527.2234,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-05 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-06",
+     "mainboard_ipos": 5,
+     "mainboard_raised_cr": 1957.3966,
+     "sme_ipos": 17,
+     "sme_raised_cr": 563.3602,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-06 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-07",
+     "mainboard_ipos": 5,
+     "mainboard_raised_cr": 4878.1769,
+     "sme_ipos": 25,
+     "sme_raised_cr": 1182.0597,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-07 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-08",
+     "mainboard_ipos": 8,
+     "mainboard_raised_cr": 14700.3171,
+     "sme_ipos": 25,
+     "sme_raised_cr": 768.998,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-08 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-09",
+     "mainboard_ipos": 13,
+     "mainboard_raised_cr": 14824.5738,
+     "sme_ipos": 34,
+     "sme_raised_cr": 1388.2068,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-09 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-10",
+     "mainboard_ipos": 7,
+     "mainboard_raised_cr": 33758.9887,
+     "sme_ipos": 22,
+     "sme_raised_cr": 1224,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-10 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-11",
+     "mainboard_ipos": 8,
+     "mainboard_raised_cr": 35728.8653,
+     "sme_ipos": 4,
+     "sme_raised_cr": 119.7712,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-11 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2024-12",
+     "mainboard_ipos": 15,
+     "mainboard_raised_cr": 26024.9998,
+     "sme_ipos": 19,
+     "sme_raised_cr": 1006.192,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2024-12 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2025-01",
+     "mainboard_ipos": 6,
+     "mainboard_raised_cr": 2078.2117,
+     "sme_ipos": 22,
+     "sme_raised_cr": 987.3916,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2025-01 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2025-02",
+     "mainboard_ipos": 4,
+     "mainboard_raised_cr": 13904.8753,
+     "sme_ipos": 17,
+     "sme_raised_cr": 840.4584,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2025-02 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2025-03",
+     "mainboard_ipos": 0,
+     "mainboard_raised_cr": 0,
+     "sme_ipos": 12,
+     "sme_raised_cr": 530.5513,
+     "source_ref": "SEBI Monthly Bulletin april-2025 issue, Table 5 (sheet 5), row \"A. IPOs (Main Board)\", month column 2025-03 (sector split summed: Financial + Non-Financial)"
+    },
+    {
+     "month": "2025-04",
+     "mainboard_ipos": 0,
+     "mainboard_raised_cr": 0,
+     "sme_ipos": 8,
+     "sme_raised_cr": 254.86,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-04"
+    },
+    {
+     "month": "2025-05",
+     "mainboard_ipos": 3,
+     "mainboard_raised_cr": 5275.65,
+     "sme_ipos": 10,
+     "sme_raised_cr": 408.2062,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-05"
+    },
+    {
+     "month": "2025-06",
+     "mainboard_ipos": 6,
+     "mainboard_raised_cr": 8574.9347,
+     "sme_ipos": 18,
+     "sme_raised_cr": 950.6595,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-06"
+    },
+    {
+     "month": "2025-07",
+     "mainboard_ipos": 13,
+     "mainboard_raised_cr": 24561.7193,
+     "sme_ipos": 31,
+     "sme_raised_cr": 1485.1645,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-07"
+    },
+    {
+     "month": "2025-08",
+     "mainboard_ipos": 16,
+     "mainboard_raised_cr": 16930.3937,
+     "sme_ipos": 28,
+     "sme_raised_cr": 1330.9054,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-08"
+    },
+    {
+     "month": "2025-09",
+     "mainboard_ipos": 17,
+     "mainboard_raised_cr": 9583.8634,
+     "sme_ipos": 36,
+     "sme_raised_cr": 1728.2881,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-09"
+    },
+    {
+     "month": "2025-10",
+     "mainboard_ipos": 17,
+     "mainboard_raised_cr": 40401.8565,
+     "sme_ipos": 35,
+     "sme_raised_cr": 1381.27,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-10"
+    },
+    {
+     "month": "2025-11",
+     "mainboard_ipos": 12,
+     "mainboard_raised_cr": 33013.75,
+     "sme_ipos": 10,
+     "sme_raised_cr": 493.15,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-11"
+    },
+    {
+     "month": "2025-12",
+     "mainboard_ipos": 10,
+     "mainboard_raised_cr": 21858.14,
+     "sme_ipos": 41,
+     "sme_raised_cr": 1694.9511,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2025-12"
+    },
+    {
+     "month": "2026-01",
+     "mainboard_ipos": 3,
+     "mainboard_raised_cr": 4764.6696,
+     "sme_ipos": 15,
+     "sme_raised_cr": 767.9825,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-01"
+    },
+    {
+     "month": "2026-02",
+     "mainboard_ipos": 3,
+     "mainboard_raised_cr": 4008.6,
+     "sme_ipos": 14,
+     "sme_raised_cr": 641.02,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-02"
+    },
+    {
+     "month": "2026-03",
+     "mainboard_ipos": 9,
+     "mainboard_raised_cr": 8055.67,
+     "sme_ipos": 11,
+     "sme_raised_cr": 451.15,
+     "source_ref": "SEBI Monthly Bulletin april-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-03"
+    },
+    {
+     "month": "2026-04",
+     "mainboard_ipos": 4,
+     "mainboard_raised_cr": 2098.85,
+     "sme_ipos": 7,
+     "sme_raised_cr": 394.33,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-04"
+    },
+    {
+     "month": "2026-05",
+     "mainboard_ipos": 1,
+     "mainboard_raised_cr": 925.92,
+     "sme_ipos": 12,
+     "sme_raised_cr": 650.71,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-05"
+    },
+    {
+     "month": "2026-06",
+     "mainboard_ipos": 3,
+     "mainboard_raised_cr": 1652.16,
+     "sme_ipos": 19,
+     "sme_raised_cr": 844.55,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-06"
+    },
+    {
+     "month": "2026-07",
+     "mainboard_ipos": 13,
+     "mainboard_raised_cr": 18349.2,
+     "sme_ipos": 20,
+     "sme_raised_cr": 888,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-07"
+    },
+    {
+     "month": "2026-08",
+     "mainboard_ipos": 18,
+     "mainboard_raised_cr": 28975.97,
+     "sme_ipos": 22,
+     "sme_raised_cr": 1219.38,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-08"
+    },
+    {
+     "month": "2026-09",
+     "mainboard_ipos": 32,
+     "mainboard_raised_cr": 40354.97,
+     "sme_ipos": 38,
+     "sme_raised_cr": 1683.83,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-09"
+    },
+    {
+     "month": "2026-10",
+     "mainboard_ipos": 18,
+     "mainboard_raised_cr": 45793.01,
+     "sme_ipos": 28,
+     "sme_raised_cr": 1282.25,
+     "source_ref": "SEBI Monthly Bulletin november-2026 issue, Table 6 (sheet 6), row \"A. IPOs (Main Board)\", month column 2026-10"
+    }
+   ],
+   "note": "SEBI Monthly Bulletin, A. IPOs (Main Board) and B. IPO (SME); sector split summed. SME is shown but excluded from the model (spec section 3.3).",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_market_series.json (ipo_mainboard_count, ipo_sme_count; SEBI Monthly Bulletin)"
+   ]
+  }
+ },
+ {
+  "panel": "ipo",
+  "chart_key": "ipo_counts_annual",
+  "payload": {
+   "rows": [
+    {
+     "fy": "FY14",
+     "mainboard_ipos": 2,
+     "mainboard_raised_cr": 1189.53,
+     "sme_ipos": 39,
+     "cell": "10_IPO_CA!B96",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY15",
+     "mainboard_ipos": 6,
+     "mainboard_raised_cr": 1375.65,
+     "sme_ipos": 37,
+     "cell": "10_IPO_CA!B97",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY16",
+     "mainboard_ipos": 24,
+     "mainboard_raised_cr": 15373.62,
+     "sme_ipos": 46,
+     "cell": "10_IPO_CA!B98",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY17",
+     "mainboard_ipos": 25,
+     "mainboard_raised_cr": 28389.96,
+     "sme_ipos": 80,
+     "cell": "10_IPO_CA!B99",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY18",
+     "mainboard_ipos": 40,
+     "mainboard_raised_cr": 76346.55,
+     "sme_ipos": 148,
+     "cell": "10_IPO_CA!B100",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY19",
+     "mainboard_ipos": 13,
+     "mainboard_raised_cr": 14242.63,
+     "sme_ipos": 110,
+     "cell": "10_IPO_CA!B101",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY20",
+     "mainboard_ipos": 12,
+     "mainboard_raised_cr": 20790.38,
+     "sme_ipos": 46,
+     "cell": "10_IPO_CA!B102",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY21",
+     "mainboard_ipos": 29,
+     "mainboard_raised_cr": 30814.01,
+     "sme_ipos": 26,
+     "cell": "10_IPO_CA!B103",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY22",
+     "mainboard_ipos": 51,
+     "mainboard_raised_cr": 111609.46,
+     "sme_ipos": 69,
+     "cell": "10_IPO_CA!B104",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY23",
+     "mainboard_ipos": 39,
+     "mainboard_raised_cr": 52439.67,
+     "sme_ipos": 125,
+     "cell": "10_IPO_CA!B105",
+     "verified_against_sebi_bulletin": false,
+     "check": "[SOURCE NEEDED: SEBI Handbook of Statistics Table 1 is not downloadable; typed in the workbook]"
+    },
+    {
+     "fy": "FY24",
+     "mainboard_ipos": 76,
+     "mainboard_raised_cr": 61859.85,
+     "sme_ipos": 196,
+     "cell": "10_IPO_CA!B106",
+     "verified_against_sebi_bulletin": true,
+     "check": "SEBI Bulletin MATCH"
+    },
+    {
+     "fy": "FY25",
+     "mainboard_ipos": 79,
+     "mainboard_raised_cr": 162516.82,
+     "sme_ipos": 241,
+     "cell": "10_IPO_CA!B107",
+     "verified_against_sebi_bulletin": true,
+     "check": "SEBI Bulletin MATCH"
+    },
+    {
+     "fy": "FY26",
+     "mainboard_ipos": 109,
+     "mainboard_raised_cr": 177029.25,
+     "sme_ipos": 257,
+     "cell": "10_IPO_CA!B108",
+     "verified_against_sebi_bulletin": true,
+     "check": "SEBI Bulletin MATCH"
+    },
+    {
+     "fy": "FY27 to date (Apr-Oct 2026)",
+     "mainboard_ipos": 89,
+     "mainboard_raised_cr": 138150.08,
+     "sme_ipos": 146,
+     "cell": "10_IPO_CA!B109",
+     "verified_against_sebi_bulletin": true,
+     "check": "SEBI Bulletin MATCH"
+    }
+   ],
+   "cagr_reference": {
+    "five_year_fy21_fy26": 0.303183882308,
+    "ten_year_fy16_fy26": 0.163379818319
+   },
+   "note": "FY14-FY23 are as typed in the workbook from the SEBI Handbook of Statistics 2025-26 Table 1 (listing-date basis); FY24-FY26 and FY27 to date are verified against the SEBI Monthly Bulletin.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "10_IPO_CA rows 94-111",
+    "data/extracted/cdsl_market_series.json (comparisons: ipo_annual_count)"
+   ]
+  }
+ },
+ {
+  "panel": "ipo",
+  "chart_key": "ipo_tariff",
+  "payload": {
+   "rows": [
+    {
+     "item": "Per application check (issuer / RTA)",
+     "rs": 2,
+     "unit": "Rs per application",
+     "cell": "10_IPO_CA!A2"
+    },
+    {
+     "item": "Per record credited (allottee, corporate action)",
+     "rs": 10,
+     "unit": "Rs per record (minimum Rs 1,000)",
+     "cell": "10_IPO_CA!D17"
+    },
+    {
+     "item": "Per issue",
+     "rs": 20000,
+     "unit": "Rs per issue",
+     "cell": "10_IPO_CA!A2"
+    }
+   ],
+   "workbook_text": {
+    "A2": "IPO/CA income (quarter) = base + main-board IPOs listed x Rs per IPO x appetite factor + demerger fees.  Rs per IPO = slope x CDSL BO accounts (lakh) / 1,000, because CDSL earns per application and per allottee (Rs 2 per application check, Rs 10 per record credited, Rs 20,000 per issue: CDSL tariff for issuers/RTAs), so revenue per IPO grows with the investor base. SME IPOs and money raised were tested and add nothing once main-board IPOs are counted (chat analysis 2 Dec 2026).",
+    "D17": "CDSL tariff: electronic debit/credit Rs 10 per record (minimum Rs 1,000)",
+    "A173": "CDSL issuer/RTA charges: https://www.cdslindia.com/RTA/Documentation_for_corporate_action.html"
+   },
+   "note": "The tariff figures are those the workbook cites to CDSL's issuer / RTA charges page (url in A173). [SOURCE NEEDED: the page of the CDSL issuer / RTA tariff document; the cached copy of that page is not in data/raw.]",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "10_IPO_CA!A2, D17, A173"
+   ]
+  }
+ },
+ {
+  "panel": "ipo",
+  "chart_key": "ipo_appetite_misses",
+  "payload": {
+   "rows": [
+    {
+     "quarter": "Q1FY24",
+     "actual": 10,
+     "fitted": 12.7972057898,
+     "main_board_ipos": 4,
+     "miss": -2.79720578985,
+     "miss_pct": -0.218579417709
+    },
+    {
+     "quarter": "Q2FY24",
+     "actual": 22.8009167885,
+     "fitted": 26.6850184082,
+     "main_board_ipos": 23,
+     "miss": -3.88410161969,
+     "miss_pct": -0.145553642133
+    },
+    {
+     "quarter": "Q3FY24",
+     "actual": 31,
+     "fitted": 32.0540566234,
+     "main_board_ipos": 28,
+     "miss": -1.05405662337,
+     "miss_pct": -0.0328837200157
+    },
+    {
+     "quarter": "Q4FY24",
+     "actual": 26,
+     "fitted": 28.2905027145,
+     "main_board_ipos": 21,
+     "miss": -2.29050271454,
+     "miss_pct": -0.0809636625284
+    },
+    {
+     "quarter": "Q1FY25",
+     "actual": 26,
+     "fitted": 22.3457303597,
+     "main_board_ipos": 13,
+     "miss": 3.65426964026,
+     "miss_pct": 0.163533237958
+    },
+    {
+     "quarter": "Q2FY25",
+     "actual": 52,
+     "fitted": 36.8197314341,
+     "main_board_ipos": 26,
+     "miss": 15.1802685659,
+     "miss_pct": 0.412286238237
+    },
+    {
+     "quarter": "Q3FY25",
+     "actual": 58,
+     "fitted": 42.9818042229,
+     "main_board_ipos": 30,
+     "miss": 15.0181957771,
+     "miss_pct": 0.349408221655
+    },
+    {
+     "quarter": "Q4FY25",
+     "actual": 22.9328935052,
+     "fitted": 21.5803250509,
+     "main_board_ipos": 10,
+     "miss": 1.35256845431,
+     "miss_pct": 0.0626760000659
+    },
+    {
+     "quarter": "Q1FY26",
+     "actual": 21,
+     "fitted": 20.821640374,
+     "main_board_ipos": 9,
+     "miss": 0.178359625965,
+     "miss_pct": 0.00856606985619
+    },
+    {
+     "quarter": "Q2FY26",
+     "actual": 62,
+     "fitted": 66.8743976489,
+     "main_board_ipos": 46,
+     "miss": -4.87439764893,
+     "miss_pct": -0.0728888456614
+    },
+    {
+     "quarter": "Q3FY26",
+     "actual": 54.0981873962,
+     "fitted": 60.4576875818,
+     "main_board_ipos": 39,
+     "miss": -6.35950018555,
+     "miss_pct": -0.105189272695
+    },
+    {
+     "quarter": "Q4FY26",
+     "actual": 17,
+     "fitted": 30.3358150471,
+     "main_board_ipos": 15,
+     "miss": -13.3358150471,
+     "miss_pct": -0.439606288027
+    },
+    {
+     "quarter": "Q1FY27",
+     "actual": 19.8442091516,
+     "fitted": 21.2681890323,
+     "main_board_ipos": 8,
+     "miss": -1.42397988065,
+     "miss_pct": -0.0669535087586
+    },
+    {
+     "quarter": "Q2FY27",
+     "actual": 101.782531246,
+     "fitted": 101.1466338,
+     "main_board_ipos": 63,
+     "miss": 0.635897446237,
+     "miss_pct": 0.00628688689232
+    }
+   ],
+   "steyx": 7.87902692951,
+   "workbook_note": "Misses follow retail appetite: above the model in Q2-Q3FY25 (record new accounts, Nifty 500 +40% over 12 months), below in Q4FY26 (9 March-2026 main-board IPOs subscribed a median 1.7 times: SEBI Bulletin April 2026, Table 3). No time trend in the misses.",
+   "retail_subscription": {
+    "status": "source_needed",
+    "note": "[SOURCE NEEDED: quarterly retail subscription of main-board IPOs. The workbook cites only one point (March 2026: 9 main-board IPOs, median 1.7 times, SEBI Bulletin April 2026 Table 3); the misses are therefore shown with that note and no subscription series.]"
+   },
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "10_IPO_CA rows 48-61 and A70"
+   ]
+  }
+ },
+ {
+  "panel": "cas",
+  "chart_key": "cas_ar_history",
+  "payload": {
+   "rows": [
+    {
+     "fy": "FY21",
+     "ecas_income_cr": 12.5864,
+     "evoting_income_cr": 6.6183,
+     "ecas_cost_cr": 4.6272,
+     "evoting_cost_cr": null,
+     "avg_cdsl_accounts_lakh": null,
+     "ecas_income_per_account_rs": null,
+     "evoting_income_per_account_rs": null,
+     "ecas_cost_ratio": 0.367634907519,
+     "evoting_cost_ratio": null,
+     "ecas_income_src": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 299]",
+     "evoting_income_src": "AR FY22 consolidated note 19 prior-year col, PDF p.227 [csv row 305]",
+     "ecas_cost_src": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230 [csv row 8]",
+     "evoting_cost_src": null
+    },
+    {
+     "fy": "FY22",
+     "ecas_income_cr": 16.2437,
+     "evoting_income_cr": 8.9971,
+     "ecas_cost_cr": 5.838,
+     "evoting_cost_cr": 2.1427,
+     "avg_cdsl_accounts_lakh": null,
+     "ecas_income_per_account_rs": null,
+     "evoting_income_per_account_rs": null,
+     "ecas_cost_ratio": 0.359400875416,
+     "evoting_cost_ratio": 0.238154516455,
+     "ecas_income_src": "AR FY22 note 19, PDF p.227 [csv row 300]",
+     "evoting_income_src": "AR FY22 note 19, PDF p.227 [csv row 306]",
+     "ecas_cost_src": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 49]",
+     "evoting_cost_src": "AR FY23 consolidated note 24 (prior-year column), PDF p.265 [csv row 50]"
+    },
+    {
+     "fy": "FY23",
+     "ecas_income_cr": 22.8533,
+     "evoting_income_cr": 23.8903,
+     "ecas_cost_cr": 5.4315,
+     "evoting_cost_cr": 4.8025,
+     "avg_cdsl_accounts_lakh": 732.25,
+     "ecas_income_per_account_rs": 3.1209696142,
+     "evoting_income_per_account_rs": 3.26258791396,
+     "ecas_cost_ratio": 0.237668082946,
+     "evoting_cost_ratio": 0.201023009339,
+     "ecas_income_src": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 301]",
+     "evoting_income_src": "AR FY24 note 19 prior-year col, PDF p.268 [csv row 307]",
+     "ecas_cost_src": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 86]",
+     "evoting_cost_src": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270 [csv row 89]"
+    },
+    {
+     "fy": "FY24",
+     "ecas_income_cr": 34.1627,
+     "evoting_income_cr": 25.777,
+     "ecas_cost_cr": 9.4448,
+     "evoting_cost_cr": 6.2366,
+     "avg_cdsl_accounts_lakh": 970.328373333,
+     "ecas_income_per_account_rs": 3.52073596309,
+     "evoting_income_per_account_rs": 2.65652336966,
+     "ecas_cost_ratio": 0.276465267675,
+     "evoting_cost_ratio": 0.241944369011,
+     "ecas_income_src": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 302]",
+     "evoting_income_src": "AR FY25 note 19 prior-year col, PDF p.280 [csv row 308]",
+     "ecas_cost_src": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 122]",
+     "evoting_cost_src": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283 [csv row 125]"
+    },
+    {
+     "fy": "FY25",
+     "ecas_income_cr": 46.8797,
+     "evoting_income_cr": 33.798,
+     "ecas_cost_cr": 9.5306,
+     "evoting_cost_cr": 7.9045,
+     "avg_cdsl_accounts_lakh": 1359.13771667,
+     "ecas_income_per_account_rs": 3.44922368242,
+     "evoting_income_per_account_rs": 2.4867237209,
+     "ecas_cost_ratio": 0.203299082545,
+     "evoting_cost_ratio": 0.23387478549,
+     "ecas_income_src": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 303]",
+     "evoting_income_src": "AR FY26 note 19 prior-year col, PDF p.321 [csv row 309]",
+     "ecas_cost_src": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 160]",
+     "evoting_cost_src": "AR FY26 consolidated note 24 (prior-year column), PDF p.323 [csv row 163]"
+    },
+    {
+     "fy": "FY26",
+     "ecas_income_cr": 50.3391,
+     "evoting_income_cr": 37.121,
+     "ecas_cost_cr": 7.9742,
+     "evoting_cost_cr": 8.2563,
+     "avg_cdsl_accounts_lakh": 1658.82775875,
+     "ecas_income_per_account_rs": 3.03461885868,
+     "evoting_income_per_account_rs": 2.23778507468,
+     "ecas_cost_ratio": 0.158409665648,
+     "evoting_cost_ratio": 0.222415883193,
+     "ecas_income_src": "AR FY26 note 19, PDF p.321 [csv row 304]",
+     "evoting_income_src": "AR FY26 note 19, PDF p.321 [csv row 310]",
+     "ecas_cost_src": "AR FY26 consolidated note 24, PDF p.323 [csv row 198]",
+     "evoting_cost_src": "AR FY26 consolidated note 24, PDF p.323 [csv row 201]"
+    }
+   ],
+   "per_account_note": "Rs per average CDSL BO account = income (Rs Cr) x 100 / average accounts (lakh); average = the model's monthly basis (12 monthly intervals, aic_m2.calibrate_k).  [SOURCE NEEDED: CDSL BO accounts by month before Mar-22 (the SEBI bulletin series starts Mar-22), so FY21 and FY22 have no average]",
+   "ratio_note": "Cost ratio = the AR's e-CAS (or e-voting) expense line / the AR's e-CAS (or e-voting) income line, consolidated. [SOURCE NEEDED: e-voting expense for FY21 (no separate line in AR FY22 note 24 prior-year column)]",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26, page in every fact): consolidated revenue note 19, other-expense note 24",
+    "data/extracted/cdsl_market_series.json (cdsl_bo_lakh, monthly average)"
+   ]
+  }
+ },
+ {
+  "panel": "costs",
+  "chart_key": "costs_ar_evidence",
+  "payload": {
+   "lines": [
+    {
+     "line": "emp",
+     "label": "Employee benefits expense (consolidated)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 41.3333,
+       "parts": [
+        {
+         "item": "consol pl employee benefits expense",
+         "value": 41.3333,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L prior-year column, PDF p.192",
+         "csv_row": 251
+        }
+       ]
+      },
+      "FY22": {
+       "value": 50.5503,
+       "parts": [
+        {
+         "item": "consol pl employee benefits expense",
+         "value": 50.5503,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L, PDF p.192",
+         "csv_row": 256
+        }
+       ]
+      },
+      "FY23": {
+       "value": 80.854,
+       "parts": [
+        {
+         "item": "consol pl employee benefits expense",
+         "value": 80.854,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L prior-year column, PDF p.240",
+         "csv_row": 261
+        }
+       ]
+      },
+      "FY24": {
+       "value": 96.4253,
+       "parts": [
+        {
+         "item": "consol pl employee benefits expense",
+         "value": 96.4253,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L, PDF p.240",
+         "csv_row": 266
+        }
+       ]
+      },
+      "FY25": {
+       "value": 121.9256,
+       "parts": [
+        {
+         "item": "consol pl employee benefits expense",
+         "value": 121.9256,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L prior-year column, PDF p.288",
+         "csv_row": 271
+        }
+       ]
+      },
+      "FY26": {
+       "value": 156.5354,
+       "parts": [
+        {
+         "item": "consol pl employee benefits expense",
+         "value": 156.5354,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L, PDF p.288",
+         "csv_row": 276
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "it",
+     "label": "IT: computer / technology related expenses",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 19.9102,
+       "parts": [
+        {
+         "item": "computer technology related expenses",
+         "value": 19.9102,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 9
+        }
+       ]
+      },
+      "FY22": {
+       "value": 26.4269,
+       "parts": [
+        {
+         "item": "computer technology related expenses",
+         "value": 26.4269,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 45
+        }
+       ]
+      },
+      "FY23": {
+       "value": 38.3955,
+       "parts": [
+        {
+         "item": "computer technology related expenses",
+         "value": 38.3955,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 81
+        }
+       ]
+      },
+      "FY24": {
+       "value": 63.3232,
+       "parts": [
+        {
+         "item": "computer technology related expenses",
+         "value": 63.3232,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 117
+        }
+       ]
+      },
+      "FY25": {
+       "value": 113.1596,
+       "parts": [
+        {
+         "item": "computer technology related expenses",
+         "value": 113.1596,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 155
+        }
+       ]
+      },
+      "FY26": {
+       "value": 162.2206,
+       "parts": [
+        {
+         "item": "computer technology related expenses",
+         "value": 162.2206,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 193
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "sebi",
+     "label": "SEBI annual fees",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 2.0658,
+       "parts": [
+        {
+         "item": "annual sebi fees",
+         "value": 2.0658,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 3
+        }
+       ]
+      },
+      "FY22": {
+       "value": 2.6795,
+       "parts": [
+        {
+         "item": "annual sebi fees",
+         "value": 2.6795,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 39
+        }
+       ]
+      },
+      "FY23": {
+       "value": 4.0498,
+       "parts": [
+        {
+         "item": "annual sebi fees",
+         "value": 4.0498,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 74
+        }
+       ]
+      },
+      "FY24": {
+       "value": 5.4062,
+       "parts": [
+        {
+         "item": "annual sebi fees",
+         "value": 5.4062,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 110
+        }
+       ]
+      },
+      "FY25": {
+       "value": 6.6265,
+       "parts": [
+        {
+         "item": "annual sebi fees",
+         "value": 6.6265,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 148
+        }
+       ]
+      },
+      "FY26": {
+       "value": 9.0494,
+       "parts": [
+        {
+         "item": "annual sebi fees",
+         "value": 9.0494,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 186
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "dp",
+     "label": "Incentive scheme for DPs",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 4.3729,
+       "parts": [
+        {
+         "item": "incentive scheme for dp s refer note 37",
+         "value": 4.3729,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 16
+        }
+       ]
+      },
+      "FY22": {
+       "value": 5.8618,
+       "parts": [
+        {
+         "item": "incentive scheme for dp s refer note 39",
+         "value": 5.8618,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 54
+        }
+       ]
+      },
+      "FY23": {
+       "value": 9.6724,
+       "parts": [
+        {
+         "item": "incentive scheme for dp s refer note 39",
+         "value": 9.6724,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 92
+        }
+       ]
+      },
+      "FY24": {
+       "value": 13.6123,
+       "parts": [
+        {
+         "item": "incentive scheme for dp s refer note 39",
+         "value": 13.6123,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 128
+        }
+       ]
+      },
+      "FY25": {
+       "value": 17.0472,
+       "parts": [
+        {
+         "item": "incentive scheme for dp s refer note 39",
+         "value": 17.0472,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 166
+        }
+       ]
+      },
+      "FY26": {
+       "value": 23.7423,
+       "parts": [
+        {
+         "item": "incentive scheme for dp s refer note 39",
+         "value": 23.7423,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 204
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "ipf",
+     "label": "Contribution to Investor Protection Fund",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 8.23,
+       "parts": [
+        {
+         "item": "contribution to investor protection fund",
+         "value": 8.23,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 10
+        }
+       ]
+      },
+      "FY22": {
+       "value": 13.601,
+       "parts": [
+        {
+         "item": "contribution to investor protection fund ipf",
+         "value": 13.601,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 46
+        }
+       ]
+      },
+      "FY23": {
+       "value": 12.5511,
+       "parts": [
+        {
+         "item": "contribution to investor protection fund ipf",
+         "value": 12.5511,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 82
+        }
+       ]
+      },
+      "FY24": {
+       "value": 18.5431,
+       "parts": [
+        {
+         "item": "contribution to investor protection fund ipf",
+         "value": 18.5431,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 118
+        }
+       ]
+      },
+      "FY25": {
+       "value": 25.9411,
+       "parts": [
+        {
+         "item": "contribution to investor protection fund ipf refer note no 38",
+         "value": 25.9411,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 156
+        }
+       ]
+      },
+      "FY26": {
+       "value": 23.7528,
+       "parts": [
+        {
+         "item": "contribution to investor protection fund ipf refer note no 38",
+         "value": 23.7528,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 194
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "kyc",
+     "label": "KYC / onboarding (Aadhaar, KRA, PoS, data entry)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 20.0904,
+       "parts": [
+        {
+         "item": "aadhar authentication expenses",
+         "value": 0.8627,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 2
+        },
+        {
+         "item": "data entry charges pacl kra",
+         "value": 0.3102,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 12
+        },
+        {
+         "item": "inter kra charges expenses",
+         "value": 14.5313,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 18
+        },
+        {
+         "item": "point of service pos charges",
+         "value": 4.3862,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 22
+        }
+       ]
+      },
+      "FY22": {
+       "value": 35.5322,
+       "parts": [
+        {
+         "item": "aadhar authentication expenses",
+         "value": 0.8412,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 37
+        },
+        {
+         "item": "aadhar masking charges",
+         "value": 0.4279,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 38
+        },
+        {
+         "item": "inter kra charges expenses",
+         "value": 27.2058,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 56
+        },
+        {
+         "item": "point of service pos charges",
+         "value": 7.0573,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 61
+        }
+       ]
+      },
+      "FY23": {
+       "value": 24.6171,
+       "parts": [
+        {
+         "item": "aadhar masking expenses",
+         "value": 0.4282,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 73
+        },
+        {
+         "item": "authentication kyc service agency expenses",
+         "value": 0.6132,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 79
+        },
+        {
+         "item": "inter kra charges expenses",
+         "value": 17.1104,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 94
+        },
+        {
+         "item": "point of service pos charges",
+         "value": 6.4653,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 98
+        }
+       ]
+      },
+      "FY24": {
+       "value": 36.571,
+       "parts": [
+        {
+         "item": "aadhar masking expenses",
+         "value": 0.5193,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 109
+        },
+        {
+         "item": "authentication kyc service agency expenses",
+         "value": 0.5008,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 115
+        },
+        {
+         "item": "inter kra charges expenses",
+         "value": 29.8453,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 130
+        },
+        {
+         "item": "point of service pos charges",
+         "value": 5.7056,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 135
+        }
+       ]
+      },
+      "FY25": {
+       "value": 37.1404,
+       "parts": [
+        {
+         "item": "aadhar masking expenses",
+         "value": 0.3422,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 147
+        },
+        {
+         "item": "authentication kyc service agency expenses",
+         "value": 0.4993,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 153
+        },
+        {
+         "item": "inter kra charges expenses",
+         "value": 31.8773,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 168
+        },
+        {
+         "item": "point of service pos charges",
+         "value": 4.4216,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 173
+        }
+       ]
+      },
+      "FY26": {
+       "value": 31.4366,
+       "parts": [
+        {
+         "item": "aadhar masking expenses",
+         "value": 0.154,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 185
+        },
+        {
+         "item": "authentication kyc service agency expenses",
+         "value": 2.0037,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 191
+        },
+        {
+         "item": "inter kra charges expenses",
+         "value": 25.4108,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 206
+        },
+        {
+         "item": "point of service pos charges",
+         "value": 3.8681,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 211
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "evoting_cost",
+     "label": "e-voting expenses",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY22": {
+       "value": 2.1427,
+       "parts": [
+        {
+         "item": "evoting expenses",
+         "value": 2.1427,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 50
+        }
+       ]
+      },
+      "FY23": {
+       "value": 4.8025,
+       "parts": [
+        {
+         "item": "evoting expenses",
+         "value": 4.8025,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 89
+        }
+       ]
+      },
+      "FY24": {
+       "value": 6.2366,
+       "parts": [
+        {
+         "item": "evoting expenses",
+         "value": 6.2366,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 125
+        }
+       ]
+      },
+      "FY25": {
+       "value": 7.9045,
+       "parts": [
+        {
+         "item": "evoting expenses",
+         "value": 7.9045,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 163
+        }
+       ]
+      },
+      "FY26": {
+       "value": 8.2563,
+       "parts": [
+        {
+         "item": "evoting expenses",
+         "value": 8.2563,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 201
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "ecas_cost",
+     "label": "e-CAS statement expenses",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 4.6272,
+       "parts": [
+        {
+         "item": "e cas expenses",
+         "value": 4.6272,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 8
+        }
+       ]
+      },
+      "FY22": {
+       "value": 5.838,
+       "parts": [
+        {
+         "item": "e cas and bo statement expenses",
+         "value": 5.838,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 49
+        }
+       ]
+      },
+      "FY23": {
+       "value": 5.4315,
+       "parts": [
+        {
+         "item": "e cas and bo statement expenses",
+         "value": 5.4315,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 86
+        }
+       ]
+      },
+      "FY24": {
+       "value": 9.4448,
+       "parts": [
+        {
+         "item": "e cas statement expenses",
+         "value": 9.4448,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 122
+        }
+       ]
+      },
+      "FY25": {
+       "value": 9.5306,
+       "parts": [
+        {
+         "item": "e cas statement expenses",
+         "value": 9.5306,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 160
+        }
+       ]
+      },
+      "FY26": {
+       "value": 7.9742,
+       "parts": [
+        {
+         "item": "e cas statement expenses",
+         "value": 7.9742,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 198
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "sms",
+     "label": "SMS alert expenses",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 2.7173,
+       "parts": [
+        {
+         "item": "sms alert expenses",
+         "value": 2.7173,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 31
+        }
+       ]
+      },
+      "FY22": {
+       "value": 8.0389,
+       "parts": [
+        {
+         "item": "sms alert expenses",
+         "value": 8.0389,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 69
+        }
+       ]
+      },
+      "FY23": {
+       "value": 7.2245,
+       "parts": [
+        {
+         "item": "sms alert expenses",
+         "value": 7.2245,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 105
+        }
+       ]
+      },
+      "FY24": {
+       "value": 12.5426,
+       "parts": [
+        {
+         "item": "sms alert expenses",
+         "value": 12.5426,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 143
+        }
+       ]
+      },
+      "FY25": {
+       "value": 13.9714,
+       "parts": [
+        {
+         "item": "sms alert expenses",
+         "value": 13.9714,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 181
+        }
+       ]
+      },
+      "FY26": {
+       "value": 8.3726,
+       "parts": [
+        {
+         "item": "sms alert expenses",
+         "value": 8.3726,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 219
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "postage",
+     "label": "Postage, telephone and communication",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 1.3024,
+       "parts": [
+        {
+         "item": "postage telephone and communication charges",
+         "value": 1.3024,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 23
+        }
+       ]
+      },
+      "FY22": {
+       "value": 5.2136,
+       "parts": [
+        {
+         "item": "postage telephone and communication charges",
+         "value": 5.2136,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 62
+        }
+       ]
+      },
+      "FY23": {
+       "value": 2.791,
+       "parts": [
+        {
+         "item": "postage telephone and communication charges",
+         "value": 2.791,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 99
+        }
+       ]
+      },
+      "FY24": {
+       "value": 3.1245,
+       "parts": [
+        {
+         "item": "postage telephone and communication charges",
+         "value": 3.1245,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 136
+        }
+       ]
+      },
+      "FY25": {
+       "value": 3.2069,
+       "parts": [
+        {
+         "item": "postage telephone and communication charges",
+         "value": 3.2069,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 174
+        }
+       ]
+      },
+      "FY26": {
+       "value": 2.9742,
+       "parts": [
+        {
+         "item": "postage telephone and communication charges",
+         "value": 2.9742,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 212
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "esign_cost",
+     "label": "e-sign project expenses",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY22": {
+       "value": 0.0,
+       "parts": [
+        {
+         "item": "e sign project expenses",
+         "value": 0.0,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 51
+        }
+       ]
+      },
+      "FY23": {
+       "value": 0.0116,
+       "parts": [
+        {
+         "item": "e sign project expenses",
+         "value": 0.0116,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 88
+        }
+       ]
+      },
+      "FY24": {
+       "value": 2.1238,
+       "parts": [
+        {
+         "item": "e sign project expenses",
+         "value": 2.1238,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 124
+        }
+       ]
+      },
+      "FY25": {
+       "value": 9.7599,
+       "parts": [
+        {
+         "item": "e sign project expenses",
+         "value": 9.7599,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 162
+        }
+       ]
+      },
+      "FY26": {
+       "value": 14.5379,
+       "parts": [
+        {
+         "item": "e sign project expenses",
+         "value": 14.5379,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 200
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "csr",
+     "label": "CSR expenses",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 2.5405,
+       "parts": [
+        {
+         "item": "corporate social responsibility expenses refer note 24 1",
+         "value": 2.5405,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 11
+        }
+       ]
+      },
+      "FY22": {
+       "value": 3.3249,
+       "parts": [
+        {
+         "item": "corporate social responsibility expenses refer note 25",
+         "value": 3.3249,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 47
+        }
+       ]
+      },
+      "FY23": {
+       "value": 5.212,
+       "parts": [
+        {
+         "item": "corporate social responsibility expenses refer note 25",
+         "value": 5.212,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 84
+        }
+       ]
+      },
+      "FY24": {
+       "value": 7.0008,
+       "parts": [
+        {
+         "item": "corporate social responsibility expenses refer note 25",
+         "value": 7.0008,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 120
+        }
+       ]
+      },
+      "FY25": {
+       "value": 8.8653,
+       "parts": [
+        {
+         "item": "corporate social responsibility expenses refer note 25",
+         "value": 8.8653,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 158
+        }
+       ]
+      },
+      "FY26": {
+       "value": 10.4295,
+       "parts": [
+        {
+         "item": "corporate social responsibility expenses refer note 25",
+         "value": 10.4295,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 196
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "other_exp_total",
+     "label": "Other expenses, total (note 24)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 80.8739,
+       "parts": [
+        {
+         "item": "total",
+         "value": 80.8739,
+         "page": "229-230",
+         "source_ref": "AR FY22 consolidated note 24 (prior-year column), PDF p.229-230",
+         "csv_row": 36
+        }
+       ]
+      },
+      "FY22": {
+       "value": 126.5112,
+       "parts": [
+        {
+         "item": "total",
+         "value": 126.5112,
+         "page": "265",
+         "source_ref": "AR FY23 consolidated note 24 (prior-year column), PDF p.265",
+         "csv_row": 72
+        }
+       ]
+      },
+      "FY23": {
+       "value": 143.8009,
+       "parts": [
+        {
+         "item": "total",
+         "value": 143.8009,
+         "page": "269-270",
+         "source_ref": "AR FY24 consolidated note 24 (prior-year column), PDF p.269-270",
+         "csv_row": 108
+        }
+       ]
+      },
+      "FY24": {
+       "value": 218.3981,
+       "parts": [
+        {
+         "item": "total",
+         "value": 218.3981,
+         "page": "282-283",
+         "source_ref": "AR FY25 consolidated note 24 (prior-year column), PDF p.282-283",
+         "csv_row": 146
+        }
+       ]
+      },
+      "FY25": {
+       "value": 326.3572,
+       "parts": [
+        {
+         "item": "total",
+         "value": 326.3572,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24 (prior-year column), PDF p.323",
+         "csv_row": 184
+        }
+       ]
+      },
+      "FY26": {
+       "value": 381.963,
+       "parts": [
+        {
+         "item": "total",
+         "value": 381.963,
+         "page": "323",
+         "source_ref": "AR FY26 consolidated note 24, PDF p.323",
+         "csv_row": 222
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "dep",
+     "label": "Depreciation and amortisation",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 9.2005,
+       "parts": [
+        {
+         "item": "consol pl depreciation",
+         "value": 9.2005,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L prior-year column, PDF p.192",
+         "csv_row": 252
+        }
+       ]
+      },
+      "FY22": {
+       "value": 11.4628,
+       "parts": [
+        {
+         "item": "consol pl depreciation",
+         "value": 11.4628,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L, PDF p.192",
+         "csv_row": 257
+        }
+       ]
+      },
+      "FY23": {
+       "value": 19.4804,
+       "parts": [
+        {
+         "item": "consol pl depreciation",
+         "value": 19.4804,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L prior-year column, PDF p.240",
+         "csv_row": 262
+        }
+       ]
+      },
+      "FY24": {
+       "value": 27.2337,
+       "parts": [
+        {
+         "item": "consol pl depreciation",
+         "value": 27.2337,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L, PDF p.240",
+         "csv_row": 267
+        }
+       ]
+      },
+      "FY25": {
+       "value": 48.9843,
+       "parts": [
+        {
+         "item": "consol pl depreciation",
+         "value": 48.9843,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L prior-year column, PDF p.288",
+         "csv_row": 272
+        }
+       ]
+      },
+      "FY26": {
+       "value": 66.1936,
+       "parts": [
+        {
+         "item": "consol pl depreciation",
+         "value": 66.1936,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L, PDF p.288",
+         "csv_row": 277
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "impairment",
+     "label": "Impairment of financial instruments (bad debt)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 9.68,
+       "parts": [
+        {
+         "item": "consol pl impairment",
+         "value": 9.68,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L prior-year column, PDF p.192",
+         "csv_row": 253
+        }
+       ]
+      },
+      "FY22": {
+       "value": 7.4175,
+       "parts": [
+        {
+         "item": "consol pl impairment",
+         "value": 7.4175,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L, PDF p.192",
+         "csv_row": 258
+        }
+       ]
+      },
+      "FY23": {
+       "value": 7.0886,
+       "parts": [
+        {
+         "item": "consol pl impairment",
+         "value": 7.0886,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L prior-year column, PDF p.240",
+         "csv_row": 263
+        }
+       ]
+      },
+      "FY24": {
+       "value": 8.042,
+       "parts": [
+        {
+         "item": "consol pl impairment",
+         "value": 8.042,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L, PDF p.240",
+         "csv_row": 268
+        }
+       ]
+      },
+      "FY25": {
+       "value": 9.6314,
+       "parts": [
+        {
+         "item": "consol pl impairment",
+         "value": 9.6314,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L prior-year column, PDF p.288",
+         "csv_row": 273
+        }
+       ]
+      },
+      "FY26": {
+       "value": 20.5408,
+       "parts": [
+        {
+         "item": "consol pl impairment",
+         "value": 20.5408,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L, PDF p.288",
+         "csv_row": 278
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "other_income",
+     "label": "Other income (consolidated)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 56.917,
+       "parts": [
+        {
+         "item": "consol pl other income",
+         "value": 56.917,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L prior-year column, PDF p.192",
+         "csv_row": 250
+        }
+       ]
+      },
+      "FY22": {
+       "value": 54.5688,
+       "parts": [
+        {
+         "item": "consol pl other income",
+         "value": 54.5688,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L, PDF p.192",
+         "csv_row": 255
+        }
+       ]
+      },
+      "FY23": {
+       "value": 65.8483,
+       "parts": [
+        {
+         "item": "consol pl other income",
+         "value": 65.8483,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L prior-year column, PDF p.240",
+         "csv_row": 260
+        }
+       ]
+      },
+      "FY24": {
+       "value": 95.0473,
+       "parts": [
+        {
+         "item": "consol pl other income",
+         "value": 95.0473,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L, PDF p.240",
+         "csv_row": 265
+        }
+       ]
+      },
+      "FY25": {
+       "value": 116.9787,
+       "parts": [
+        {
+         "item": "consol pl other income",
+         "value": 116.9787,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L prior-year column, PDF p.288",
+         "csv_row": 270
+        }
+       ]
+      },
+      "FY26": {
+       "value": 93.5766,
+       "parts": [
+        {
+         "item": "consol pl other income",
+         "value": 93.5766,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L, PDF p.288",
+         "csv_row": 275
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "pbt_pre_assoc",
+     "label": "Profit before associate and tax (consolidated)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 259.5234,
+       "parts": [
+        {
+         "item": "consol pl profit before tax",
+         "value": 259.5234,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L prior-year column, PDF p.192",
+         "csv_row": 254
+        }
+       ]
+      },
+      "FY22": {
+       "value": 409.9592,
+       "parts": [
+        {
+         "item": "consol pl profit before associate and tax",
+         "value": 409.9592,
+         "page": "192",
+         "source_ref": "AR FY22 consolidated P&L, PDF p.192",
+         "csv_row": 259
+        }
+       ]
+      },
+      "FY23": {
+       "value": 369.5777,
+       "parts": [
+        {
+         "item": "consol pl profit before associate and tax",
+         "value": 369.5777,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L prior-year column, PDF p.240",
+         "csv_row": 264
+        }
+       ]
+      },
+      "FY24": {
+       "value": 557.0947,
+       "parts": [
+        {
+         "item": "consol pl profit before associate and tax",
+         "value": 557.0947,
+         "page": "240",
+         "source_ref": "AR FY24 consolidated P&L, PDF p.240",
+         "csv_row": 269
+        }
+       ]
+      },
+      "FY25": {
+       "value": 692.2625,
+       "parts": [
+        {
+         "item": "consol pl profit before associate and tax",
+         "value": 692.2625,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L prior-year column, PDF p.288",
+         "csv_row": 274
+        }
+       ]
+      },
+      "FY26": {
+       "value": 613.089,
+       "parts": [
+        {
+         "item": "consol pl profit before associate and tax",
+         "value": 613.089,
+         "page": "288",
+         "source_ref": "AR FY26 consolidated P&L, PDF p.288",
+         "csv_row": 279
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "sa_pbt",
+     "label": "Profit before tax (standalone)",
+     "unit": "Rs cr",
+     "by_fy": {
+      "FY21": {
+       "value": 206.3658,
+       "parts": [
+        {
+         "item": "standalone pl profit before tax",
+         "value": 206.3658,
+         "page": "109",
+         "source_ref": "AR FY21 standalone P&L, PDF p.109",
+         "csv_row": 234
+        }
+       ]
+      },
+      "FY22": {
+       "value": 337.3467,
+       "parts": [
+        {
+         "item": "standalone pl profit before tax",
+         "value": 337.3467,
+         "page": "124",
+         "source_ref": "AR FY22 standalone P&L, PDF p.124",
+         "csv_row": 237
+        }
+       ]
+      },
+      "FY23": {
+       "value": 344.4889,
+       "parts": [
+        {
+         "item": "standalone pl profit before tax",
+         "value": 344.4889,
+         "page": "188",
+         "source_ref": "AR FY24 standalone P&L prior-year column, PDF p.188",
+         "csv_row": 240
+        }
+       ]
+      },
+      "FY24": {
+       "value": 472.7941,
+       "parts": [
+        {
+         "item": "standalone pl profit before tax",
+         "value": 472.7941,
+         "page": "188",
+         "source_ref": "AR FY24 standalone P&L, PDF p.188",
+         "csv_row": 243
+        }
+       ]
+      },
+      "FY25": {
+       "value": 593.5328,
+       "parts": [
+        {
+         "item": "standalone pl profit before tax",
+         "value": 593.5328,
+         "page": "188",
+         "source_ref": "AR FY25 standalone P&L, PDF p.188",
+         "csv_row": 246
+        }
+       ]
+      },
+      "FY26": {
+       "value": 603.5542,
+       "parts": [
+        {
+         "item": "standalone pl profit before tax",
+         "value": 603.5542,
+         "page": "226",
+         "source_ref": "AR FY26 standalone P&L, PDF p.226",
+         "csv_row": 249
+        }
+       ]
+      }
+     }
+    },
+    {
+     "line": "headcount",
+     "label": "Employees on the rolls at 31 March (standalone)",
+     "unit": "number",
+     "by_fy": {
+      "FY21": {
+       "value": 221.0,
+       "parts": [
+        {
+         "item": "headcount standalone 31mar employees on the rolls at 31 march",
+         "value": 221.0,
+         "page": "94",
+         "source_ref": "AR FY21 Directors Report Rule 5, PDF p.94",
+         "csv_row": 223
+        }
+       ]
+      },
+      "FY22": {
+       "value": 246.0,
+       "parts": [
+        {
+         "item": "headcount standalone 31mar employees on the rolls at 31 march",
+         "value": 246.0,
+         "page": "68",
+         "source_ref": "AR FY22 PDF p.68",
+         "csv_row": 224
+        }
+       ]
+      },
+      "FY23": {
+       "value": 279.0,
+       "parts": [
+        {
+         "item": "headcount standalone 31mar employees on the rolls at 31 march",
+         "value": 279.0,
+         "page": "133",
+         "source_ref": "AR FY23 PDF p.133",
+         "csv_row": 225
+        }
+       ]
+      },
+      "FY24": {
+       "value": 335.0,
+       "parts": [
+        {
+         "item": "headcount standalone 31mar employees on the rolls at 31 march",
+         "value": 335.0,
+         "page": "146",
+         "source_ref": "AR FY24 PDF p.146",
+         "csv_row": 226
+        }
+       ]
+      },
+      "FY25": {
+       "value": 403.0,
+       "parts": [
+        {
+         "item": "headcount standalone 31mar employees on the rolls at 31 march",
+         "value": 403.0,
+         "page": "138",
+         "source_ref": "AR FY25 PDF p.138",
+         "csv_row": 227
+        }
+       ]
+      },
+      "FY26": {
+       "value": 494.0,
+       "parts": [
+        {
+         "item": "headcount standalone 31mar employees on the rolls at 31 march",
+         "value": 494.0,
+         "page": "170",
+         "source_ref": "AR FY26 PDF p.170",
+         "csv_row": 228
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "cost_per_head": [
+    {
+     "fy": "FY23",
+     "standalone_employee_cost_cr": 68.5573,
+     "headcount_open": 246.0,
+     "headcount_close": 279.0,
+     "cost_per_head_lakh": 26.1170666667,
+     "employee_cost_page": "188",
+     "headcount_pages": [
+      "68",
+      "133"
+     ],
+     "source_ref": "AR FY24 standalone P&L prior-year column, PDF p.188"
+    },
+    {
+     "fy": "FY24",
+     "standalone_employee_cost_cr": 80.2245,
+     "headcount_open": 279.0,
+     "headcount_close": 335.0,
+     "cost_per_head_lakh": 26.1317589577,
+     "employee_cost_page": "188",
+     "headcount_pages": [
+      "133",
+      "146"
+     ],
+     "source_ref": "AR FY24 standalone P&L, PDF p.188"
+    },
+    {
+     "fy": "FY25",
+     "standalone_employee_cost_cr": 101.7063,
+     "headcount_open": 335.0,
+     "headcount_close": 403.0,
+     "cost_per_head_lakh": 27.5626829268,
+     "employee_cost_page": "188",
+     "headcount_pages": [
+      "146",
+      "138"
+     ],
+     "source_ref": "AR FY25 standalone P&L, PDF p.188"
+    },
+    {
+     "fy": "FY26",
+     "standalone_employee_cost_cr": 132.155,
+     "headcount_open": 403.0,
+     "headcount_close": 494.0,
+     "cost_per_head_lakh": 29.4659977703,
+     "employee_cost_page": "226",
+     "headcount_pages": [
+      "138",
+      "170"
+     ],
+     "source_ref": "AR FY26 standalone P&L, PDF p.226"
+    }
+   ],
+   "nrc_increment": [
+    {
+     "fy": "FY24",
+     "increment": 0.1,
+     "page": "145",
+     "source_ref": "AR FY24 PDF p.145"
+    },
+    {
+     "fy": "FY25",
+     "increment": 0.1,
+     "page": "137",
+     "source_ref": "AR FY25 PDF p.137"
+    },
+    {
+     "fy": "FY26",
+     "increment": 0.092,
+     "page": "169",
+     "source_ref": "AR FY26 PDF p.169"
+    }
+   ],
+   "per_head_note": "cost per head = standalone employee benefits expense (Rs Cr x 100) / average of opening and closing employees on the rolls (lakh per head)",
+   "ipf_unexplained": "[SOURCE NEEDED: CDSL's FY25 / FY26 IPF working (FY25 +Rs 3.08 cr, FY26 +Rs 0.34 cr unexplained; spec section 3.5)]",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26, page in every fact)"
+   ]
+  }
+ },
+ {
+  "panel": "costs",
+  "chart_key": "costs_history",
+  "payload": {
+   "annual_ar": {
+    "employee": {
+     "FY21": 41.3333,
+     "FY22": 50.5503,
+     "FY23": 80.854,
+     "FY24": 96.4253,
+     "FY25": 121.9256,
+     "FY26": 156.5354
+    },
+    "it": {
+     "FY21": 19.9102,
+     "FY22": 26.4269,
+     "FY23": 38.3955,
+     "FY24": 63.3232,
+     "FY25": 113.1596,
+     "FY26": 162.2206
+    },
+    "other_expenses_note24": {
+     "FY21": 80.8739,
+     "FY22": 126.5112,
+     "FY23": 143.8009,
+     "FY24": 218.3981,
+     "FY25": 326.3572,
+     "FY26": 381.963
+    },
+    "depreciation": {
+     "FY21": 9.2005,
+     "FY22": 11.4628,
+     "FY23": 19.4804,
+     "FY24": 27.2337,
+     "FY25": 48.9843,
+     "FY26": 66.1936
+    }
+   },
+   "quarterly_deck": {
+    "employee": [
+     {
+      "quarter": "Q1FY23",
+      "value": 26.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 19.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 17.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 18.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 19.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q1FY24",
+      "value": 23.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar"
+     },
+     {
+      "quarter": "Q2FY24",
+      "value": 22.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar"
+     },
+     {
+      "quarter": "Q3FY24",
+      "value": 24.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar"
+     },
+     {
+      "quarter": "Q4FY24",
+      "value": 28.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar"
+     },
+     {
+      "quarter": "Q1FY25",
+      "value": 27.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2025 (deck) (date n/e, CDSL_Q1FY25_InvestorPPT_web.pdf, sha256 523ef1f295f4aa11\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q1FY25 bar"
+     },
+     {
+      "quarter": "Q2FY25",
+      "value": 31.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2025 (deck) (date n/e, CDSL_Q2FY25_InvestorPPT.pdf, sha256 7c3d0d43371b0c68\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q2FY25 bar"
+     },
+     {
+      "quarter": "Q3FY25",
+      "value": 32.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY25 bar"
+     },
+     {
+      "quarter": "Q4FY25",
+      "value": 31.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2025 (deck) (date n/e, CDSL_Q4FY25_InvestorPPT_web.pdf, sha256 e0261357ed8f1266\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY25 bar"
+     },
+     {
+      "quarter": "Q1FY26",
+      "value": 39.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2026 (deck) (date n/e, CDSL_Q1FY26_InvestorPPT_web.pdf, sha256 c5f3145570e6d86d\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY26 bar"
+     },
+     {
+      "quarter": "Q2FY26",
+      "value": 41.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2026 (deck) (2025-11-01, CDSL_Q2FY26_InvestorPPT_web.pdf, sha256 bcb184cb4e989b5f\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY26 bar"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 40.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2026 (deck) (2026-01-31, CDSL_Q3FY26_InvestorPPT_web.pdf, sha256 9c4502a9b540d4be\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q3FY26 bar"
+     },
+     {
+      "quarter": "Q4FY26",
+      "value": 36.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2026 (deck) (2026-05-02, CDSL_Q4FY26_InvestorPPT_web.pdf, sha256 e5171db3e83e28d2\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q4FY26 bar"
+     },
+     {
+      "quarter": "Q1FY27",
+      "value": 47.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2027 (deck) (2026-08-01, CDSL_Q1FY27_InvestorPPT_web.pdf, sha256 05d45b6df3b739cf\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY27 bar"
+     },
+     {
+      "quarter": "Q2FY27",
+      "value": 46.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2027 (deck) (date n/e, CDSL_Q2FY27_InvestorPPT_web.pdf, sha256 10e58ea8cb737b0e\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY27 bar"
+     }
+    ],
+    "it": [
+     {
+      "quarter": "Q1FY23",
+      "value": 8.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q1FY23",
+      "value": 9.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 9.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 10.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 11.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q1FY24",
+      "value": 12.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar"
+     },
+     {
+      "quarter": "Q2FY24",
+      "value": 15.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar"
+     },
+     {
+      "quarter": "Q3FY24",
+      "value": 16.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar"
+     },
+     {
+      "quarter": "Q4FY24",
+      "value": 20.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar"
+     },
+     {
+      "quarter": "Q1FY25",
+      "value": 26.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2025 (deck) (date n/e, CDSL_Q1FY25_InvestorPPT_web.pdf, sha256 523ef1f295f4aa11\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q1FY25 bar"
+     },
+     {
+      "quarter": "Q2FY25",
+      "value": 24.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2025 (deck) (date n/e, CDSL_Q2FY25_InvestorPPT.pdf, sha256 7c3d0d43371b0c68\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q2FY25 bar"
+     },
+     {
+      "quarter": "Q3FY25",
+      "value": 30.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY25 bar"
+     },
+     {
+      "quarter": "Q4FY25",
+      "value": 34.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2025 (deck) (date n/e, CDSL_Q4FY25_InvestorPPT_web.pdf, sha256 e0261357ed8f1266\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY25 bar"
+     },
+     {
+      "quarter": "Q1FY26",
+      "value": 35.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2026 (deck) (date n/e, CDSL_Q1FY26_InvestorPPT_web.pdf, sha256 c5f3145570e6d86d\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY26 bar"
+     },
+     {
+      "quarter": "Q2FY26",
+      "value": 38.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2026 (deck) (2025-11-01, CDSL_Q2FY26_InvestorPPT_web.pdf, sha256 bcb184cb4e989b5f\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY26 bar"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 42.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2026 (deck) (2026-01-31, CDSL_Q3FY26_InvestorPPT_web.pdf, sha256 9c4502a9b540d4be\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q3FY26 bar"
+     },
+     {
+      "quarter": "Q4FY26",
+      "value": 47.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2026 (deck) (2026-05-02, CDSL_Q4FY26_InvestorPPT_web.pdf, sha256 e5171db3e83e28d2\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q4FY26 bar"
+     },
+     {
+      "quarter": "Q1FY27",
+      "value": 48.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2027 (deck) (2026-08-01, CDSL_Q1FY27_InvestorPPT_web.pdf, sha256 05d45b6df3b739cf\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY27 bar"
+     },
+     {
+      "quarter": "Q2FY27",
+      "value": 52.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2027 (deck) (date n/e, CDSL_Q2FY27_InvestorPPT_web.pdf, sha256 10e58ea8cb737b0e\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY27 bar"
+     }
+    ],
+    "sebi_ipf": [
+     {
+      "quarter": "Q1FY23",
+      "value": 6.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 7.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 7.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 6.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q1FY24",
+      "value": 8.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar"
+     },
+     {
+      "quarter": "Q2FY24",
+      "value": 10.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar"
+     },
+     {
+      "quarter": "Q3FY24",
+      "value": 10.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar"
+     },
+     {
+      "quarter": "Q4FY24",
+      "value": 10.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar"
+     },
+     {
+      "quarter": "Q1FY25",
+      "value": 11.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2025 (deck) (date n/e, CDSL_Q1FY25_InvestorPPT_web.pdf, sha256 523ef1f295f4aa11\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q1FY25 bar"
+     },
+     {
+      "quarter": "Q2FY25",
+      "value": 13.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2025 (deck) (date n/e, CDSL_Q2FY25_InvestorPPT.pdf, sha256 7c3d0d43371b0c68\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q2FY25 bar"
+     },
+     {
+      "quarter": "Q3FY25",
+      "value": 15.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY25 bar"
+     },
+     {
+      "quarter": "Q4FY25",
+      "value": 10.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2025 (deck) (date n/e, CDSL_Q4FY25_InvestorPPT_web.pdf, sha256 e0261357ed8f1266\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY25 bar"
+     },
+     {
+      "quarter": "Q1FY26",
+      "value": 13.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2026 (deck) (date n/e, CDSL_Q1FY26_InvestorPPT_web.pdf, sha256 c5f3145570e6d86d\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY26 bar"
+     },
+     {
+      "quarter": "Q2FY26",
+      "value": 16.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2026 (deck) (2025-11-01, CDSL_Q2FY26_InvestorPPT_web.pdf, sha256 bcb184cb4e989b5f\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY26 bar"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 15.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2026 (deck) (2026-01-31, CDSL_Q3FY26_InvestorPPT_web.pdf, sha256 9c4502a9b540d4be\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q3FY26 bar"
+     },
+     {
+      "quarter": "Q4FY26",
+      "value": 12.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2026 (deck) (2026-05-02, CDSL_Q4FY26_InvestorPPT_web.pdf, sha256 e5171db3e83e28d2\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q4FY26 bar"
+     },
+     {
+      "quarter": "Q1FY27",
+      "value": 15.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2027 (deck) (2026-08-01, CDSL_Q1FY27_InvestorPPT_web.pdf, sha256 05d45b6df3b739cf\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY27 bar"
+     },
+     {
+      "quarter": "Q2FY27",
+      "value": 20.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2027 (deck) (date n/e, CDSL_Q2FY27_InvestorPPT_web.pdf, sha256 10e58ea8cb737b0e\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY27 bar"
+     }
+    ],
+    "other_admin": [
+     {
+      "quarter": "Q1FY23",
+      "value": 48.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q1FY23",
+      "value": 47.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q1FY23",
+      "value": 28.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 55.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 54.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 27.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 52.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 27.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 27.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 26.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q1FY24",
+      "value": 33.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar"
+     },
+     {
+      "quarter": "Q2FY24",
+      "value": 38.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar"
+     },
+     {
+      "quarter": "Q3FY24",
+      "value": 41.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar"
+     },
+     {
+      "quarter": "Q4FY24",
+      "value": 41.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar"
+     },
+     {
+      "quarter": "Q1FY25",
+      "value": 49.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2025 (deck) (date n/e, CDSL_Q1FY25_InvestorPPT_web.pdf, sha256 523ef1f295f4aa11\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q1FY25 bar"
+     },
+     {
+      "quarter": "Q2FY25",
+      "value": 66.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2025 (deck) (date n/e, CDSL_Q2FY25_InvestorPPT.pdf, sha256 7c3d0d43371b0c68\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q2FY25 bar"
+     },
+     {
+      "quarter": "Q3FY25",
+      "value": 52.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY25 bar"
+     },
+     {
+      "quarter": "Q4FY25",
+      "value": 54.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2025 (deck) (date n/e, CDSL_Q4FY25_InvestorPPT_web.pdf, sha256 e0261357ed8f1266\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY25 bar"
+     },
+     {
+      "quarter": "Q1FY26",
+      "value": 57.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2026 (deck) (date n/e, CDSL_Q1FY26_InvestorPPT_web.pdf, sha256 c5f3145570e6d86d\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY26 bar"
+     },
+     {
+      "quarter": "Q2FY26",
+      "value": 63.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2026 (deck) (2025-11-01, CDSL_Q2FY26_InvestorPPT_web.pdf, sha256 bcb184cb4e989b5f\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY26 bar"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 65.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2026 (deck) (2026-01-31, CDSL_Q3FY26_InvestorPPT_web.pdf, sha256 9c4502a9b540d4be\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q3FY26 bar"
+     },
+     {
+      "quarter": "Q4FY26",
+      "value": 70.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2026 (deck) (2026-05-02, CDSL_Q4FY26_InvestorPPT_web.pdf, sha256 e5171db3e83e28d2\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q4FY26 bar"
+     },
+     {
+      "quarter": "Q1FY27",
+      "value": 64.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2027 (deck) (2026-08-01, CDSL_Q1FY27_InvestorPPT_web.pdf, sha256 05d45b6df3b739cf\u2026) p.18, Financial performance (Consolidated): Expenses chart, Q1FY27 bar"
+     },
+     {
+      "quarter": "Q2FY27",
+      "value": 69.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2027 (deck) (date n/e, CDSL_Q2FY27_InvestorPPT_web.pdf, sha256 10e58ea8cb737b0e\u2026) p.19, Financial performance (Consolidated): Expenses chart, Q2FY27 bar"
+     }
+    ],
+    "total_expenses": [
+     {
+      "quarter": "Q1FY23",
+      "value": 68.82,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2023 (2022-07-30, CDSL_Q1FY23_Results.pdf, sha256 82fd6135602a5dcb\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 60.84,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2023 (date n/e, CDSL_Q2FY23_Results.pdf, sha256 18a3871a01de6650\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 60.96,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2023 (date n/e, CDSL_Q3FY23_Results.pdf, sha256 f993ac1614778f90\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 60.74,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2023 (date n/e, CDSL_Q4FY23_Results.pdf, sha256 cd50070000a75a26\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q1FY24",
+      "value": 74.86,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2024 (date n/e, CDSL_Q1FY24_Results.pdf, sha256 a10b9acc458b2612\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q2FY24",
+      "value": 84.47,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2024 (date n/e, CDSL_Q2FY24_Results.pdf, sha256 7e429ebfccad3a83\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q3FY24",
+      "value": 89.95,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2024 (date n/e, CDSL_Q3FY24_Results.pdf, sha256 8edcabc8b250e900\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q4FY24",
+      "value": 100.93,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2024 (date n/e, CDSL_Q4FY24_Results.pdf, sha256 8931a09c90f43b3f\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q1FY25",
+      "value": 112.77,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2025 (2024-08-03, CDSL_Q1FY25_Results.pdf, sha256 e1eb2932b4b9cfac\u2026) p.4, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q2FY25",
+      "value": 134.41,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2025 (date n/e, CDSL_Q2FY25_Results.pdf, sha256 46795fb882115772\u2026) p.10, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q3FY25",
+      "value": 130.45,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2025 (date n/e, CDSL_Q3FY25_ResultsWeb.pdf, sha256 79a03de5a06e633d\u2026) p.8, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q4FY25",
+      "value": 129.4,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2025 (date n/e, CDSL_Q4FY25_ResultsWeb.pdf, sha256 cdfdafdb6d416bc5\u2026) p.4, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q1FY26",
+      "value": 143.61,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2026 (date n/e, CDSL_Q1FY26_ResultsWeb.pdf, sha256 3c08118020b3d59c\u2026) p.8, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q2FY26",
+      "value": 157.41,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2026 (2025-11-01, CDSL_Q2FY26_ResultsWeb.pdf, sha256 5579b2f7e943b984\u2026) p.11, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 160.45,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2026 (date n/e, CDSL_Q3FY26_ResultsWeb.pdf, sha256 6dbfe0bd37e30359\u2026) p.8, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q4FY26",
+      "value": 163.95,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2026 (2026-05-02, CDSL_Q4FY26_ResultsWeb.pdf, sha256 3fd49cb8ddad2069\u2026) p.4, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)"
+     },
+     {
+      "quarter": "Q1FY27",
+      "value": 174.08,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2027 (date n/e, CDSL_Q1FY27_ResultsWeb.pdf, sha256 e0b27b0d66de55c9\u2026) p.8, Total expenses row, current-quarter column; excludes tax (document unit: Rs crore)"
+     },
+     {
+      "quarter": "Q2FY27",
+      "value": 186.52,
+      "source_ref": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2027 (date n/e, CDSL_Q2FY27_ResultsWeb.pdf, sha256 cbdcb45222ec6065\u2026) p.9, Total expenses row, current-quarter column; excludes tax (document unit: Rs crore)"
+     }
+    ],
+    "total_income": [
+     {
+      "quarter": "Q1FY23",
+      "value": 146.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar"
+     },
+     {
+      "quarter": "Q2FY23",
+      "value": 170.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar"
+     },
+     {
+      "quarter": "Q3FY23",
+      "value": 161.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Income chart, Q3FY23 bar"
+     },
+     {
+      "quarter": "Q4FY23",
+      "value": 144.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Income chart, Q4FY23 bar"
+     },
+     {
+      "quarter": "Q1FY24",
+      "value": 174.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Income chart, Q1FY24 bar"
+     },
+     {
+      "quarter": "Q2FY24",
+      "value": 230.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Income chart, Q2FY24 bar"
+     },
+     {
+      "quarter": "Q3FY24",
+      "value": 236.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar"
+     },
+     {
+      "quarter": "Q4FY24",
+      "value": 267.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar"
+     },
+     {
+      "quarter": "Q1FY25",
+      "value": 287.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2025 (deck) (date n/e, CDSL_Q1FY25_InvestorPPT_web.pdf, sha256 523ef1f295f4aa11\u2026) p.17, Financial performance (Consolidated): Income chart, Q1FY25 bar"
+     },
+     {
+      "quarter": "Q2FY25",
+      "value": 359.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2025 (deck) (date n/e, CDSL_Q2FY25_InvestorPPT.pdf, sha256 7c3d0d43371b0c68\u2026) p.17, Financial performance (Consolidated): Income chart, Q2FY25 bar"
+     },
+     {
+      "quarter": "Q3FY25",
+      "value": 298.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY25 bar"
+     },
+     {
+      "quarter": "Q4FY25",
+      "value": 256.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2025 (deck) (date n/e, CDSL_Q4FY25_InvestorPPT_web.pdf, sha256 e0261357ed8f1266\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY25 bar"
+     },
+     {
+      "quarter": "Q1FY26",
+      "value": 295.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2026 (deck) (date n/e, CDSL_Q1FY26_InvestorPPT_web.pdf, sha256 c5f3145570e6d86d\u2026) p.18, Financial performance (Consolidated): Income chart, Q1FY26 bar"
+     },
+     {
+      "quarter": "Q2FY26",
+      "value": 341.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2026 (deck) (2025-11-01, CDSL_Q2FY26_InvestorPPT_web.pdf, sha256 bcb184cb4e989b5f\u2026) p.19, Financial performance (Consolidated): Income chart, Q2FY26 bar"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 333.0,
+      "source_ref": "CDSL Investor Presentation Q3 FY2026 (deck) (2026-01-31, CDSL_Q3FY26_InvestorPPT_web.pdf, sha256 9c4502a9b540d4be\u2026) p.19, Financial performance (Consolidated): Income chart, Q3FY26 bar"
+     },
+     {
+      "quarter": "Q3FY26",
+      "value": 334.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2026 (deck) (2026-05-02, CDSL_Q4FY26_InvestorPPT_web.pdf, sha256 e5171db3e83e28d2\u2026) p.19, Financial performance (Consolidated): Income chart, Q3FY26 bar"
+     },
+     {
+      "quarter": "Q4FY26",
+      "value": 268.0,
+      "source_ref": "CDSL Investor Presentation Q4 FY2026 (deck) (2026-05-02, CDSL_Q4FY26_InvestorPPT_web.pdf, sha256 e5171db3e83e28d2\u2026) p.19, Financial performance (Consolidated): Income chart, Q4FY26 bar"
+     },
+     {
+      "quarter": "Q1FY27",
+      "value": 341.0,
+      "source_ref": "CDSL Investor Presentation Q1 FY2027 (deck) (2026-08-01, CDSL_Q1FY27_InvestorPPT_web.pdf, sha256 05d45b6df3b739cf\u2026) p.18, Financial performance (Consolidated): Income chart, Q1FY27 bar"
+     },
+     {
+      "quarter": "Q2FY27",
+      "value": 417.0,
+      "source_ref": "CDSL Investor Presentation Q2 FY2027 (deck) (date n/e, CDSL_Q2FY27_InvestorPPT_web.pdf, sha256 10e58ea8cb737b0e\u2026) p.19, Financial performance (Consolidated): Income chart, Q2FY27 bar"
+     }
+    ]
+   },
+   "annual_components": {
+    "FY22": {
+     "employee": 50.5503,
+     "it": 26.4269,
+     "sebi_fee": 2.6795,
+     "ipf": 13.601,
+     "dp_incentive": 5.8618,
+     "fixed": 17.8517,
+     "kyc": 35.5322,
+     "evoting_cost": 2.1427,
+     "ecas_cost": 5.838,
+     "sms": 13.2525,
+     "esign": 0.0,
+     "csr": 3.3249,
+     "depreciation": 11.4628,
+     "impairment": 7.4175
+    },
+    "FY23": {
+     "employee": 80.854,
+     "it": 38.3955,
+     "sebi_fee": 4.0498,
+     "ipf": 12.5511,
+     "dp_incentive": 9.6724,
+     "fixed": 29.0419,
+     "kyc": 24.6171,
+     "evoting_cost": 4.8025,
+     "ecas_cost": 5.4315,
+     "sms": 10.0155,
+     "esign": 0.0116,
+     "csr": 5.212,
+     "depreciation": 19.4804,
+     "impairment": 7.0886,
+     "residual": -0.00110000000001,
+     "associate": -4.4277
+    },
+    "FY24": {
+     "employee": 96.4253,
+     "it": 63.3232,
+     "sebi_fee": 5.4062,
+     "ipf": 18.5431,
+     "dp_incentive": 13.6123,
+     "fixed": 40.4692,
+     "kyc": 36.571,
+     "evoting_cost": 6.2366,
+     "ecas_cost": 9.4448,
+     "sms": 15.6671,
+     "esign": 2.1238,
+     "csr": 7.0008,
+     "depreciation": 27.2337,
+     "impairment": 8.042,
+     "residual": 0.111,
+     "associate": -1.0847
+    },
+    "FY25": {
+     "employee": 121.9256,
+     "it": 113.1596,
+     "sebi_fee": 6.6265,
+     "ipf": 25.9411,
+     "dp_incentive": 17.0472,
+     "fixed": 73.2038,
+     "kyc": 37.1404,
+     "evoting_cost": 7.9045,
+     "ecas_cost": 9.5306,
+     "sms": 17.1783,
+     "esign": 9.7599,
+     "csr": 8.8653,
+     "depreciation": 48.9843,
+     "impairment": 9.6314,
+     "residual": 0.1115,
+     "associate": 2.6375
+    },
+    "FY26": {
+     "employee": 156.5354,
+     "it": 162.2206,
+     "sebi_fee": 9.0494,
+     "ipf": 23.7528,
+     "dp_incentive": 23.7423,
+     "fixed": 79.2166,
+     "kyc": 31.4366,
+     "evoting_cost": 8.2563,
+     "ecas_cost": 7.9742,
+     "sms": 11.3468,
+     "esign": 14.5379,
+     "csr": 10.4295,
+     "depreciation": 66.1936,
+     "impairment": 20.5408,
+     "residual": 0.1777,
+     "associate": -4.1035
+    }
+   },
+   "it_share_of_total_income": [
+    {
+     "fy": "FY23",
+     "it_cr": 38.3955,
+     "total_income_cr": 620.94,
+     "it_share_of_income": 0.061834476761
+    },
+    {
+     "fy": "FY24",
+     "it_cr": 63.3232,
+     "total_income_cr": 907.3,
+     "it_share_of_income": 0.0697930122341
+    },
+    {
+     "fy": "FY25",
+     "it_cr": 113.1596,
+     "total_income_cr": 1199.26,
+     "it_share_of_income": 0.09435785401
+    },
+    {
+     "fy": "FY26",
+     "it_cr": 162.2206,
+     "total_income_cr": 1238.5,
+     "it_share_of_income": 0.130981509891
+    }
+   ],
+   "note": "Annual lines are the AR (Rs Cr, consolidated); quarterly lines are the investor-deck cost lines (whole crore, consolidated) from cdsl_pl_history.json, each with its deck page in source_ref.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26, page in every fact)",
+    "data/extracted/cdsl_pl_history.json (investor deck pages in every fact)"
+   ]
+  }
+ },
+ {
+  "panel": "costs",
+  "chart_key": "costs_deck_ar_map",
+  "payload": {
+   "mapping": [
+    {
+     "deck_line": "Employee",
+     "ar_lines": "Employee benefits expense",
+     "basis": "equal"
+    },
+    {
+     "deck_line": "IT",
+     "ar_lines": "Computer / technology related expenses",
+     "basis": "equal"
+    },
+    {
+     "deck_line": "SEBI / IPF",
+     "ar_lines": "Annual SEBI fees + contribution to IPF + incentive scheme for DPs",
+     "basis": "includes the DP incentive from FY23 (spec section 9 correction): AR sums equal the deck for FY23-FY26"
+    },
+    {
+     "deck_line": "Other admin",
+     "ar_lines": "Other expenses less the three lines above + depreciation + impairment + finance cost - share of associate profit",
+     "basis": "verified to within Rs 1 Cr for FY25 and FY26"
+    }
+   ],
+   "rows": [
+    {
+     "fy": "FY23",
+     "deck_line": "Employee",
+     "deck_cr": 80.85,
+     "deck_src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 80.854,
+     "diff_cr": 0.004,
+     "itemised": true
+    },
+    {
+     "fy": "FY23",
+     "deck_line": "IT",
+     "deck_cr": 38.4,
+     "deck_src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.265, Note 24 Other expenses, row 'Computer ",
+     "ar_mapped_cr": 38.3955,
+     "diff_cr": -0.0045,
+     "itemised": true
+    },
+    {
+     "fy": "FY23",
+     "deck_line": "SEBI / IPF",
+     "deck_cr": 26.27,
+     "deck_src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.265, Note 24 Other expenses rows (lakh): An",
+     "ar_mapped_cr": 26.2733,
+     "diff_cr": 0.0033,
+     "itemised": true
+    },
+    {
+     "fy": "FY23",
+     "deck_line": "Other admin",
+     "deck_cr": 105.7,
+     "deck_src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 105.7011,
+     "diff_cr": -0.00110000000001,
+     "itemised": false
+    },
+    {
+     "fy": "FY24",
+     "deck_line": "Employee",
+     "deck_cr": 96.43,
+     "deck_src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 96.4253,
+     "diff_cr": -0.00470000000001,
+     "itemised": true
+    },
+    {
+     "fy": "FY24",
+     "deck_line": "IT",
+     "deck_cr": 63.32,
+     "deck_src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.269, Note 24 Other expenses, row 'Computer ",
+     "ar_mapped_cr": 63.3232,
+     "diff_cr": 0.0032,
+     "itemised": true
+    },
+    {
+     "fy": "FY24",
+     "deck_line": "SEBI / IPF",
+     "deck_cr": 37.56,
+     "deck_src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.269, Note 24 Other expenses rows (lakh): An",
+     "ar_mapped_cr": 37.5616,
+     "diff_cr": 0.0016,
+     "itemised": true
+    },
+    {
+     "fy": "FY24",
+     "deck_line": "Other admin",
+     "deck_cr": 152.9,
+     "deck_src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 152.789,
+     "diff_cr": 0.111,
+     "itemised": false
+    },
+    {
+     "fy": "FY25",
+     "deck_line": "Employee",
+     "deck_cr": 121.93,
+     "deck_src": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, same",
+     "ar_mapped_cr": 121.9256,
+     "diff_cr": -0.0044,
+     "itemised": true
+    },
+    {
+     "fy": "FY25",
+     "deck_line": "IT",
+     "deck_cr": 113.16,
+     "deck_src": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.282, Note 24 Other expenses, row 'Computer ",
+     "ar_mapped_cr": 113.1596,
+     "diff_cr": -0.000399999999999,
+     "itemised": true
+    },
+    {
+     "fy": "FY25",
+     "deck_line": "SEBI / IPF",
+     "deck_cr": 49.61,
+     "deck_src": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.282, Note 24 Other expenses rows (lakh): An",
+     "ar_mapped_cr": 49.6148,
+     "diff_cr": 0.0048,
+     "itemised": true
+    },
+    {
+     "fy": "FY25",
+     "deck_line": "Other admin",
+     "deck_cr": 222.31,
+     "deck_src": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.248, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 222.1985,
+     "diff_cr": 0.1115,
+     "itemised": false
+    },
+    {
+     "fy": "FY26",
+     "deck_line": "Employee",
+     "deck_cr": 156.54,
+     "deck_src": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 156.5354,
+     "diff_cr": -0.00459999999998,
+     "itemised": true
+    },
+    {
+     "fy": "FY26",
+     "deck_line": "IT",
+     "deck_cr": 162.22,
+     "deck_src": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.323, Note 24 Other expenses, row 'Computer ",
+     "ar_mapped_cr": 162.2206,
+     "diff_cr": 0.000599999999991,
+     "itemised": true
+    },
+    {
+     "fy": "FY26",
+     "deck_line": "SEBI / IPF",
+     "deck_cr": 56.54,
+     "deck_src": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.323, Note 24 Other expenses rows (lakh): An",
+     "ar_mapped_cr": 56.5445,
+     "diff_cr": 0.0045,
+     "itemised": true
+    },
+    {
+     "fy": "FY26",
+     "deck_line": "Other admin",
+     "deck_cr": 250.11,
+     "deck_src": "CDSL Annual Report FY26 (consolidated financial statements) (date n/e, CDSL_AR_FY26.pdf, sha256 d3e743d38816683b\u2026) p.288, Consolidated Statement of Profit and L",
+     "ar_mapped_cr": 249.9323,
+     "diff_cr": 0.1777,
+     "itemised": false
+    }
+   ],
+   "sebi_ipf_growth": [
+    {
+     "fy": "FY24",
+     "deck_sebi_ipf_yoy": 0.429767795965,
+     "ar_sebi_ipf_dp_yoy": 0.429649111455,
+     "ar_sebi_ipf_ex_dp_yoy": 0.442650699661
+    },
+    {
+     "fy": "FY25",
+     "deck_sebi_ipf_yoy": 0.320820021299,
+     "ar_sebi_ipf_dp_yoy": 0.320891548816,
+     "ar_sebi_ipf_ex_dp_yoy": 0.359856029195
+    },
+    {
+     "fy": "FY26",
+     "deck_sebi_ipf_yoy": 0.139689578714,
+     "ar_sebi_ipf_dp_yoy": 0.139670017817,
+     "ar_sebi_ipf_ex_dp_yoy": 0.00720347830359
+    }
+   ],
+   "other_admin_note": "Other admin: ar_mapped_cr is the sum of the AR lines the facts itemise (fixed, KYC, e-voting, e-CAS, SMS + postage, e-sign, CSR, depreciation, impairment); diff_cr is the remainder to the deck, i.e. finance cost less the share of associate profit plus rounding. [SOURCE NEEDED: AR finance-cost and share-of-associate lines per FY to itemise the remainder; the spec's \"within Rs 1 cr\" check needs them]",
+   "reclassification_note": "The DP incentive is inside the deck's SEBI / IPF line from FY23 (AR sums match the deck for FY23-FY26, spec section 9). The like-for-like growth FY24 to FY25 is the deck_sebi_ipf_yoy column; ar_sebi_ipf_ex_dp_yoy is the same two lines without the DP incentive.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26, page in every fact)",
+    "data/extracted/cdsl_pl_history.json (investor deck pages in every fact)",
+    "docs/CDSL_DASHBOARD_SPEC.md section 3.5 and section 9"
+   ]
+  }
+ },
+ {
+  "panel": "costs",
+  "chart_key": "costs_commentary",
+  "payload": {
+   "items": [
+    {
+     "quarter": "FY27-Q1",
+     "page": 5,
+     "speaker": "Nehal Vora",
+     "topic": "No cost guidance",
+     "excerpt": "\"we don't give future statements, which look into the future\"",
+     "summary": "Asked whether technology spend is now at a steady state, management declined to give forward-looking statements on technology or human-resource cost.",
+     "kind": "no_guidance",
+     "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863\u2026) p.5"
+    },
+    {
+     "quarter": "FY27-Q2",
+     "page": 7,
+     "speaker": "Nehal Vora",
+     "topic": "No cost guidance",
+     "excerpt": "\"we continue to invest in technology\"",
+     "summary": "Asked whether the major technology investment is behind, management said it continues to invest and did not say the bulk is behind.",
+     "kind": "no_guidance",
+     "source_ref": "CDSL FY27-Q2 concall (2026-11-02, CDSL_FY27-Q2_Concall_02Nov2026.pdf, sha256 b578628bbdef7463\u2026) p.7"
+    },
+    {
+     "quarter": "FY26-Q4",
+     "page": 11,
+     "speaker": "Nehal Vora",
+     "topic": "No cost guidance",
+     "excerpt": "\"we don't give any futuristic statements\"",
+     "summary": "Asked whether employee and technology cost growth continues, management gave no outlook.",
+     "kind": "no_guidance",
+     "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a\u2026) p.11"
+    },
+    {
+     "quarter": "FY26-Q4",
+     "page": 9,
+     "speaker": "Nehal Vora",
+     "topic": "Technology cost is now above employee cost",
+     "excerpt": "\"overtaken the human resource cost\"",
+     "summary": "Management confirmed that consolidated technology cost has overtaken employee cost for the year.",
+     "kind": "tech_above_employee",
+     "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a\u2026) p.9"
+    },
+    {
+     "quarter": "FY25-Q4",
+     "page": 5,
+     "speaker": "Nehal Vora",
+     "topic": "Claim: technology spend a steady share of revenue",
+     "excerpt": "\"maintained a steady percentage as part of the revenue\"",
+     "summary": "Management said technology cost had been kept at a steady percentage of revenue; see the claim-vs-data check.",
+     "kind": "claim_steady_pct",
+     "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224\u2026) p.5"
+    }
+   ],
+   "documents": [
+    {
+     "quarter": "FY27-Q1",
+     "date": "2026-08-03",
+     "file": "CDSL_FY27-Q1_Concall_03Aug2026.pdf",
+     "sha256_16": "15730f1be5244863"
+    },
+    {
+     "quarter": "FY27-Q2",
+     "date": "2026-11-02",
+     "file": "CDSL_FY27-Q2_Concall_02Nov2026.pdf",
+     "sha256_16": "b578628bbdef7463"
+    },
+    {
+     "quarter": "FY26-Q4",
+     "date": "2026-05-04",
+     "file": "CDSL_FY26-Q4_Concall_04May2026.pdf",
+     "sha256_16": "0354415c22d4520a"
+    },
+    {
+     "quarter": "FY25-Q4",
+     "date": "2025-05-05",
+     "file": "CDSL_FY25-Q4_Concall_05May2025.pdf",
+     "sha256_16": "2974c9498802f224"
+    }
+   ],
+   "method": "pdftotext of the cited PDF page (page numbers are PDF page numbers); excerpts are verbatim and short, the summary is ours",
+   "claim_vs_data": {
+    "claim": "FY25-Q4 call (p.5): technology cost kept at a steady percentage of revenue",
+    "claim_source": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224\u2026) p.5",
+    "data": [
+     {
+      "fy": "FY24",
+      "it_cr": 63.3232,
+      "total_income_cr": 907.3,
+      "it_share": 0.0697930122341
+     },
+     {
+      "fy": "FY25",
+      "it_cr": 113.1596,
+      "total_income_cr": 1199.26,
+      "it_share": 0.09435785401
+     },
+     {
+      "fy": "FY26",
+      "it_cr": 162.2206,
+      "total_income_cr": 1238.5,
+      "it_share": 0.130981509891
+     }
+    ],
+    "note": "IT cost (AR note 24, consolidated) / total income (AR P&L history), FY24 to FY26"
+   },
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_cost_commentary.json (concall PDF pages, read 5 Dec 2026)",
+    "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26, page in every fact)",
+    "data/extracted/cdsl_pl_history.json (investor deck pages in every fact)"
+   ]
+  }
+ },
+ {
   "panel": "costs",
   "chart_key": "costs_v2",
   "payload": {

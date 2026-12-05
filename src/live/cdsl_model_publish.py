@@ -252,6 +252,11 @@ def evidence_rows(inputs, model, fx):
         '11_Online_Data rows 34-42 and C44:C47', 'data/extracted/cdsl_market_series.json (cdsl_bo_lakh, nsdl_accounts_lakh)')
     add('txn', 'txn_calibration', {'rows': txn.calibration(inputs), 'rs_per_debit': inputs['txn']['rs_per_debit']},
         '12_Txn_Charges rows 26-33', '9_PL_Model rows 24 and 62 (actual quarters)')
+
+    # ---- the remaining evidence the spec lists per tab (built in cdsl_evidence_panels from the sourced files)
+    from .cdsl_evidence_panels import extra_panels
+    for panel, key, payload, refs in extra_panels(inputs, model, fx):
+        add(panel, key, payload, *refs)
     return ev
 
 

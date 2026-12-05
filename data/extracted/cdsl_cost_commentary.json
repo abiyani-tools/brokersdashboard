@@ -1,0 +1,83 @@
+{
+ "broker_id": "CDSL",
+ "extracted_on": "2026-12-05",
+ "method": "pdftotext of the cited PDF page (page numbers are PDF page numbers); excerpts are verbatim and short, the summary is ours",
+ "documents": [
+  {
+   "quarter": "FY27-Q1",
+   "date": "2026-08-03",
+   "file": "CDSL_FY27-Q1_Concall_03Aug2026.pdf",
+   "sha256_16": "15730f1be5244863"
+  },
+  {
+   "quarter": "FY27-Q2",
+   "date": "2026-11-02",
+   "file": "CDSL_FY27-Q2_Concall_02Nov2026.pdf",
+   "sha256_16": "b578628bbdef7463"
+  },
+  {
+   "quarter": "FY26-Q4",
+   "date": "2026-05-04",
+   "file": "CDSL_FY26-Q4_Concall_04May2026.pdf",
+   "sha256_16": "0354415c22d4520a"
+  },
+  {
+   "quarter": "FY25-Q4",
+   "date": "2025-05-05",
+   "file": "CDSL_FY25-Q4_Concall_05May2025.pdf",
+   "sha256_16": "2974c9498802f224"
+  }
+ ],
+ "items": [
+  {
+   "quarter": "FY27-Q1",
+   "page": 5,
+   "speaker": "Nehal Vora",
+   "topic": "No cost guidance",
+   "excerpt": "\"we don't give future statements, which look into the future\"",
+   "summary": "Asked whether technology spend is now at a steady state, management declined to give forward-looking statements on technology or human-resource cost.",
+   "kind": "no_guidance",
+   "source_ref": "CDSL FY27-Q1 concall (2026-08-03, CDSL_FY27-Q1_Concall_03Aug2026.pdf, sha256 15730f1be5244863\u2026) p.5"
+  },
+  {
+   "quarter": "FY27-Q2",
+   "page": 7,
+   "speaker": "Nehal Vora",
+   "topic": "No cost guidance",
+   "excerpt": "\"we continue to invest in technology\"",
+   "summary": "Asked whether the major technology investment is behind, management said it continues to invest and did not say the bulk is behind.",
+   "kind": "no_guidance",
+   "source_ref": "CDSL FY27-Q2 concall (2026-11-02, CDSL_FY27-Q2_Concall_02Nov2026.pdf, sha256 b578628bbdef7463\u2026) p.7"
+  },
+  {
+   "quarter": "FY26-Q4",
+   "page": 11,
+   "speaker": "Nehal Vora",
+   "topic": "No cost guidance",
+   "excerpt": "\"we don't give any futuristic statements\"",
+   "summary": "Asked whether employee and technology cost growth continues, management gave no outlook.",
+   "kind": "no_guidance",
+   "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a\u2026) p.11"
+  },
+  {
+   "quarter": "FY26-Q4",
+   "page": 9,
+   "speaker": "Nehal Vora",
+   "topic": "Technology cost is now above employee cost",
+   "excerpt": "\"overtaken the human resource cost\"",
+   "summary": "Management confirmed that consolidated technology cost has overtaken employee cost for the year.",
+   "kind": "tech_above_employee",
+   "source_ref": "CDSL FY26-Q4 concall (2026-05-04, CDSL_FY26-Q4_Concall_04May2026.pdf, sha256 0354415c22d4520a\u2026) p.9"
+  },
+  {
+   "quarter": "FY25-Q4",
+   "page": 5,
+   "speaker": "Nehal Vora",
+   "topic": "Claim: technology spend a steady share of revenue",
+   "excerpt": "\"maintained a steady percentage as part of the revenue\"",
+   "summary": "Management said technology cost had been kept at a steady percentage of revenue; see the claim-vs-data check.",
+   "kind": "claim_steady_pct",
+   "source_ref": "CDSL FY25-Q4 concall (2025-05-05, CDSL_FY25-Q4_Concall_05May2025.pdf, sha256 2974c9498802f224\u2026) p.5"
+  }
+ ]
+}
