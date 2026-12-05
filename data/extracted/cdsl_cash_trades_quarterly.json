@@ -1,0 +1,47 @@
+{
+ "broker_id": "CDSL",
+ "unit": "mn trades",
+ "source_ref": "AB's brokers workbook '20260714_brokers dashboard v2.xlsx' (New Model - 09.11.26, sha256 b79f0b11d678ce3b), sheet 'backtesting cash', column N 'Total trades' (NSE + BSE cash-market trades, mn) summed over the sessions of the quarter in column E",
+ "quarters": [
+  {
+   "quarter": "Q3 FY 2025",
+   "trades_mn": 2515.4901390000014,
+   "sessions": 62
+  },
+  {
+   "quarter": "Q4 FY 2025",
+   "trades_mn": 2568.062492,
+   "sessions": 62
+  },
+  {
+   "quarter": "Q1 FY 2026",
+   "trades_mn": 2345.740864,
+   "sessions": 61
+  },
+  {
+   "quarter": "Q2 FY 2026",
+   "trades_mn": 2256.0511989999995,
+   "sessions": 64
+  },
+  {
+   "quarter": "Q3 FY 2026",
+   "trades_mn": 2116.9980060000007,
+   "sessions": 62
+  },
+  {
+   "quarter": "Q4 FY 2026",
+   "trades_mn": 2401.6434449999992,
+   "sessions": 60
+  },
+  {
+   "quarter": "Q1 FY 2027",
+   "trades_mn": 2536.788772,
+   "sessions": 60
+  },
+  {
+   "quarter": "Q2 FY 2027",
+   "trades_mn": 2691.9533579999998,
+   "sessions": 65
+  }
+ ]
+}

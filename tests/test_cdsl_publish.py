@@ -183,7 +183,7 @@ def test_publish_refuses_when_parity_fails_and_writes_nothing():
     w = Writer()
     counts = P.publish(BUILT, w, 'rid')
     assert w.calls == ['sb_runs', 'sb_cdsl_model_lines', 'sb_cdsl_evidence', 'update']
-    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 14}  # 11 panels + costs_v2 + inputs_doc + run_doc
+    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 29}  # 11 panels + 15 spec-listed evidence panels + costs_v2 + inputs_doc + run_doc
 
 
 def test_published_run_is_costs_v2_and_goes_to_sb_runs_as_parity_mode():
