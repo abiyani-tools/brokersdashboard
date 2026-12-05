@@ -103,9 +103,15 @@ jobs:
       # Writes a NEW sb_runs / sb_cdsl_model_lines / sb_cdsl_evidence run only when the content hash differs from the latest
       # successful CDSL run's (else logs "unchanged"), and one sb_cdsl_valuation row for the day (latest 30 kept).
       - name: CDSL model and valuation into sb_cdsl_* (new run only if changed, off unless vars.CDSL_MODEL_PUBLISH is 'true')
+        id: cdsl_model
         if: vars.CDSL_MODEL_PUBLISH == 'true'
         continue-on-error: true
         run: python3 run_cdsl_model.py --db --publish
+      - name: CDSL model or valuation not published today
+        if: steps.cdsl_model.outcome == 'failure'
+        run: |
+          echo "::warning title=CDSL model not published::see the CDSL model step above; the dashboard keeps the last published run and valuation"
+          echo "### CDSL model / valuation NOT published today" >> "$GITHUB_STEP_SUMMARY"
       # CDSL transaction tracker (daily transaction revenue, the dashboard's CDSL tracker view): a 'live' CDSL run from
       # sb_market_daily (NSE + BSE cash trades), sb_calendar, the 8 reviewed transaction-charge facts and 3 assumptions
       # (out/cdsl/tracker_load.sql, applied by AB). OFF unless the repository variable CDSL_TRACKER_PUBLISH is 'true'.

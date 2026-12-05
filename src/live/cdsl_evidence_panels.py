@@ -91,6 +91,40 @@ def m1_organic_vs_new(fx):
                             'seasoned_organic_qoq': 'organic growth of companies listed 5+ quarters'}}
 
 
+def _correl(xs, ys):
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    return sxy / (sxx * syy) ** 0.5
+
+
+def m1_index_choice(fx):
+    """Why the holder equation uses the Nifty 500 12-month return to the PRIOR quarter-end: the same quarterly holder growth
+    (8a L, Mar-22 to Sep-26, the 9a B7:B9 window) correlated with the alternative drivers, plus the annual check (8c)."""
+    rows8a = range(32, 51)                                       # Mar-2022 .. Sep-2026
+    c = lambda col, r: _cell(fx, '8a_Mkt_Data', '%s%d' % (col, r))
+    y = [c('L', r) for r in rows8a]
+    tests = [('Nifty 500, 12 months to prior quarter-end (used)', 'S', True),
+             ('Smallcap 100, 12 months to prior quarter-end', 'T', False),
+             ('Nifty 500, same quarter (no lag)', 'O', False),
+             ('Nifty 500, prior quarter only', 'U', False)]
+    out = []
+    for label, col, used in tests:
+        x = [c(col, r) for r in rows8a]
+        pairs = [(a, b) for a, b in zip(x, y) if _num(a) and _num(b)]
+        r = _correl([a for a, _ in pairs], [b for _, b in pairs])
+        out.append({'label': label, 'used': used, 'correlation': r, 'r2': r * r, 'n': len(pairs),
+                    'cells': '8a_Mkt_Data L32:L50 vs %s32:%s50' % (col, col)})
+    annual = [{'label': 'Nifty 500, prior FY', 'correlation': _cell(fx, '8c_Mkt_FY', 'B19'), 'cells': '8c_Mkt_FY!B19'},
+              {'label': 'Smallcap 100, prior FY', 'correlation': _cell(fx, '8c_Mkt_FY', 'B20'), 'cells': '8c_Mkt_FY!B20'}]
+    return {'rows': out, 'annual': annual, 'y_label': 'Total holder growth QoQ (market-wide), Mar-2022 to Sep-2026',
+            'note': 'Holders do not move with the market in the same quarter; they follow a sustained rally with a lag. '
+                    'The Smallcap 100 fits as well or better; the Nifty 500 is kept because it is the broad market and the '
+                    'index the house view is set on.'}
+
+
 def _bo_series():
     m = _load('cdsl_market_series.json')['series']['cdsl_bo_lakh']
     return {x['period_key']: x for x in m}
@@ -330,9 +364,12 @@ def costs_history():
     metrics = {'cdsl_pl_employee_cr': 'employee', 'cdsl_pl_it_cr': 'it', 'cdsl_pl_sebi_ipf_cr': 'sebi_ipf',
                'cdsl_pl_other_admin_cr': 'other_admin', 'cdsl_pl_total_exp_cr': 'total_expenses', 'cdsl_pl_total_income_cr': 'total_income'}
     quarterly = {n: [] for n in metrics.values()}
-    for f in pl:
+    # A later deck can restate a quarter (FY23: SEBI / IPF split out of other admin); keep only the latest figure, the
+    # fact no other fact supersedes, so each quarter is plotted once and on one basis.
+    superseded = {f['supersedes'] for f in pl if isinstance(f.get('supersedes'), int)}
+    for i, f in enumerate(pl):
         n = metrics.get(f['metric'])
-        if n and f['period_type'] == 'Q':
+        if n and f['period_type'] == 'Q' and i not in superseded:
             quarterly[n].append({'quarter': f['period_key'].replace(' FY 20', 'FY'), 'value': f['value'],
                                  'source_ref': f['source_ref']})
     order = lambda q: (int(q[-2:]), int(q[1]))
@@ -418,6 +455,7 @@ def extra_panels(inputs, model, fx):
     plh = 'data/extracted/cdsl_pl_history.json (investor deck pages in every fact)'
     return [
         ('aic', 'm1_up_down', m1_up_down(fx), ('8a_Mkt_Data rows 8-50 (M, O) from shareholder_db_master.xlsx', '8b_Mkt_Results rows 27-28 (cached check)')),
+        ('aic', 'm1_index_choice', m1_index_choice(fx), ('8a_Mkt_Data rows 32-50 (L, S, T, O, U) from shareholder_db_master.xlsx and niftyindices.com closes', '8c_Mkt_FY B19:B20 (cached)')),
         ('aic', 'm1_organic_vs_new', m1_organic_vs_new(fx), ('8a_Mkt_Data rows 8-50 (G:N) from shareholder_db_master.xlsx, cleaned (3a_Spikes, 3b_Fills)', '8b_Mkt_Results C40:C41')),
         ('aic', 'm1_implied_folios_monthly', m1_implied_folios_monthly(inputs), ('1_Inputs C6:C9 (billed folios)', '7_FY28_Estimate B5:B8', ms + ' (cdsl_bo_lakh)')),
         ('aic', 'm2_bo_monthly', m2_bo_monthly(inputs), (ms + ' (cdsl_bo_lakh, SEBI bulletin and cdslindia.com)',)),

@@ -13,7 +13,7 @@ from src.live import cdsl_model_publish as P  # noqa: E402
 
 BUILT = P.build_run(named_switches=P.PUBLISHED_SWITCHES)
 EV = {r['chart_key']: r['payload'] for r in BUILT['evidence']}
-NEW = {'aic': ['m1_up_down', 'm1_organic_vs_new', 'm1_implied_folios_monthly', 'm2_bo_monthly', 'm2_active_accounts'],
+NEW = {'aic': ['m1_index_choice', 'm1_up_down', 'm1_organic_vs_new', 'm1_implied_folios_monthly', 'm2_bo_monthly', 'm2_active_accounts'],
        'txn': ['txn_backtest'], 'ipo': ['ipo_counts_monthly', 'ipo_counts_annual', 'ipo_tariff', 'ipo_appetite_misses'],
        'cas': ['cas_ar_history'],
        'costs': ['costs_ar_evidence', 'costs_history', 'costs_deck_ar_map', 'costs_commentary']}
@@ -154,3 +154,13 @@ def test_content_hash_covers_the_new_panels_and_is_stable():
     ev2 = json.loads(json.dumps(BUILT['evidence']))
     ev2[-1]['payload']['source_refs'] = ['x']
     assert P.content_hash(dict(BUILT, evidence=ev2)) != h
+
+
+def test_index_choice_ties_to_the_section_a_equation():
+    ic = EV['m1_index_choice']
+    used = ic['rows'][0]
+    assert used['used'] and used['n'] == 19
+    assert used['r2'] == pytest.approx(EV['m1_regression']['r2'], abs=1e-9)
+    by = {r['label'][:20]: round(r['correlation'], 2) for r in ic['rows']}
+    assert list(by.values()) == [0.80, 0.88, 0.12, 0.30]
+    assert [round(a['correlation'], 2) for a in ic['annual']] == [0.47, 0.48]
