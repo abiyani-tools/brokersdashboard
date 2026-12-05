@@ -106,6 +106,20 @@ jobs:
         if: vars.CDSL_MODEL_PUBLISH == 'true'
         continue-on-error: true
         run: python3 run_cdsl_model.py --db --publish
+      # CDSL transaction tracker (daily transaction revenue, the dashboard's CDSL tracker view): a 'live' CDSL run from
+      # sb_market_daily (NSE + BSE cash trades), sb_calendar, the 8 reviewed transaction-charge facts and 3 assumptions
+      # (out/cdsl/tracker_load.sql, applied by AB). OFF unless the repository variable CDSL_TRACKER_PUBLISH is 'true'.
+      # Refused (nothing written) if a fact is not reviewed or E5 blocks; a failure warns and never stops the job.
+      - name: CDSL transaction tracker into sb_* (live run, off unless vars.CDSL_TRACKER_PUBLISH is 'true')
+        id: cdsl_tracker
+        if: vars.CDSL_TRACKER_PUBLISH == 'true'
+        continue-on-error: true
+        run: python3 run_cdsl.py --db --publish
+      - name: CDSL tracker not published today
+        if: steps.cdsl_tracker.outcome == 'failure'
+        run: |
+          echo "::warning title=CDSL tracker not published::see the CDSL tracker step above; the other runs are unaffected"
+          echo "### CDSL transaction tracker NOT published today" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the raw Groww IR page
         if: always()
         uses: actions/upload-artifact@v4
