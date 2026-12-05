@@ -382,8 +382,10 @@ def valuation_doc_from(prices, ex, model_lines):
     eps = {}
     for fy, key in (('FY27', 'FY 2027'), ('FY28', 'FY 2028')):
         eps[fy] = next(r['value'] for r in model_lines if r['line'] == 'r50' and r['period_key'] == key)
+    how = {'prev_close': 'NSE prev_close differs from the prior close',
+           'close_break': 'close-to-close break (NSE prev_close left unadjusted)'}
     for e in ex:
-        e['note'] = 'NSE prev_close differs from prior close: 1:1 bonus, record date 24 Aug 2024 (AR FY25 p.57, p.211)'
+        e['note'] = '%s: 1:1 bonus, record date 24 Aug 2024 (AR FY25 p.57, p.211)' % how.get(e['method'], e['method'])
     doc = V.build_valuation(prices, quarters, ex, eps, notes=[
         'Shares: ' + SHARES_SOURCE,
         'TTM PAT = sum of the last four reported quarters of consolidated profit attributable to owners (pat_owners_cr, '

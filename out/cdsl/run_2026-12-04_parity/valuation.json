@@ -11743,7 +11743,7 @@
    "method": "close_break",
    "source_file": "BhavCopy_NSE_CM_0_0_0_20240823_F_0000.csv.zip",
    "source_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240823_F_0000.csv.zip",
-   "note": "NSE prev_close differs from prior close: 1:1 bonus, record date 24 Aug 2024 (AR FY25 p.57, p.211)"
+   "note": "close-to-close break (NSE prev_close left unadjusted): 1:1 bonus, record date 24 Aug 2024 (AR FY25 p.57, p.211)"
   }
  ],
  "bands": {

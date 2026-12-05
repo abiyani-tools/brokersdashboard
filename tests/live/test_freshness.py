@@ -17,7 +17,7 @@ def _rows(through, mcx_through):
 
 
 def _runs(as_of):
-    return [dict(broker_id=b, status="success", mode="live", as_of_date=as_of) for b in ("ANGELONE", "GROWW", "MOSL")]
+    return [dict(broker_id=b, status="success", mode="live", as_of_date=as_of) for b in ("ANGELONE", "GROWW", "MOSL", "CDSL")]
 
 
 NSE = ["2026-11-05", "2026-11-06", "2026-11-09"]
@@ -32,6 +32,14 @@ def test_ok_when_published_through_target():
 def test_upstream_mcx_lag_is_named():
     a = assess(_runs("2026-11-06"), lake_ends(_rows("2026-11-09", "2026-11-06")), NSE, TUE)
     assert a["brokers"]["ANGELONE"]["cause"] == "upstream: mcx:contracts through 2026-11-06"
+
+
+def test_cdsl_waits_on_cash_trades_only():
+    # the CDSL tracker reads NSE and BSE cash trades only, so an MCX lag does not hold it back
+    a = assess(_runs("2026-11-09"), lake_ends(_rows("2026-11-09", "2026-11-06")), NSE, TUE)
+    assert a["brokers"]["CDSL"]["status"] == "ok"
+    a = assess(_runs("2026-11-06"), lake_ends(_rows("2026-11-09", "2026-11-09")), NSE, TUE)
+    assert a["brokers"]["CDSL"]["status"] == "behind" and a["brokers"]["CDSL"]["cause"].startswith("pipeline:")
 
 
 def test_pipeline_fault_when_lake_complete():

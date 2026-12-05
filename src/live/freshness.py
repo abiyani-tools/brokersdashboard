@@ -42,7 +42,9 @@ from .loader import ADR_MARKET_KEYS, MOSL_MARKET_KEYS
 _LAGGED = "mtf_industry:book_cr"
 ANGEL_KEYS = [k for k in ADR_MARKET_KEYS if k != _LAGGED]
 MOSL_KEYS = [k for k in MOSL_MARKET_KEYS if k != _LAGGED]
-BROKERS = {"ANGELONE": ANGEL_KEYS, "GROWW": ANGEL_KEYS, "MOSL": MOSL_KEYS}
+# CDSL: the transaction tracker's live run (run_cdsl.py), which waits only on NSE and BSE cash trades
+CDSL_KEYS = ["nse_cash:trades", "bse_cash:trades"]
+BROKERS = {"ANGELONE": ANGEL_KEYS, "GROWW": ANGEL_KEYS, "MOSL": MOSL_KEYS, "CDSL": CDSL_KEYS}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 REPO = "abiyani-tools/brokersdashboard"
 STATUS_ARTIFACT = "groww-ir-status"

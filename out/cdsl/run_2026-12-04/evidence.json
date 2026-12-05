@@ -5272,11 +5272,6 @@
      },
      {
       "quarter": "Q4FY23",
-      "value": 18.0,
-      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
-     },
-     {
-      "quarter": "Q4FY23",
       "value": 19.0,
       "source_ref": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
      },
@@ -5352,11 +5347,6 @@
      }
     ],
     "it": [
-     {
-      "quarter": "Q1FY23",
-      "value": 8.0,
-      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
-     },
      {
       "quarter": "Q1FY23",
       "value": 9.0,
@@ -5543,28 +5533,8 @@
     "other_admin": [
      {
       "quarter": "Q1FY23",
-      "value": 48.0,
-      "source_ref": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
-     },
-     {
-      "quarter": "Q1FY23",
-      "value": 47.0,
-      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
-     },
-     {
-      "quarter": "Q1FY23",
       "value": 28.0,
       "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar"
-     },
-     {
-      "quarter": "Q2FY23",
-      "value": 55.0,
-      "source_ref": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
-     },
-     {
-      "quarter": "Q2FY23",
-      "value": 54.0,
-      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar"
      },
      {
       "quarter": "Q2FY23",
@@ -5573,18 +5543,8 @@
      },
      {
       "quarter": "Q3FY23",
-      "value": 52.0,
-      "source_ref": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
-     },
-     {
-      "quarter": "Q3FY23",
       "value": 27.0,
       "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar"
-     },
-     {
-      "quarter": "Q4FY23",
-      "value": 27.0,
-      "source_ref": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar"
      },
      {
       "quarter": "Q4FY23",
@@ -5824,11 +5784,6 @@
       "quarter": "Q2FY26",
       "value": 341.0,
       "source_ref": "CDSL Investor Presentation Q2 FY2026 (deck) (2025-11-01, CDSL_Q2FY26_InvestorPPT_web.pdf, sha256 bcb184cb4e989b5f\u2026) p.19, Financial performance (Consolidated): Income chart, Q2FY26 bar"
-     },
-     {
-      "quarter": "Q3FY26",
-      "value": 333.0,
-      "source_ref": "CDSL Investor Presentation Q3 FY2026 (deck) (2026-01-31, CDSL_Q3FY26_InvestorPPT_web.pdf, sha256 9c4502a9b540d4be\u2026) p.19, Financial performance (Consolidated): Income chart, Q3FY26 bar"
      },
      {
       "quarter": "Q3FY26",
