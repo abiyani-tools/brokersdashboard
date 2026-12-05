@@ -36,8 +36,8 @@ def db_inputs(reader):
     facts = [f for f in reader.table('sb_disclosure_facts', broker_id=BROKER)
              if f['status'] != 'rejected' and f['metric'] == C.FACT_METRIC]
     assumptions = {a['key']: a['value'] for a in reader.table('sb_assumptions', broker_id=BROKER)}
-    lake = [r for r in reader.table('sb_market_daily') if r['dataset'] in ('nse_cash', 'bse_cash')
-            and r['metric'] == 'trades' and r['source'] == 'exchangesdash_json']
+    lake = [r for ds in ('nse_cash', 'bse_cash')
+            for r in reader.table('sb_market_daily', dataset=ds, metric='trades', source='exchangesdash_json')]
     calendar = reader.table('sb_calendar')
     return facts, assumptions, lake, calendar
 

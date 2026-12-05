@@ -14,11 +14,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdsl_sql_util import EX, OUT, ROOT, load_json, lit, repo_key, write  # noqa: E402
+from cdsl_sql_util import EX, FACT_COLS as COLS, OUT, ROOT, fact_row_sql as row_sql, load_json, lit, repo_key, write  # noqa: E402
 
 DECISIONS = os.path.join(ROOT, 'out', 'review', 'cdsl_phase3_review_decisions.json')
-COLS = ('broker_id, period_type, period_key, metric, segment, value, unit, page, table_label, source_ref, '
-        'extracted_by, status, reviewed_at, note')
 REVIEWED_ON = '2026-12-04'
 
 
@@ -81,11 +79,6 @@ def collect():
     needed = [s for d in (pl, inp, cost) for s in d.get('source_needed', [])]
     return rows, pairs, skipped, unapproved, needed
 
-
-def row_sql(r):
-    vals = [r['broker_id'], r['period_type'], r['period_key'], r['metric'], r['segment'], r['value'], r['unit'], r['page'],
-            r['table_label'], r['source_ref'], r['extracted_by'], r['status']]
-    return '  (' + ', '.join(lit(v) for v in vals) + ", '%s'::timestamptz, %s)" % (r['reviewed_at'], lit(r['note']))
 
 
 def build():

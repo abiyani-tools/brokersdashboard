@@ -25,7 +25,7 @@ from src.live.publish import publish, rows_for                       # noqa: E40
 from src.live.refresh_market import FILES, lake_rows                 # noqa: E402
 
 
-def main(argv=None):
+def main(argv=None, reader_factory=None, writer_factory=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--exchangesdash')
     ap.add_argument('--calendar')
@@ -38,8 +38,8 @@ def main(argv=None):
     if a.publish and (not a.db or a.allow_staged):
         ap.error('--publish needs --db and reviewed facts (no --allow-staged)')
     if a.db:
-        from src.live.db import CachingReader, SupabaseReader
-        facts, assumptions, lake, calendar = R.db_inputs(CachingReader(SupabaseReader()))
+        from src.live.db import SupabaseReader
+        facts, assumptions, lake, calendar = R.db_inputs((reader_factory or SupabaseReader)())
     else:
         if not (a.exchangesdash and a.calendar):
             ap.error('a local run needs --exchangesdash and --calendar (or use --db)')
@@ -50,17 +50,22 @@ def main(argv=None):
         calendar = json.loads(Path(a.calendar).read_text())
         facts, assumptions = R.seed_inputs()
     run = R.live_run_cdsl(lake, calendar, facts, assumptions, a.as_of, a.allow_staged)
-    run_id = str(uuid.uuid4())
+    if a.publish:   # first, so tables.json carries the published run's id and rows
+        from src.live.db import SupabaseWriter
+        run_id, counts = publish(run, (writer_factory or SupabaseWriter)())
+        print(f'published CDSL live run {run_id} as of {run["as_of"]}: ' + ', '.join(f'{k} {v}' for k, v in counts.items()))
+    else:
+        run_id = str(uuid.uuid4())
     tables = rows_for(run, run_id)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     tables['sb_runs'] = [dict(run_id=run_id, broker_id=R.BROKER, mode='live', as_of_date=run['as_of'], started_at=now,
                               finished_at=now, status='success', parity_pass=None,
-                              code_version='broker_db engine local (run_cdsl.py)', notes=run['note'])]
+                              code_version='broker_db engine (run_cdsl.py)', notes=run['note'])]
     out = Path(a.out) / run['as_of']
     out.mkdir(parents=True, exist_ok=True)
     (out / 'tables.json').write_text(json.dumps(tables, indent=1, default=str))
     res = run['res']
-    lines = [f"# CDSL transaction revenue — local run as of {run['as_of']}", '', run['note'], '',
+    lines = [f"# CDSL transaction revenue — {'published' if a.publish else 'local'} run as of {run['as_of']}", '', run['note'], '',
              run['report'].summary(), '',
              '| Quarter | Regime | Cash trades (mn) | Reported (Rs Cr) | Trades / debit | Model (Rs Cr) | Check est. | Check err |',
              '|---|---|---|---|---|---|---|---|']
@@ -75,10 +80,6 @@ def main(argv=None):
     (out / 'report.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
     print(f'\nwrote {out}/tables.json ({", ".join(f"{k} {len(v)}" for k, v in tables.items())})')
-    if a.publish:
-        from src.live.db import SupabaseWriter
-        run_id, counts = publish(run, SupabaseWriter())
-        print(f'published CDSL live run {run_id} as of {run["as_of"]}: ' + ', '.join(f'{k} {v}' for k, v in counts.items()))
 
 
 if __name__ == '__main__':
