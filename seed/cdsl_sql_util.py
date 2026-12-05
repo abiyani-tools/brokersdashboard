@@ -37,3 +37,15 @@ def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as fh:
         fh.write(text)
+
+
+# sb_disclosure_facts insert columns and one row's values: the CDSL facts load (build_cdsl_facts_sql.py) and the tracker
+# load (build_cdsl_tracker_sql.py) write the same shape
+FACT_COLS = ('broker_id, period_type, period_key, metric, segment, value, unit, page, table_label, source_ref, '
+             'extracted_by, status, reviewed_at, note')
+
+
+def fact_row_sql(r):
+    vals = [r['broker_id'], r['period_type'], r['period_key'], r['metric'], r['segment'], r['value'], r['unit'], r['page'],
+            r['table_label'], r['source_ref'], r['extracted_by'], r['status']]
+    return '  (' + ', '.join(lit(v) for v in vals) + ", '%s'::timestamptz, %s)" % (r['reviewed_at'], lit(r['note']))

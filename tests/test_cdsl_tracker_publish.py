@@ -7,62 +7,46 @@ import pytest
 
 import run_cdsl
 from src.engine import cdsl as C
-from src.live import db as DB
+from tests.fake_db import FakeDB
 from tests.test_cdsl import FACTS, inputs
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-class FakeReader:
-    def __init__(self, tables):
-        self.tables = tables
-
-    def table(self, name, **eq):
-        return [r for r in self.tables.get(name, []) if all(str(r.get(k)) == str(v) for k, v in eq.items())]
-
-
-class FakeWriter:
-    def __init__(self):
-        self.rows, self.updates = {}, []
-
-    def insert(self, table, rows, returning=False):
-        self.rows.setdefault(table, []).extend(rows)
-        return len(rows)
-
-    def update(self, table, values, **eq):
-        self.updates.append((table, values, eq))
-
-
-def fake_db(monkeypatch, facts):
+def fake_db(facts):
     lake, cal = inputs()
-    tables = {
+    db = FakeDB()
+    db.t = {
         'sb_disclosure_facts': [dict(f, broker_id='CDSL') for f in facts],
         'sb_assumptions': [dict(broker_id='CDSL', key=k, value=v)
                            for k, v in {C.A_TARIFF: 3.5, C.A_SHARE: 0.8, C.A_TRAILING: 2}.items()],
         'sb_market_daily': [dict(r, source='exchangesdash_json') for r in lake],
         'sb_calendar': cal,
     }
-    writer = FakeWriter()
-    monkeypatch.setattr(DB, 'SupabaseReader', lambda: FakeReader(tables))
-    monkeypatch.setattr(DB, 'SupabaseWriter', lambda: writer)
-    return writer
+    return db
 
 
-def test_db_publish_writes_a_live_cdsl_run(monkeypatch, tmp_path):
-    writer = fake_db(monkeypatch, FACTS)
-    run_cdsl.main(['--db', '--publish', '--out', str(tmp_path)])
-    run = writer.rows['sb_runs'][0]
+def run_on(db, out):
+    run_cdsl.main(['--db', '--publish', '--out', str(out)], reader_factory=lambda: db, writer_factory=lambda: db)
+
+
+def test_db_publish_writes_a_live_cdsl_run(tmp_path):
+    db = fake_db(FACTS)
+    run_on(db, tmp_path)
+    run = db.t['sb_runs'][0]
     assert run['broker_id'] == 'CDSL' and run['mode'] == 'live' and run['as_of_date'] == '2025-12-31'
-    assert writer.updates[-1][1]['status'] == 'success'
-    assert {r['segment'] for r in writer.rows['sb_daily_revenue']} == {'txn'}
-    assert writer.rows['sb_summary_cells'] and writer.rows['sb_calibration']
+    assert run['status'] == 'success'
+    assert {r['segment'] for r in db.t['sb_daily_revenue']} == {'txn'}
+    assert db.t['sb_summary_cells'] and db.t['sb_calibration']
+    local = json.loads((tmp_path / '2025-12-31' / 'tables.json').read_text())
+    assert local['sb_runs'][0]['run_id'] == run['run_id']   # the local copy is the published run
 
 
-def test_db_publish_is_refused_on_staged_facts(monkeypatch, tmp_path):
-    writer = fake_db(monkeypatch, [dict(f, status='staged') for f in FACTS])
+def test_db_publish_is_refused_on_staged_facts(tmp_path):
+    db = fake_db([dict(f, status='staged') for f in FACTS])
     with pytest.raises(Exception, match='not reviewed'):
-        run_cdsl.main(['--db', '--publish', '--out', str(tmp_path)])
-    assert not writer.rows
+        run_on(db, tmp_path)
+    assert 'sb_runs' not in db.t
 
 
 def test_seed_facts_are_reviewed_and_the_load_sql_carries_them():

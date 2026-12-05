@@ -13,11 +13,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdsl_sql_util import OUT, ROOT, lit, load_json, write  # noqa: E402
+from cdsl_sql_util import FACT_COLS, OUT, ROOT, fact_row_sql, lit, load_json, write  # noqa: E402
 
 SEED = os.path.join(ROOT, 'seed', 'cdsl_facts.json')
-FACT_COLS = ('broker_id, period_type, period_key, metric, segment, value, unit, page, table_label, source_ref, '
-             'extracted_by, status, reviewed_at, note')
 ASSUMPTION_COLS = 'broker_id, key, value, value_text, unit, source_ref, note'
 PAGE = 18   # PDF page (printed slide 17) of every cited deck: out/checks/cdsl_txn_facts_review.md
 TABLE_LABEL = 'Financial performance (Standalone): Transactions Charges'
@@ -43,6 +41,7 @@ def build():
     broker, facts, assumptions = collect()
     metric = facts[0]['metric']
     keys = [a['key'] for a in assumptions]
+    b, m, keys_sql = lit(broker), lit(metric), ', '.join(lit(k) for k in keys)
     h = ['-- CDSL transaction tracker inputs (seed/build_cdsl_tracker_sql.py). NOT YET APPLIED: AB pastes it and runs it.',
          '-- What it does, in one transaction:',
          "--   (1) aborts if CDSL '%s' facts or any of the %d tracker assumptions already exist;" % (metric, len(keys)),
@@ -50,20 +49,17 @@ def build():
          % len(facts),
          '--   (3) inserts %d assumptions into sb_assumptions (broker %s): %s.' % (len(assumptions), broker, ', '.join(keys)),
          '-- Rolling back:',
-         "--   delete from sb_disclosure_facts where broker_id = '%s' and metric = '%s';" % (broker, metric),
-         "--   delete from sb_assumptions where broker_id = '%s' and key in (%s);" % (broker, ', '.join(lit(k) for k in keys))]
+         '--   delete from sb_disclosure_facts where broker_id = %s and metric = %s;' % (b, m),
+         '--   delete from sb_assumptions where broker_id = %s and key in (%s);' % (b, keys_sql)]
     s = '\n'.join(h) + '\n\nbegin;\n\n'
     s += ("do $$\nbegin\n"
           "  if exists (select 1 from sb_disclosure_facts where broker_id = %s and metric = %s) then\n"
           "    raise exception 'CDSL transaction-charge facts are already loaded; nothing done';\n  end if;\n"
           "  if exists (select 1 from sb_assumptions where broker_id = %s and key in (%s)) then\n"
           "    raise exception 'CDSL tracker assumptions are already loaded; nothing done';\n  end if;\nend $$;\n\n"
-          % (lit(broker), lit(metric), lit(broker), ', '.join(lit(k) for k in keys)))
+          % (b, m, b, keys_sql))
     s += 'insert into sb_disclosure_facts (%s) values\n' % FACT_COLS
-    s += ',\n'.join('  (' + ', '.join(lit(f[c]) for c in ('broker_id', 'period_type', 'period_key', 'metric', 'segment',
-                                                            'value', 'unit', 'page', 'table_label', 'source_ref',
-                                                            'extracted_by', 'status'))
-                    + ", '%s'::timestamptz, %s)" % (f['reviewed_at'], lit(f['note'])) for f in facts) + ';\n\n'
+    s += ',\n'.join(fact_row_sql(f) for f in facts) + ';\n\n'
     s += 'insert into sb_assumptions (%s) values\n' % ASSUMPTION_COLS
     s += ',\n'.join('  (' + ', '.join(lit(a[c]) for c in ('broker_id', 'key', 'value', 'value_text', 'unit', 'source_ref',
                                                             'note')) + ')' for a in assumptions) + ';\n\n'
@@ -71,7 +67,7 @@ def build():
     s += ("-- Check (expect %d and %d):\n"
           "select (select count(*) from sb_disclosure_facts where broker_id = %s and metric = %s and status = 'reviewed') as facts,\n"
           "       (select count(*) from sb_assumptions where broker_id = %s and key in (%s)) as assumptions;\n"
-          % (len(facts), len(assumptions), lit(broker), lit(metric), lit(broker), ', '.join(lit(k) for k in keys)))
+          % (len(facts), len(assumptions), b, m, b, keys_sql))
     return s, len(facts), len(assumptions)
 
 
