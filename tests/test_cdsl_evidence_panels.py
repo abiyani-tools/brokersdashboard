@@ -164,3 +164,32 @@ def test_index_choice_ties_to_the_section_a_equation():
     by = {r['label'][:20]: round(r['correlation'], 2) for r in ic['rows']}
     assert list(by.values()) == [0.80, 0.88, 0.12, 0.30]
     assert [round(a['correlation'], 2) for a in ic['annual']] == [0.47, 0.48]
+
+
+def test_pl_history_fills_the_years_before_the_run_filings_first():
+    from src.live.cdsl_evidence_panels import pl_history
+    p = pl_history()
+    a, q = p['annual'], p['quarterly']
+    # years before the run only: FY19-FY24, Q1 FY23-Q4 FY24
+    assert all(set(d) <= {'FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24'} for d in a.values())
+    assert all(set(d) == {'Q%d FY%d' % (n, y) for y in (23, 24) for n in (1, 2, 3, 4)} for d in q.values())
+    # FY23-FY24 from filings, FY19-FY22 from the vendor; every number has a source
+    assert a['r47']['FY23']['type'] == 'annual_report' and abs(a['r47']['FY23']['v'] - 275.96) < 0.01
+    assert a['r47']['FY21'] == {'v': 201, 'type': 'data_vendor', 'src': a['r47']['FY21']['src']} and 'StockScans' in a['r47']['FY21']['src']
+    assert all(c['src'] for d in list(a.values()) + list(q.values()) for c in d.values())
+    # EPS before the 1:1 bonus is halved and marked derived; FY24 was restated by CDSL
+    assert a['r50']['FY23']['type'] == 'derived' and abs(a['r50']['FY23']['v'] - 26.41 / 2) < 1e-9
+    assert a['r50']['FY24']['type'] == 'annual_report' and q['r50']['Q2 FY24']['type'] == 'results_filing'
+    assert q['r50']['Q1 FY23']['type'] == 'derived'
+    # operating revenue = the four filed revenue lines; total income for vendor years = revenue + other income
+    assert abs(a['r31']['FY24']['v'] - sum(a[r]['FY24']['v'] for r in ('r23', 'r24', 'r25', 'r26'))) < 1e-9
+    assert a['r30']['FY22']['v'] == 551 + 53.2 and a['r30']['FY22']['type'] == 'data_vendor'
+
+
+def test_vendor_history_ties_to_the_filings_where_both_exist():
+    from src.live.cdsl_evidence_panels import _filed_facts, _load
+    filed = _filed_facts()
+    ss = {(f['metric'], f['period_key']): f['value'] for f in _load('cdsl_pl_history_stockscans.json')['facts']}
+    for fy in ('FY 2023', 'FY 2024', 'FY 2025', 'FY 2026'):
+        for v, fl in (('pat', 'pat'), ('pbt', 'pbt'), ('tax', 'tax'), ('employee', 'employee')):
+            assert abs(ss[('cdsl_ss_%s_cr' % v, fy)] - filed[('cdsl_pl_%s_cr' % fl, 'FY', fy)]['value']) <= 1.0, (v, fy)

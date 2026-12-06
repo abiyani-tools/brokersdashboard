@@ -84,9 +84,10 @@ def ttm_quarters_on(quarters, date):
     return [(q, p, d) for q, d, p in done[-4:]] if len(done) >= 4 else None
 
 
-def daily_pe(prices, quarters, ex_date):
-    """[{date, close, shares_cr, ttm_pat_cr, ttm_quarters, pe}]: close x shares in force / TTM PAT in force (a quarter
-    counts from its results date). Days before four quarters are reported, or with TTM PAT <= 0, are skipped."""
+def daily_pe(prices, quarters, ex_date, sales=None):
+    """[{date, close, shares_cr, ttm_pat_cr, ttm_quarters, pe[, ttm_sales_cr, mcap_sales]}]: close x shares in force /
+    TTM PAT in force (a quarter counts from its results date). Days before four quarters are reported, or with TTM PAT
+    <= 0, are skipped. sales = {quarter: total income}: adds TTM sales and mcap / TTM sales where all four quarters have one."""
     out = []
     for d, close in prices:
         t = ttm_quarters_on(quarters, d)
@@ -96,8 +97,12 @@ def daily_pe(prices, quarters, ex_date):
         if pat <= 0:
             continue
         sh = shares_on(d, ex_date)
-        out.append({'date': d, 'close': close, 'shares_cr': sh, 'ttm_pat_cr': pat,
-                    'ttm_quarters': [q for q, _, _ in t], 'pe': close * sh / pat})
+        row = {'date': d, 'close': close, 'shares_cr': sh, 'ttm_pat_cr': pat,
+               'ttm_quarters': [q for q, _, _ in t], 'pe': close * sh / pat}
+        if sales and all(sales.get(q) for q, _, _ in t):
+            ts = sum(sales[q] for q, _, _ in t)
+            row.update(ttm_sales_cr=ts, mcap_sales=close * sh / ts)
+        out.append(row)
     return out
 
 
@@ -143,7 +148,7 @@ def build_valuation(prices, quarters, ex_dates, eps, notes=()):
         raise ValueError('expected exactly one corporate-action day (the 1:1 bonus), found %d' % len(ex_dates))
     ex = ex_dates[0]['ex_date']
     qs = [(q['quarter'], q['results_date'], q['pat_cr']) for q in quarters]
-    daily = daily_pe(prices, qs, ex)
+    daily = daily_pe(prices, qs, ex, {q['quarter']: q['sales_cr'] for q in quarters if q.get('sales_cr')})
     latest_d, latest_c = prices[-1]
     bd = window_bands(daily, latest_d)
     fwd = {'close_latest': latest_c, 'date_latest': latest_d, 'fy27_eps': eps['FY27'], 'fy28_eps': eps['FY28'],

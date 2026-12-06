@@ -183,7 +183,7 @@ def test_publish_refuses_when_parity_fails_and_writes_nothing():
     w = Writer()
     counts = P.publish(BUILT, w, 'rid')
     assert w.calls == ['sb_runs', 'sb_cdsl_model_lines', 'sb_cdsl_evidence', 'update']
-    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 30}  # 11 panels + 16 spec-listed evidence panels + costs_v2 + inputs_doc + run_doc
+    assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 31}  # 11 panels + 17 evidence panels (16 spec-listed + pl_history) + costs_v2 + inputs_doc + run_doc
 
 
 def test_published_run_is_costs_v2_and_goes_to_sb_runs_as_parity_mode():
@@ -310,3 +310,13 @@ def test_inputs_json_round_trips_into_run_model(tmp_path):
     # the default levers shipped with it are the workbook's, and feeding them back as overrides changes nothing
     assert P.stable(json.loads(json.dumps(CM.default_levers(inputs)))) == doc['levers']   # shipped at 12 significant digits
     assert CM.run_model(inputs, CM.default_levers(inputs))['rows'] == want['rows']
+
+
+def test_valuation_carries_ttm_sales_and_mcap_to_sales():
+    with open(os.path.join(ROOT, 'out', 'cdsl', 'run_2026-12-04', 'valuation.json')) as fh:
+        v = json.load(fh)
+    assert all(q.get('sales_cr') and q.get('sales_source') for q in v['quarters'])
+    by_q = {q['quarter']: q['sales_cr'] for q in v['quarters']}
+    for r in v['daily']:
+        ts = sum(by_q[q] for q in r['ttm_quarters'])
+        assert abs(r['ttm_sales_cr'] - ts) < 1e-9 and abs(r['mcap_sales'] - r['close'] * r['shares_cr'] / ts) < 1e-9

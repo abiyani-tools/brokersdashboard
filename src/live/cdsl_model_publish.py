@@ -373,12 +373,21 @@ def valuation_doc_from(prices, ex, model_lines):
     with open(os.path.join(_EXTRACTED, 'cdsl_results_dates.json')) as fh:
         rd = {x['quarter']: x for x in json.load(fh)['dates']}
     pat = {f['period_key']: f for f in pl['facts'] if f['metric'] == 'cdsl_pl_pat_owners_cr' and f['period_type'] == 'Q'}
+    # Quarterly total income ("sales" for mcap / TTM sales): filed before the run (pl_history), the run's actual r30 after
+    from .cdsl_evidence_panels import pl_history
+    filed_ti = {'Q%s FY 20%s' % (k[1], k[-2:]): c for k, c in pl_history()['quarterly'].get('r30', {}).items()}
+    run_ti = {r['period_key']: r for r in model_lines if r['line'] == 'r30' and r['freq'] == 'q' and r['tag'] == 'actual'}
     quarters = []
     for k in sorted(rd, key=lambda k: rd[k]['results_date']):
         if k not in pat:
             raise ValueError('no consolidated PAT fact for %s' % k)
-        quarters.append({'quarter': k, 'pat_cr': pat[k]['value'], 'results_date': rd[k]['results_date'],
-                         'source': 'PAT: %s | results date: %s' % (pat[k]['source_ref'], rd[k]['source_ref'])})
+        q = {'quarter': k, 'pat_cr': pat[k]['value'], 'results_date': rd[k]['results_date'],
+             'source': 'PAT: %s | results date: %s' % (pat[k]['source_ref'], rd[k]['source_ref'])}
+        if k in filed_ti:
+            q.update(sales_cr=filed_ti[k]['v'], sales_source=filed_ti[k]['src'])
+        elif k in run_ti:
+            q.update(sales_cr=run_ti[k]['value'], sales_source='total income, model run %s (actual)' % run_ti[k]['row_ref'])
+        quarters.append(q)
     eps = {}
     for fy, key in (('FY27', 'FY 2027'), ('FY28', 'FY 2028')):
         eps[fy] = next(r['value'] for r in model_lines if r['line'] == 'r50' and r['period_key'] == key)
@@ -392,7 +401,9 @@ def valuation_doc_from(prices, ex, model_lines):
         'Reg 33 results, Rs crore), counted from each quarter\'s board-approval date.',
         'Closes are NSE CM bhavcopy, raw (unadjusted); source file per day in out/prices/cdsl_nse_closes.csv and in '
         'sb_cdsl_series (series_key cdsl_nse_close).',
-        'FY27/FY28 EPS are the model\'s r50 (this run); forward P/E = latest close / EPS.'])
+        'FY27/FY28 EPS are the model\'s r50 (this run); forward P/E = latest close / EPS.',
+        'TTM sales = sum of the last four reported quarters of total income (Q1 FY23-Q4 FY24 as filed, then the run\'s '
+        'actual r30), counted from each results date; mcap / TTM sales = close x shares in force / TTM sales.'])
     return stable(doc)
 
 
