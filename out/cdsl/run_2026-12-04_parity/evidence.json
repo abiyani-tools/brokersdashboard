@@ -6246,35 +6246,15 @@
      }
     },
     "r27": {
-     "FY19": {
-      "v": 49.2,
-      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Other Income\", column FY19",
-      "type": "data_vendor"
-     },
-     "FY20": {
-      "v": 59.1,
-      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Other Income\", column FY20",
-      "type": "data_vendor"
-     },
-     "FY21": {
-      "v": 56.9,
-      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Other Income\", column FY21",
-      "type": "data_vendor"
-     },
-     "FY22": {
-      "v": 53.2,
-      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Other Income\", column FY22",
-      "type": "data_vendor"
-     },
      "FY23": {
-      "v": 65.85,
-      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Other Income'",
-      "type": "annual_report"
+      "v": 137.5,
+      "type": "derived",
+      "src": "total income 620.94 less operating revenue 483.44 (the model's basis for this line) | CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Total Income'"
      },
      "FY24": {
-      "v": 95.05,
-      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Other income'",
-      "type": "annual_report"
+      "v": 179.92,
+      "type": "derived",
+      "src": "total income 907.30 less operating revenue 727.38 (the model's basis for this line) | CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Total Income'"
      }
     },
     "r30": {
@@ -7208,7 +7188,7 @@
     "annual": "FY25",
     "quarterly": "Q1 FY25"
    },
-   "note": "Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec 2026); no line split for those years, only totals. EPS before the 1:1 bonus (Aug 2024) is halved, marked derived.",
+   "note": "Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec 2026); no line split for those years, only totals. Other income (r27) is on the model's basis: total income less the four revenue lines. EPS before the 1:1 bonus (Aug 2024) is halved, marked derived.",
    "source_refs": [
     "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
     "data/extracted/cdsl_pl_history.json (filing or deck page in every fact)",

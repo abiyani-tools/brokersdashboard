@@ -397,7 +397,7 @@ PL_FILED = {'cdsl_pl_aic_cr': 'r23', 'cdsl_pl_txn_cr': 'r24', 'cdsl_pl_ipo_ca_cr
             'cdsl_pl_it_cr': 'r37', 'cdsl_pl_sebi_ipf_cr': 'r38', 'cdsl_pl_other_admin_cr': 'r39',
             'cdsl_pl_total_exp_cr': 'r40', 'cdsl_pl_pbt_cr': 'r45', 'cdsl_pl_tax_cr': 'r46', 'cdsl_pl_pat_cr': 'r47',
             'cdsl_pl_eps_rs': 'r50'}
-PL_VENDOR = {'cdsl_ss_other_income_cr': 'r27', 'cdsl_ss_employee_cr': 'r36', 'cdsl_ss_pbt_cr': 'r45',
+PL_VENDOR = {'cdsl_ss_employee_cr': 'r36', 'cdsl_ss_pbt_cr': 'r45',
              'cdsl_ss_tax_cr': 'r46', 'cdsl_ss_pat_cr': 'r47', 'cdsl_ss_eps_rs': 'r50'}
 PL_RUN_START_FY, PL_RUN_START_Q = 2025, (2025, 1)
 _RANK = {'results_filing': 0, 'annual_report': 1, 'deck': 2}
@@ -462,12 +462,23 @@ def pl_history():
         for p in set.intersection(*[set(rows.get(r, {})) for r in parts]):
             rows.setdefault('r31', {})[p] = {'v': sum(rows[r][p]['v'] for r in parts), 'type': 'derived',
                                              'src': 'AIC + transaction + IPO / CA + online data, as filed (rows above)'}
+    # r27 is the model's residual: total income less the four revenue lines (it holds investment income AND the operating
+    # income outside the four lines: CAS, e-voting, KYC, ...). The annual report's "Other income" is investment income
+    # only, a narrower line, so the filed annual r27 is rebuilt on the model's basis; years without the split get none.
+    # (The quarterly r27 comes from the decks, which already use the model's basis.)
+    annual.pop('r27', None)
+    for p in set(annual.get('r30', {})) & set(annual.get('r31', {})):
+        annual.setdefault('r27', {})[p] = {
+            'v': annual['r30'][p]['v'] - annual['r31'][p]['v'], 'type': 'derived',
+            'src': 'total income %.2f less operating revenue %.2f (the model\'s basis for this line) | %s'
+                   % (annual['r30'][p]['v'], annual['r31'][p]['v'], annual['r30'][p]['src'])}
     srt = lambda d: {k: d[k] for k in sorted(d, key=lambda p: (int(p[-2:]), int(p[1]) if p.startswith('Q') else 0))}
     return {'annual': {l: srt(d) for l, d in sorted(annual.items())}, 'quarterly': {l: srt(d) for l, d in sorted(quarterly.items())},
             'run_starts': {'annual': 'FY25', 'quarterly': 'Q1 FY25'},
             'note': 'Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 '
                     'results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec '
-                    '2026); no line split for those years, only totals. EPS before the 1:1 bonus (Aug 2024) is halved, '
+                    '2026); no line split for those years, only totals. Other income (r27) is on the model\'s basis: total '
+                    'income less the four revenue lines. EPS before the 1:1 bonus (Aug 2024) is halved, '
                     'marked derived.'}
 
 

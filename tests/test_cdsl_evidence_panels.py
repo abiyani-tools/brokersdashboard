@@ -193,3 +193,13 @@ def test_vendor_history_ties_to_the_filings_where_both_exist():
     for fy in ('FY 2023', 'FY 2024', 'FY 2025', 'FY 2026'):
         for v, fl in (('pat', 'pat'), ('pbt', 'pbt'), ('tax', 'tax'), ('employee', 'employee')):
             assert abs(ss[('cdsl_ss_%s_cr' % v, fy)] - filed[('cdsl_pl_%s_cr' % fl, 'FY', fy)]['value']) <= 1.0, (v, fy)
+
+
+def test_pl_history_other_income_is_on_the_model_basis():
+    # r27 = total income less the four revenue lines, as in the run (the AR's narrower "other income" is not used)
+    from src.live.cdsl_evidence_panels import pl_history
+    p = pl_history()
+    for rows in (p['annual'], p['quarterly']):
+        for per, c in rows['r27'].items():
+            assert abs(c['v'] - (rows['r30'][per]['v'] - rows['r31'][per]['v'])) < 1e-9, per
+    assert set(p['annual']['r27']) == {'FY23', 'FY24'}       # no split for the vendor years
