@@ -1,6 +1,6 @@
 {
  "broker": "CDSL",
- "engine_version": "506e9dd",
+ "engine_version": "fff82ef",
  "parity_pass": true,
  "parity_cells": 438,
  "parity_mismatches": 0,
@@ -17,7 +17,7 @@
  "valuation_note": "valuation.json is built from the NSE closes and published daily as one sb_cdsl_valuation row per as-of date; the model run itself carries no valuation rows",
  "counts": {
   "sb_cdsl_model_lines": 1379,
-  "sb_cdsl_evidence": 27,
+  "sb_cdsl_evidence": 29,
   "sb_cdsl_valuation": 0
  },
  "switches_named": [

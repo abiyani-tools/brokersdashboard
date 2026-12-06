@@ -1203,6 +1203,65 @@
  },
  {
   "panel": "aic",
+  "chart_key": "m1_index_choice",
+  "payload": {
+   "rows": [
+    {
+     "label": "Nifty 500, 12 months to prior quarter-end (used)",
+     "used": true,
+     "correlation": 0.804465707794,
+     "r2": 0.647165075016,
+     "n": 19,
+     "cells": "8a_Mkt_Data L32:L50 vs S32:S50"
+    },
+    {
+     "label": "Smallcap 100, 12 months to prior quarter-end",
+     "used": false,
+     "correlation": 0.875835551878,
+     "r2": 0.767087913933,
+     "n": 19,
+     "cells": "8a_Mkt_Data L32:L50 vs T32:T50"
+    },
+    {
+     "label": "Nifty 500, same quarter (no lag)",
+     "used": false,
+     "correlation": 0.117454642239,
+     "r2": 0.0137955929836,
+     "n": 19,
+     "cells": "8a_Mkt_Data L32:L50 vs O32:O50"
+    },
+    {
+     "label": "Nifty 500, prior quarter only",
+     "used": false,
+     "correlation": 0.297818517016,
+     "r2": 0.0886958690773,
+     "n": 19,
+     "cells": "8a_Mkt_Data L32:L50 vs U32:U50"
+    }
+   ],
+   "annual": [
+    {
+     "label": "Nifty 500, prior FY",
+     "correlation": 0.473983256537,
+     "cells": "8c_Mkt_FY!B19"
+    },
+    {
+     "label": "Smallcap 100, prior FY",
+     "correlation": 0.476198476396,
+     "cells": "8c_Mkt_FY!B20"
+    }
+   ],
+   "y_label": "Total holder growth QoQ (market-wide), Mar-2022 to Sep-2026",
+   "note": "Holders do not move with the market in the same quarter; they follow a sustained rally with a lag. The Smallcap 100 fits as well or better; the Nifty 500 is kept because it is the broad market and the index the house view is set on.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "8a_Mkt_Data rows 32-50 (L, S, T, O, U) from shareholder_db_master.xlsx and niftyindices.com closes",
+    "8c_Mkt_FY B19:B20 (cached)"
+   ]
+  }
+ },
+ {
+  "panel": "aic",
   "chart_key": "m1_organic_vs_new",
   "payload": {
    "rows": [
@@ -6130,6 +6189,1010 @@
     "data/extracted/cdsl_cost_evidence_facts.json (AR FY21-FY26, page in every fact)",
     "data/extracted/cdsl_pl_history.json (investor deck pages in every fact)",
     "docs/CDSL_DASHBOARD_SPEC.md section 3.5 and section 9"
+   ]
+  }
+ },
+ {
+  "panel": "pl",
+  "chart_key": "pl_history",
+  "payload": {
+   "annual": {
+    "r23": {
+     "FY23": {
+      "v": 183.22,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.263, Note 19 Revenue from operations, row 'Annual Issuer charges'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 254.6,
+      "src": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.280, Note 19, comparative column March 31, 2024",
+      "type": "annual_report"
+     }
+    },
+    "r24": {
+     "FY23": {
+      "v": 158.65,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.263, Note 19 Revenue from operations, row 'Transaction charges'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 221.58,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.268, Note 19 Revenue from operations, row 'Transaction charges'",
+      "type": "annual_report"
+     }
+    },
+    "r25": {
+     "FY23": {
+      "v": 49.76,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.263, Note 19 Revenue from operations, row 'IPO/Corporate Action charges'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 91.74,
+      "src": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.280, Note 19, comparative column March 31, 2024",
+      "type": "annual_report"
+     }
+    },
+    "r26": {
+     "FY23": {
+      "v": 91.81,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.268, Note 19 Revenue from operations, comparative column March 31, 2023",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 159.46,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.268, Note 19 Revenue from operations, row 'On line data charges'",
+      "type": "annual_report"
+     }
+    },
+    "r27": {
+     "FY23": {
+      "v": 137.5,
+      "type": "derived",
+      "src": "total income 620.94 less operating revenue 483.44 (the model's basis for this line) | CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Total Income'"
+     },
+     "FY24": {
+      "v": 179.92,
+      "type": "derived",
+      "src": "total income 907.30 less operating revenue 727.38 (the model's basis for this line) | CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Total Income'"
+     }
+    },
+    "r30": {
+     "FY19": {
+      "v": 245.2,
+      "type": "data_vendor",
+      "src": "revenue from operations 196 + other income 49.2 | StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026"
+     },
+     "FY20": {
+      "v": 284.1,
+      "type": "data_vendor",
+      "src": "revenue from operations 225 + other income 59.1 | StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026"
+     },
+     "FY21": {
+      "v": 400.9,
+      "type": "data_vendor",
+      "src": "revenue from operations 344 + other income 56.9 | StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026"
+     },
+     "FY22": {
+      "v": 604.2,
+      "type": "data_vendor",
+      "src": "revenue from operations 551 + other income 53.2 | StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026"
+     },
+     "FY23": {
+      "v": 620.94,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Total Income'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 907.3,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Total Income'",
+      "type": "annual_report"
+     }
+    },
+    "r31": {
+     "FY23": {
+      "v": 483.44,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "FY24": {
+      "v": 727.38,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     }
+    },
+    "r36": {
+     "FY19": {
+      "v": 34.2,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Employee Cost\", column FY19",
+      "type": "data_vendor"
+     },
+     "FY20": {
+      "v": 47.3,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Employee Cost\", column FY20",
+      "type": "data_vendor"
+     },
+     "FY21": {
+      "v": 41.3,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Employee Cost\", column FY21",
+      "type": "data_vendor"
+     },
+     "FY22": {
+      "v": 50.5,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Employee Cost\", column FY22",
+      "type": "data_vendor"
+     },
+     "FY23": {
+      "v": 80.85,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, comparative column March 31, 2023",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 96.43,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Employee benefits expenses'",
+      "type": "annual_report"
+     }
+    },
+    "r37": {
+     "FY23": {
+      "v": 38.4,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.265, Note 24 Other expenses, row 'Computer technology related expenses'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 63.32,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.269, Note 24 Other expenses, row 'Computer technology related expenses'",
+      "type": "annual_report"
+     }
+    },
+    "r38": {
+     "FY23": {
+      "v": 26.27,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.265, Note 24 Other expenses rows (lakh): Annual SEBI fees 404.98; IPF 1255.11; Incentive scheme for DP's 967.24",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 37.56,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.269, Note 24 Other expenses rows (lakh): Annual SEBI fees 540.62; IPF 1854.31; Incentive scheme for DP's 1361.23",
+      "type": "annual_report"
+     }
+    },
+    "r39": {
+     "FY23": {
+      "v": 105.7,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss total expenses (25135.74 lakh) less components above",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 152.9,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss total expenses (35020.92 lakh) less components above",
+      "type": "annual_report"
+     }
+    },
+    "r40": {
+     "FY23": {
+      "v": 251.36,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Total expenses'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 350.21,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Total expenses'",
+      "type": "annual_report"
+     }
+    },
+    "r45": {
+     "FY19": {
+      "v": 148,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PBT\", column FY19",
+      "type": "data_vendor"
+     },
+     "FY20": {
+      "v": 136,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PBT\", column FY20",
+      "type": "data_vendor"
+     },
+     "FY21": {
+      "v": 260,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PBT\", column FY21",
+      "type": "data_vendor"
+     },
+     "FY22": {
+      "v": 409,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PBT\", column FY22",
+      "type": "data_vendor"
+     },
+     "FY23": {
+      "v": 365.15,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Profit before tax (3+4)'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 556.01,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Profit before tax (3+4)'",
+      "type": "annual_report"
+     }
+    },
+    "r46": {
+     "FY19": {
+      "v": 33.4,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Tax\", column FY19",
+      "type": "data_vendor"
+     },
+     "FY20": {
+      "v": 29.7,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Tax\", column FY20",
+      "type": "data_vendor"
+     },
+     "FY21": {
+      "v": 58.3,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Tax\", column FY21",
+      "type": "data_vendor"
+     },
+     "FY22": {
+      "v": 96.7,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"Tax\", column FY22",
+      "type": "data_vendor"
+     },
+     "FY23": {
+      "v": 89.19,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Total tax expense'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 136.46,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Total tax expenses'",
+      "type": "annual_report"
+     }
+    },
+    "r47": {
+     "FY19": {
+      "v": 115,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PAT\", column FY19",
+      "type": "data_vendor"
+     },
+     "FY20": {
+      "v": 107,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PAT\", column FY20",
+      "type": "data_vendor"
+     },
+     "FY21": {
+      "v": 201,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PAT\", column FY21",
+      "type": "data_vendor"
+     },
+     "FY22": {
+      "v": 312,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"PAT\", column FY22",
+      "type": "data_vendor"
+     },
+     "FY23": {
+      "v": 275.96,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Net Profit after tax (5-6)'",
+      "type": "annual_report"
+     },
+     "FY24": {
+      "v": 419.55,
+      "src": "CDSL Annual Report FY24 (consolidated financial statements) (date n/e, CDSL_AR_FY24.pdf, sha256 691bb41afde6474a\u2026) p.240, Consolidated Statement of Profit and Loss, row 'Net Profit after tax (5-6)'",
+      "type": "annual_report"
+     }
+    },
+    "r50": {
+     "FY19": {
+      "v": 5.43,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"EPS (\u20b9)\", column FY19",
+      "type": "data_vendor"
+     },
+     "FY20": {
+      "v": 5.08,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"EPS (\u20b9)\", column FY20",
+      "type": "data_vendor"
+     },
+     "FY21": {
+      "v": 9.59,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"EPS (\u20b9)\", column FY21",
+      "type": "data_vendor"
+     },
+     "FY22": {
+      "v": 14.89,
+      "src": "StockScans connector (stockscans.in, company NSE:CDSL, key 20139), getFinancialStatements consolidated annual, retrieved 6 Dec 2026, row \"EPS (\u20b9)\", column FY22",
+      "type": "data_vendor"
+     },
+     "FY23": {
+      "v": 13.205,
+      "src": "reported EPS 26.41 (before the 1:1 bonus, 10.45 cr shares) / 2 = 13.21 on 20.9 cr shares | CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.231, Consolidated Statement of Profit and Loss, row 'Basic and Diluted EPS'",
+      "type": "derived"
+     },
+     "FY24": {
+      "v": 20.05,
+      "src": "CDSL Annual Report FY25 (consolidated financial statements) (date n/e, CDSL_AR_FY25.pdf, sha256 251f17d4992ab004\u2026) p.248, Consolidated Statement of Profit and Loss, comparative column March 31, 2024",
+      "type": "annual_report"
+     }
+    }
+   },
+   "quarterly": {
+    "r23": {
+     "Q1 FY23": {
+      "v": 45.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 46.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 46.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Income chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 47.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Income chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 63.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Income chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 63.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Income chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 64.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 65.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r24": {
+     "Q1 FY23": {
+      "v": 41.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 42.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 43.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Income chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 33.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Income chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 36.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Income chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 50.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Income chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 59.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 76.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r25": {
+     "Q1 FY23": {
+      "v": 14.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 12.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 17.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Income chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 7.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Income chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 10.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Income chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 26.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Income chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 31.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 26.0,
+      "src": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r26": {
+     "Q1 FY23": {
+      "v": 23.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 22.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 21.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 24.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 24.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 41.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 43.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 52.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r27": {
+     "Q1 FY23": {
+      "v": 23.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 48.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 34.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 33.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 41.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 50.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 39.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 48.0,
+      "src": "CDSL Investor Presentation Q3 FY2025 (deck) (date n/e, CDSL_Q3FY25_InvestorPPT_web.pdf, sha256 efdd01b81dd7b91c\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r30": {
+     "Q1 FY23": {
+      "v": 146.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Income chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 170.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Income chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 161.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Income chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 144.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Income chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 174.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Income chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 230.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Income chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 236.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Income chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 267.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Income chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r31": {
+     "Q1 FY23": {
+      "v": 123.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q2 FY23": {
+      "v": 122.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q3 FY23": {
+      "v": 127.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q4 FY23": {
+      "v": 111.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q1 FY24": {
+      "v": 133.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q2 FY24": {
+      "v": 180.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q3 FY24": {
+      "v": 197.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     },
+     "Q4 FY24": {
+      "v": 219.0,
+      "type": "derived",
+      "src": "AIC + transaction + IPO / CA + online data, as filed (rows above)"
+     }
+    },
+    "r36": {
+     "Q1 FY23": {
+      "v": 26.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 19.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 17.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 19.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 23.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 22.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 24.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 28.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r37": {
+     "Q1 FY23": {
+      "v": 9.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 9.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 10.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 11.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 12.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 15.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 16.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 20.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r38": {
+     "Q1 FY23": {
+      "v": 6.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 7.0,
+      "src": "CDSL Investor Presentation Q2 FY2023 (deck) (date n/e, CDSL_Q2FY23_InvestorPPT_web.pdf, sha256 e4410790d07df539\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 7.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 6.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 8.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 10.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 10.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 10.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r39": {
+     "Q1 FY23": {
+      "v": 28.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 27.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 27.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 26.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 33.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 38.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 41.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 41.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r40": {
+     "Q1 FY23": {
+      "v": 68.82,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2023 (2022-07-30, CDSL_Q1FY23_Results.pdf, sha256 82fd6135602a5dcb\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q2 FY23": {
+      "v": 60.84,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2023 (date n/e, CDSL_Q2FY23_Results.pdf, sha256 18a3871a01de6650\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q3 FY23": {
+      "v": 60.96,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2023 (date n/e, CDSL_Q3FY23_Results.pdf, sha256 f993ac1614778f90\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q4 FY23": {
+      "v": 60.74,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2023 (date n/e, CDSL_Q4FY23_Results.pdf, sha256 cd50070000a75a26\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q1 FY24": {
+      "v": 74.86,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2024 (date n/e, CDSL_Q1FY24_Results.pdf, sha256 a10b9acc458b2612\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q2 FY24": {
+      "v": 84.47,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2024 (date n/e, CDSL_Q2FY24_Results.pdf, sha256 7e429ebfccad3a83\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q3 FY24": {
+      "v": 89.95,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2024 (date n/e, CDSL_Q3FY24_Results.pdf, sha256 8edcabc8b250e900\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q4 FY24": {
+      "v": 100.93,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2024 (date n/e, CDSL_Q4FY24_Results.pdf, sha256 8931a09c90f43b3f\u2026) p.5, Total expenses row, current-quarter column; excludes tax (document unit: Rs lakh)",
+      "type": "results_filing"
+     }
+    },
+    "r45": {
+     "Q1 FY23": {
+      "v": 76.59,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2023 (2022-07-30, CDSL_Q1FY23_Results.pdf, sha256 82fd6135602a5dcb\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q2 FY23": {
+      "v": 107.37,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2023 (date n/e, CDSL_Q2FY23_Results.pdf, sha256 18a3871a01de6650\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q3 FY23": {
+      "v": 99.33,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2023 (date n/e, CDSL_Q3FY23_Results.pdf, sha256 f993ac1614778f90\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q4 FY23": {
+      "v": 81.86,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2023 (date n/e, CDSL_Q4FY23_Results.pdf, sha256 cd50070000a75a26\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q1 FY24": {
+      "v": 97.86,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2024 (date n/e, CDSL_Q1FY24_Results.pdf, sha256 a10b9acc458b2612\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q2 FY24": {
+      "v": 144.75,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2024 (date n/e, CDSL_Q2FY24_Results.pdf, sha256 7e429ebfccad3a83\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q3 FY24": {
+      "v": 145.0,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2024 (date n/e, CDSL_Q3FY24_Results.pdf, sha256 8edcabc8b250e900\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q4 FY24": {
+      "v": 168.4,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2024 (date n/e, CDSL_Q4FY24_Results.pdf, sha256 8931a09c90f43b3f\u2026) p.5, Profit before tax row (after share of associate), current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     }
+    },
+    "r46": {
+     "Q1 FY23": {
+      "v": 18.98,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2023 (2022-07-30, CDSL_Q1FY23_Results.pdf, sha256 82fd6135602a5dcb\u2026) p.5, Total tax expense row, current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q2 FY23": {
+      "v": 26.91,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2023 (date n/e, CDSL_Q2FY23_Results.pdf, sha256 18a3871a01de6650\u2026) p.5, Total tax expense row, current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q3 FY23": {
+      "v": 24.56,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2023 (date n/e, CDSL_Q3FY23_Results.pdf, sha256 f993ac1614778f90\u2026) p.5, Total tax expense row, current-quarter column (document unit: Rs lakh)",
+      "type": "results_filing"
+     },
+     "Q4 FY23": {
+      "v": 19.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Expenses chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 24.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 36.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Expenses chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 38.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 39.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Expenses chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r47": {
+     "Q1 FY23": {
+      "v": 58.0,
+      "src": "CDSL Investor Presentation Q1 FY2023 (deck) (date n/e, CDSL_Q1FY23_InvestorPPT.pdf, sha256 18fb35aa83fb3e87\u2026) p.20, Financial performance (Consolidated): Net Profit chart, Q1FY23 bar",
+      "type": "deck"
+     },
+     "Q2 FY23": {
+      "v": 81.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Net Profit chart, Q2FY23 bar",
+      "type": "deck"
+     },
+     "Q3 FY23": {
+      "v": 75.0,
+      "src": "CDSL Investor Presentation Q3 FY2023 (deck) (date n/e, CDSL_Q3FY23_InvestorPPT.pdf, sha256 e2f694fa7e36dead\u2026) p.20, Financial performance (Consolidated): Net Profit chart, Q3FY23 bar",
+      "type": "deck"
+     },
+     "Q4 FY23": {
+      "v": 63.0,
+      "src": "CDSL Investor Presentation Q4 FY2023 (deck) (date n/e, CDSL_Q4FY23_InvestorPPT.pdf, sha256 5110290b05326f98\u2026) p.20, Financial performance (Consolidated): Net Profit chart, Q4FY23 bar",
+      "type": "deck"
+     },
+     "Q1 FY24": {
+      "v": 74.0,
+      "src": "CDSL Investor Presentation Q1 FY2024 (deck) (2023-08-05, CDSL_Q1FY24_InvestorPPT.pdf, sha256 dec1d987b6f9a97f\u2026) p.16, Financial performance (Consolidated): Net Profit chart, Q1FY24 bar",
+      "type": "deck"
+     },
+     "Q2 FY24": {
+      "v": 109.0,
+      "src": "CDSL Investor Presentation Q2 FY2024 (deck) (date n/e, CDSL_Q2FY24_InvestorPPT.pdf, sha256 2d600cd05d03af79\u2026) p.16, Financial performance (Consolidated): Net Profit chart, Q2FY24 bar",
+      "type": "deck"
+     },
+     "Q3 FY24": {
+      "v": 107.0,
+      "src": "CDSL Investor Presentation Q3 FY2024 (deck) (date n/e, CDSL_Q3FY24_InvestorPPT.pdf, sha256 1202992bfdbd0c74\u2026) p.17, Financial performance (Consolidated): Net Profit chart, Q3FY24 bar",
+      "type": "deck"
+     },
+     "Q4 FY24": {
+      "v": 129.0,
+      "src": "CDSL Investor Presentation Q4 FY2024 (deck) (date n/e, CDSL_Q4FY24_InvestorPPT.pdf, sha256 6fbbba981d3f3871\u2026) p.17, Financial performance (Consolidated): Net Profit chart, Q4FY24 bar",
+      "type": "deck"
+     }
+    },
+    "r50": {
+     "Q1 FY23": {
+      "v": 2.765,
+      "src": "reported EPS 5.53 (before the 1:1 bonus, 10.45 cr shares) / 2 = 2.77 on 20.9 cr shares | CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2023 (2022-07-30, CDSL_Q1FY23_Results.pdf, sha256 82fd6135602a5dcb\u2026) p.5, Earnings per equity share row, current-quarter column (not annualised) (document unit: Rs lakh)",
+      "type": "derived"
+     },
+     "Q2 FY23": {
+      "v": 3.845,
+      "src": "reported EPS 7.69 (before the 1:1 bonus, 10.45 cr shares) / 2 = 3.85 on 20.9 cr shares | CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2023 (date n/e, CDSL_Q2FY23_Results.pdf, sha256 18a3871a01de6650\u2026) p.5, Earnings per equity share row, current-quarter column (not annualised) (document unit: Rs lakh)",
+      "type": "derived"
+     },
+     "Q3 FY23": {
+      "v": 3.57,
+      "src": "reported EPS 7.14 (before the 1:1 bonus, 10.45 cr shares) / 2 = 3.57 on 20.9 cr shares | CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2023 (date n/e, CDSL_Q3FY23_Results.pdf, sha256 f993ac1614778f90\u2026) p.5, Earnings per equity share row, current-quarter column (not annualised) (document unit: Rs lakh)",
+      "type": "derived"
+     },
+     "Q4 FY23": {
+      "v": 3.02,
+      "src": "reported EPS 6.04 (before the 1:1 bonus, 10.45 cr shares) / 2 = 3.02 on 20.9 cr shares | CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2023 (date n/e, CDSL_Q4FY23_Results.pdf, sha256 cd50070000a75a26\u2026) p.5, Earnings per equity share row, current-quarter column (not annualised) (document unit: Rs lakh)",
+      "type": "derived"
+     },
+     "Q1 FY24": {
+      "v": 3.52,
+      "src": "reported EPS 7.04 (before the 1:1 bonus, 10.45 cr shares) / 2 = 3.52 on 20.9 cr shares | CDSL Statement of consolidated financial results (Reg 33), quarter 1 FY2024 (date n/e, CDSL_Q1FY24_Results.pdf, sha256 a10b9acc458b2612\u2026) p.5, Earnings per equity share row, current-quarter column (not annualised) (document unit: Rs lakh)",
+      "type": "derived"
+     },
+     "Q2 FY24": {
+      "v": 5.21,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 2 FY2025 (date n/e, CDSL_Q2FY25_Results.pdf, sha256 46795fb882115772\u2026) p.10, Earnings per equity share row, Sep 30, 2023 column",
+      "type": "results_filing"
+     },
+     "Q3 FY24": {
+      "v": 5.14,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 3 FY2025 (date n/e, CDSL_Q3FY25_ResultsWeb.pdf, sha256 79a03de5a06e633d\u2026) p.8, Earnings per equity share row, Dec 31, 2023 column",
+      "type": "results_filing"
+     },
+     "Q4 FY24": {
+      "v": 6.18,
+      "src": "CDSL Statement of consolidated financial results (Reg 33), quarter 4 FY2025 (date n/e, CDSL_Q4FY25_ResultsWeb.pdf, sha256 cdfdafdb6d416bc5\u2026) p.4, Earnings per equity share row, Mar 31, 2024 column",
+      "type": "results_filing"
+     }
+    }
+   },
+   "run_starts": {
+    "annual": "FY25",
+    "quarterly": "Q1 FY25"
+   },
+   "note": "Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec 2026); no line split for those years, only totals. Other income (r27) is on the model's basis: total income less the four revenue lines. EPS before the 1:1 bonus (Aug 2024) is halved, marked derived.",
+   "source_refs": [
+    "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
+    "data/extracted/cdsl_pl_history.json (filing or deck page in every fact)",
+    "data/extracted/cdsl_pl_history_stockscans.json (StockScans connector, FY19-FY22)"
    ]
   }
  },
