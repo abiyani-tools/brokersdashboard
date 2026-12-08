@@ -174,6 +174,17 @@ def _m1_regression(inputs):
     return pts
 
 
+def _m1_history(inputs):
+    """All quarters of 8a rows 8-50 with both series (Dec-2016 on: the 12-month return needs four quarters before it), for the
+    10-year chart of holder growth vs the lagged Nifty 500 return (AB, 8 Dec 2026). in_regression marks the quarters the fit
+    uses (from 9a's first regression date)."""
+    series = aic_m1.mkt_series(inputs)
+    L, _, _, S = aic_m1._derived(series)
+    gate = inputs['typed_in_formula']['holder_regression_first_date']
+    return [{'date': rec['date'], 'holder_growth_qoq': L[i], 'nifty500_12m_to_prior_qe': S[i], 'in_regression': rec['date'] >= gate}
+            for i, rec in enumerate(series) if 8 <= rec['row'] <= 50 and L[i] is not None and S[i] is not None]
+
+
 def _m2_backtest_rows(bt):
     return [dict(rule=rule, bill_fy=fy, **{k: v for k, v in rec.items()}) for (rule, fy), rec in sorted(bt.items(),
             key=lambda kv: (kv[0][0], kv[0][1]))]
@@ -201,7 +212,7 @@ def evidence_rows(inputs, model, fx):
         '9_PL_Model!A71 (quotes -1.8% and -0.5%)', '6_Method2 rows 13, 18-21')
     pts = _m1_regression(inputs)
     add('aic', 'm1_regression', {
-        'points': pts, 'a': L['a'], 'b': L['b'], 'r2': L['r2'], 'n': L['n_regression_points'],
+        'points': pts, 'history': _m1_history(inputs), 'a': L['a'], 'b': L['b'], 'r2': L['r2'], 'n': L['n_regression_points'],
         'x_label': 'Nifty 500 return over the 4 quarters to the prior quarter-end',
         'y_label': 'Holder growth, quarter on quarter (market-wide, quarter-end holders)'},
         '9a_PL_Drivers B7:B9', '8a_Mkt_Data rows 8-50 (AP, AQ)', '4_Market_Folios G (shareholder_db_master.xlsx, cleaned)',
