@@ -35,7 +35,8 @@ SCENARIOS = ('bear', 'base', 'bull')
 METHODS = ('regression', 'ratio', 'adr')
 LABELS = {
     'regression': 'Regression', 'ratio': 'Ratio analysis', 'adr': 'ADR (PAT model)', 'net': 'Net value (weighted)',
-    'upside': 'Upside vs close', 'weight': 'Weight', 'adr_now': 'Current ADR (quarter to date)',
+    'upside': 'Upside vs close', 'weight': 'Weight', 'adr_now': 'Current ADR (the valuation basis)',
+    'adr_qtd': 'Current ADR (quarter to date)', 'adr_basis_dma': 'ADR basis: 45-DMA (1) or quarter to date (0)',
     'slope': 'Slope', 'intercept': 'Intercept', 'r2': 'R²', 'fit_days': 'Days in the fit', 'fit_from': 'Fit from',
     'ratio_mean': 'Price ÷ 45-day ADR: mean', 'ratio_sd': 'Price ÷ 45-day ADR: SD', 'close': 'Share price (close)',
     'band': 'Regression bear / bull band', 'pe_mean': 'P/E mean', 'pe_sd': 'P/E SD', 'pe_current': 'P/E current',
@@ -337,7 +338,16 @@ def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=Non
     if len(adr) < dma_days + 30:
         raise ValuationInputMissing(f'{broker}: {len(adr)} ADR days from {start}')
     rows = build_daily(adr, prices, dma_days)
-    adr_now, q, qdays = current_adr(adr)
+    adr_qtd, q, qdays = current_adr(adr)
+    # the ADR the regression and ratio value (AB, 8 Dec 2026, saved on the dashboard as val_adr_basis): the quarter's
+    # average so far (the workbook's SUMMARY!C11, the default) or the latest 45-day ADR
+    basis = str(A('val_adr_basis', 'qtd'))
+    if basis not in ('qtd', 'dma'):
+        raise ValuationInputMissing(f'{broker}: val_adr_basis {basis!r} is not qtd or dma')
+    last_dma = next((r for r in reversed(rows) if r['dma'] is not None), None)
+    if basis == 'dma' and last_dma is None:
+        raise ValuationInputMissing(f'{broker}: no 45-day ADR for the dma basis')
+    adr_now = last_dma['dma'] if basis == 'dma' else adr_qtd
     if set(pat_targets) != set(SCENARIOS):
         raise ValuationInputMissing(f'{broker}: PAT model targets missing ({sorted(pat_targets)})')
     px = sorted((p for p in prices if p.get('close') is not None), key=lambda p: p['trade_date'])[-1]
@@ -378,7 +388,8 @@ def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=Non
                 if b:
                     bands[key] = b
             pe = dict(series=series, windows=bands)
-    return dict(broker=broker, as_of=as_of, adr_now=adr_now, adr_quarter=q, adr_quarter_days=qdays, band=band,
+    return dict(broker=broker, as_of=as_of, adr_now=adr_now, adr_qtd=adr_qtd, adr_basis=basis,
+                dma_date=last_dma['date'] if last_dma else None, adr_quarter=q, adr_quarter_days=qdays, band=band,
                 weights=w, close=close, windows=windows, rows=rows, pe=pe, start=start, dma_days=dma_days,
                 # the workbook window, flat, for the report and callers that want one answer
                 regression=base['regression'], ratio=base['ratio'], values=base['values'], net=base['net'],
@@ -399,8 +410,13 @@ def lines(model, run_id):
                         label=label or LABELS.get(line, line), value=float(value), unit=unit, rule=rule, sort_order=order))
     a = model['adr_now']
     add('common', 'close', model['close']['price'], 'Rs', rule=f"close on {model['close']['date']} (sb_share_prices)")
+    qtd_rule = f"mean daily ADR (broking + MTF) over {model['adr_quarter_days']} days of {model['adr_quarter']}"
+    dma = model.get('adr_basis') == 'dma'
     add('common', 'adr_now', a, 'Rs Cr / day',
-        rule=f"mean daily ADR (broking + MTF) over {model['adr_quarter_days']} days of {model['adr_quarter']}")
+        rule=f"{model['dma_days']}-day average of daily ADR (broking + MTF) on {model['dma_date']} (val_adr_basis dma)"
+        if dma else qtd_rule)
+    add('common', 'adr_qtd', model.get('adr_qtd', a), 'Rs Cr / day', rule=qtd_rule)
+    add('common', 'adr_basis_dma', 1 if dma else 0, 'flag', rule='val_adr_basis' if dma else 'val_adr_basis qtd (the default)')
     add('common', 'band', model['band'], 'fraction', rule='bear / bull move slope × ADR by this')
     for m in METHODS:
         add('weights', 'weight', model['weights'][m], 'fraction', period_key=m, label=f"Weight: {LABELS[m]}")
