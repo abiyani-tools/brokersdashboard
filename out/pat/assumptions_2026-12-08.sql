@@ -1,4 +1,4 @@
--- Discount FY27 → today: 10% -> 5% for both brokers (AB, 8 Dec 2026). DRAFT until AB says apply.
+-- Discount FY27 → today: 10% -> 5% for both brokers (AB, 8 Dec 2026). APPLIED 8 Dec 2026 (AB: "Apply and push").
 -- Target: everjfpbnlbcpuarnhob, sb_assumptions (2 rows). No sb_input_defaults row overrides this key (checked 8 Dec 2026).
 -- Effect: the engine's next daily run publishes the FY28 (and, once brokersdashboard FY29-valuation merges, FY29)
 -- target price today at ÷ 1.05 instead of ÷ 1.10 (every target × 1.10 / 1.05 = +4.76%), and the Valuation Model's ADR leg with it.
