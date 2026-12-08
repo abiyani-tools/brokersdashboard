@@ -193,5 +193,36 @@ class TestPatKit(unittest.TestCase):
             self.check_same(K.recompute(kit, g, d['pe'], d['disc'], d['today']), rebuilt, (b, 'calendar', g))
 
 
+    def test_fy29_follows_fy28(self):
+        """AB, 8 Dec 2026: FY29 continues the ADR growth path four more quarters (days from the NSE calendar, to March
+        2029) and takes every other line from FY28 by FY28's own rule and growth rates; the kit recomputes it from the
+        published rows, and a run published before FY29 (no k_fy29_days) still reproduces without it."""
+        cal = json.load(open(ROOT / 'seed/nse_holidays.json'))
+        A = lambda b, k: P.Assume(self.assume, b)(k)
+        for b in self.facts:
+            m = self.build(b, holidays=cal)
+            f28, f29 = m['fy28'], m['fy29']
+            self.assertEqual(f29['trading_days'], 243, b)
+            st = [m['kit']['buildup'][f'Q{k} FY 2029']['step'] for k in (1, 2, 3, 4)]
+            self.assertEqual(st, [m['kit']['buildup']['Q4 FY 2028']['step'] + k for k in (1, 2, 3, 4)], b)
+            self.assertAlmostEqual(f29['broking'], m['kit']['adr_broking0'] * sum((1 + m['kit']['g']) ** k for k in st) / 4 * 243,
+                                   delta=TOL, msg=b)
+            self.assertAlmostEqual(f29['adr_consol'], sum(m['kit']['buildup'][f'Q{k} FY 2029']['adr_consol'] for k in (1, 2, 3, 4)) / 4,
+                                   delta=TOL, msg=b)
+            self.assertAlmostEqual(f29['employee'], f28['employee'] * (1 + A(b, 'pat_employee_growth_fy28')), delta=TOL, msg=b)
+            self.assertAlmostEqual(f29['other'], f28['other'], delta=TOL, msg=b)
+            tr = 'treasury' if b == 'ANGELONE' else 'float'
+            self.assertAlmostEqual(f29[tr], f28[tr] * (1 + A(b, 'pat_treasury_growth_fy28')), delta=TOL, msg=b)
+            self.assertAlmostEqual(f29['op_revenue'], f29['adr_consol'] * 243, delta=TOL, msg=b)
+            if b == 'GROWW':
+                self.assertGreaterEqual(f29['finance'], 4 * 4.71 - TOL)
+            rows = P.rows(m, 'run-x')
+            self.assertFalse([r for r in rows if r['period_key'] == 'FY 2029' and r['scenario']], 'FY29 has no valuation')
+            kit = K.kit_from_rows(rows)
+            d = kit['defaults']
+            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, (b, 'FY29'))
+            old = [r for r in rows if 'FY 2029' not in r['period_key'] and r['line'] != 'k_fy29_days']
+            self.check_same(K.recompute(K.kit_from_rows(old), d['g'], d['pe'], d['disc'], d['today']), old, (b, 'pre-FY29 run'))
+
 if __name__ == '__main__':
     unittest.main()

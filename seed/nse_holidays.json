@@ -1,11 +1,12 @@
 {
- "_about": "NSE equity trading holidays used by the PAT model to count each quarter's trading days (weekdays − weekday holidays). 'declared' = NSE's published list; 'estimated' = AB's best-guess rule (25 Nov 2026): the occasions NSE closed for in calendar 2026, at their 2027 / 2028 dates. Replace the estimated rows with NSE's circular when it is published (2027: expected December 2026). Weekend rows are listed for completeness; they remove no trading day. Special sessions (Budget day, Muhurat) are not projected.",
- "covers_to": "2028-03-31",
+ "_about": "NSE equity trading holidays used by the PAT model to count each quarter's trading days (weekdays − weekday holidays). 'declared' = NSE's published list; 'estimated' = AB's best-guess rule (25 Nov 2026): the occasions NSE closed for in calendar 2026, at their 2027 / 2028 / 2029 dates (to March 2029, for FY29). Replace the estimated rows with NSE's circular when it is published (2027: expected December 2026). Weekend rows are listed for completeness; they remove no trading day. Special sessions (Budget day, Muhurat) are not projected.",
+ "covers_to": "2029-03-31",
  "sources": {
   "nse_2026": "NSE Trading Holidays 2026 - Equities, nseindia.com/resources/exchange-communication-holidays (read 25 Nov 2026); matches the engine's NSE session days Apr-Nov 2026",
   "mh_2027": "Maharashtra public holidays Oct 2026 - Sep 2027, qppstudio.net/public-holidays/india-maharashtra.htm (read 25 Nov 2026); its Oct-Dec 2026 dates equal NSE's declared ones",
   "dopt_2027": "DoPT O.M. dated 16.07.2026, list of holidays 2027 for Central Government offices (summaries at staffnews.in / govtstaff.com, read 25 Nov 2026)",
-  "almanac_2028": "timeanddate.com / calendarific.com India 2028 holidays (read 25 Nov 2026)"
+  "almanac_2028": "timeanddate.com / calendarific.com India 2028 holidays (read 25 Nov 2026)",
+  "almanac_2028_29": "Drik Panchang Indian / Hindu calendars 2028 and 2029 (drikpanchang.com) and calendardate.com in_year2028_holidays / in_year2029_holidays, cross-checked with publicholidays.in (Bakri Id, Muharram, Holi) (read 8 Dec 2026); added for the FY29 projection (AB, 8 Dec 2026)"
  },
  "holidays": [
   {"date": "2026-01-15", "name": "Municipal Corporation Election - Maharashtra", "status": "declared", "source": "nse_2026", "note": "one-off; not carried to 2027"},
@@ -28,7 +29,6 @@
   {"date": "2026-11-10", "name": "Diwali-Balipratipada", "status": "declared", "source": "nse_2026"},
   {"date": "2026-11-24", "name": "Prakash Gurpurb Sri Guru Nanak Dev", "status": "declared", "source": "nse_2026"},
   {"date": "2026-12-25", "name": "Christmas", "status": "declared", "source": "nse_2026"},
-
   {"date": "2027-01-26", "name": "Republic Day", "status": "estimated", "source": "mh_2027"},
   {"date": "2027-03-06", "name": "Mahashivratri", "status": "estimated", "source": "mh_2027", "note": "Saturday"},
   {"date": "2027-03-10", "name": "Id-Ul-Fitr (Ramadan Eid)", "status": "estimated", "source": "mh_2027", "note": "moon-dependent; 9-11 Mar are all weekdays"},
@@ -48,10 +48,28 @@
   {"date": "2027-10-30", "name": "Diwali-Balipratipada", "status": "estimated", "source": "dopt_2027", "note": "Saturday, the day after Laxmi Pujan; one unofficial list has 1 Nov (Monday)"},
   {"date": "2027-11-14", "name": "Prakash Gurpurb Sri Guru Nanak Dev", "status": "estimated", "source": "dopt_2027", "note": "Sunday"},
   {"date": "2027-12-25", "name": "Christmas", "status": "estimated", "source": "dopt_2027", "note": "Saturday"},
-
   {"date": "2028-01-26", "name": "Republic Day", "status": "estimated", "source": "almanac_2028"},
   {"date": "2028-02-23", "name": "Mahashivratri", "status": "estimated", "source": "almanac_2028"},
   {"date": "2028-02-27", "name": "Id-Ul-Fitr (Ramadan Eid)", "status": "estimated", "source": "almanac_2028", "note": "Sunday; moon-dependent (26 or 28 Feb in some calendars; 28 Feb is a Monday)"},
-  {"date": "2028-03-11", "name": "Holi", "status": "estimated", "source": "almanac_2028", "note": "Saturday"}
+  {"date": "2028-03-11", "name": "Holi", "status": "estimated", "source": "almanac_2028", "note": "Saturday"},
+  {"date": "2028-04-03", "name": "Shri Ram Navami", "status": "estimated", "source": "almanac_2028_29", "note": "Drik Panchang (Smarta); ISKCON 4 Apr (Tuesday), a weekday either way"},
+  {"date": "2028-04-07", "name": "Shri Mahavir Jayanti", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-04-14", "name": "Good Friday; Dr. Baba Saheb Ambedkar Jayanti", "status": "estimated", "source": "almanac_2028_29", "note": "both on Friday 14 Apr: one trading day"},
+  {"date": "2028-05-01", "name": "Maharashtra Day", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-05-05", "name": "Bakri Id", "status": "estimated", "source": "almanac_2028_29", "note": "moon-dependent; one tentative listing has 6 May (Saturday)"},
+  {"date": "2028-06-03", "name": "Muharram", "status": "estimated", "source": "almanac_2028_29", "note": "Saturday; moon-dependent (some calendars 4 Jun, Sunday)"},
+  {"date": "2028-08-15", "name": "Independence Day", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-08-23", "name": "Ganesh Chaturthi", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-09-27", "name": "Dussehra", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-10-02", "name": "Mahatma Gandhi Jayanti", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-10-17", "name": "Diwali Laxmi Pujan", "status": "estimated", "source": "almanac_2028_29", "note": "Muhurat session expected, counted as a holiday"},
+  {"date": "2028-10-18", "name": "Diwali-Balipratipada", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2028-11-02", "name": "Prakash Gurpurb Sri Guru Nanak Dev", "status": "estimated", "source": "almanac_2028_29", "note": "calendardate.com has 1 Nov (Wednesday), a weekday either way"},
+  {"date": "2028-12-25", "name": "Christmas", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2029-01-26", "name": "Republic Day", "status": "estimated", "source": "almanac_2028_29"},
+  {"date": "2029-02-11", "name": "Mahashivratri", "status": "estimated", "source": "almanac_2028_29", "note": "Sunday"},
+  {"date": "2029-02-15", "name": "Id-Ul-Fitr (Ramadan Eid)", "status": "estimated", "source": "almanac_2028_29", "note": "moon-dependent; could be 14 Feb (Wednesday), a weekday either way"},
+  {"date": "2029-03-01", "name": "Holi", "status": "estimated", "source": "almanac_2028_29", "note": "Dhulandi; Holika Dahan 28 Feb"},
+  {"date": "2029-03-30", "name": "Good Friday", "status": "estimated", "source": "almanac_2028_29", "note": "Shri Ram Navami (23 Apr) and Mahavir Jayanti (26 Apr) fall in April 2029, after FY29"}
  ]
 }

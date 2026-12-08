@@ -1,4 +1,4 @@
-"""PAT model for Angel One and Groww (PLAN 5.7): quarterly P&L build → FY27E, FY28E → EPS → valuation.
+"""PAT model for Angel One and Groww (PLAN 5.7): quarterly P&L build → FY27E, FY28E, FY29E → EPS → valuation.
 
 Built on the workbook's `PAT predictor Q2FY27` (quarterly cost and revenue rules) and the `Angel One - ADR
 model (A+B)` / `Groww - ADR Model` sheets (FY28 ADR growth, P/E bands, discounting), with the fixes AB
@@ -15,6 +15,9 @@ approved on 5 Nov 2026 (docs/PAT_Model.md):
   - Groww's other income is its own filed figure
   - broking and MTF ADR grow at their own QoQ rates (AB, 13 Nov 2026): pat_adr_qoq_growth for broking (and cash),
     pat_mtf_qoq_growth for MTF; without a pat_mtf_qoq_growth row MTF grows at the broking rate
+  - FY29 (AB, 8 Dec 2026) continues the ADR growth path four more quarters and takes every other line from FY28
+    by FY28's own rule and growth rates (Groww's finance: FY28's cost plus new borrowing, not below 4 × the floor);
+    it is a P&L column only: the predictor and the valuation stay on FY28
 Every number is in Rs Cr (per-share figures in Rs). Each output line carries its rule in words.
 
 Inputs (all plain data, no I/O here):
@@ -57,7 +60,7 @@ LABELS = {
     'in_qoq_growth': 'QoQ broking ADR growth', 'in_mtf_qoq_growth': 'QoQ MTF ADR growth', 'in_pe': 'P/E', 'in_discount_fwd': 'Discount FY28 → FY27',
     'in_discount_today': 'Discount FY27 → today',
     'k_step': 'Quarters after the current one', 'k_tax': 'Tax rate', 'k_retention': 'Retained share of PAT',
-    'k_funding_rate': 'Funding rate', 'k_mtf_yield': 'MTF yield', 'k_fy28_days': 'FY28 trading days',
+    'k_funding_rate': 'Funding rate', 'k_mtf_yield': 'MTF yield', 'k_fy28_days': 'FY28 trading days', 'k_fy29_days': 'FY29 trading days',
     'k_dist_growth_fy28': 'FY28 distribution / lending growth', 'k_treasury_growth_fy28': 'FY28 treasury / float growth',
     'k_adr_broking0': 'Start broking ADR', 'k_adr_mtf0': 'Start MTF ADR', 'k_adr_cash0': 'Start cash broking ADR',
     'k_dep_share_of_cash': 'Depository share of cash broking', 'k_fee_ratio': 'Fees & commission ÷ broking',
@@ -430,74 +433,98 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
     fy27['mtf_book'] = sum(Q[q]['mtf_book'] for q in FY27_Q) / 4
     fy27['regime'] = 'projected' if proj_q else 'actual'
 
-    # FY28: the four quarters continue the quarterly ADR growth path (days split equally); every cost linked as in FY27
-    if cal:   # FY28 days = the sum of its quarters' NSE trading days (the FY28 ADR stays the equal-weighted average)
-        q28 = [(q, cal.days(q_end(q_prev(q)), q_end(q))) for q in ('Q1 FY 2028', 'Q2 FY 2028', 'Q3 FY 2028', 'Q4 FY 2028')]
-        d28 = sum(n for _, (n, _) in q28)
-        d28_rule = ('NSE trading days ' + ' + '.join(f'{q[:2]} {n}' for q, (n, _) in q28) + f' = {d28}; '
-                    + '; '.join(f'{q[:2]} {Calendar.why(off)}' for q, (_, off) in q28 if off))
-    else:
-        d28 = A('pat_fy28_trading_days')
-        d28_rule = f'{d28} (pat_fy28_trading_days)'
-    fy28_q = ('Q1 FY 2028', 'Q2 FY 2028', 'Q3 FY 2028', 'Q4 FY 2028')
-    k28 = [step(q) if first_proj else 0 for q in fy28_q]
-    path = sum((1 + g_q) ** k for k in k28) / 4                     # average growth factor over FY28 (broking)
-    path_m = sum((1 + g_m) ** k for k in k28) / 4                   # the same for MTF
-    b28, m28 = adr_b * path, adr_m * path_m
-    F = {'trading_days': d28, 'adr_broking': b28, 'adr_mtf': m28, 'broking': b28 * d28, 'mtf': m28 * d28}
-    expo = f'(1 + {g_q:.1%})^{k28[0]}..^{k28[-1]}'
-    expo_m = f'(1 + {g_m:.1%})^{k28[0]}..^{k28[-1]}'
-    rules[('FY 2028', 'broking')] = (f'{start} broking {adr_b:.3f} × average of {expo} = {b28:.3f} a day × {d28} days')
-    rules[('FY 2028', 'mtf')] = (f'{start} MTF {adr_m:.3f} × average of {expo_m} = {m28:.3f} a day × {d28} days')
-    rules[('FY 2028', 'adr_broking')] = rules[('FY 2028', 'broking')]
-    rules[('FY 2028', 'adr_mtf')] = rules[('FY 2028', 'mtf')]
+    # FY28 and FY29 (AB, 8 Dec 2026: FY29 on FY28's rules): the four quarters continue the quarterly ADR growth path
+    # (days split equally); each line follows the year before by the same rule and growth rates as FY28 from FY27
+    def year_days(fy, fallback_key):
+        """(trading days, rule) of a projected year: the sum of its quarters' NSE trading days (the year's ADR stays
+        the equal-weighted average); without the calendar, the assumption."""
+        if cal:
+            qs = [(q, cal.days(q_end(q_prev(q)), q_end(q))) for q in (f'Q{k} FY {fy}' for k in (1, 2, 3, 4))]
+            n = sum(x for _, (x, _) in qs)
+            return n, ('NSE trading days ' + ' + '.join(f'{q[:2]} {x}' for q, (x, _) in qs) + f' = {n}; '
+                       + '; '.join(f'{q[:2]} {Calendar.why(off)}' for q, (_, off) in qs if off))
+        n = A(fallback_key)
+        return n, f'{n} ({fallback_key})'
+
     gd, gt = A('pat_dist_growth_fy28'), A('pat_treasury_growth_fy28')
-    if broker == 'ANGELONE':
-        F['depository'] = fy27['depository'] * F['broking'] / fy27['broking']
-        rules[('FY 2028', 'depository')] = 'FY27 × broking growth'
-        F['distribution'] = fy27['distribution'] * (1 + gd)
-        rules[('FY 2028', 'distribution')] = f'FY27 × (1 + {gd:.0%})'
-        F['treasury'] = fy27['treasury'] * (1 + gt)
-        rules[('FY 2028', 'treasury')] = f'FY27 × (1 + {gt:.0%})'
-    else:
-        for k in ('lending', 'other_operating'):
-            F[k] = fy27[k] * (1 + gd)
-            rules[('FY 2028', k)] = f'FY27 × (1 + {gd:.0%})'
-        F['float'] = fy27['float'] * (1 + gt)
-        rules[('FY 2028', 'float')] = f'FY27 × (1 + {gt:.0%})'
-    F['other'] = fy27['other']
-    rules[('FY 2028', 'other')] = 'FY27'
-    F['total_income'] = sum(F[k] for k in REVENUE_LINES[broker])
-    F['mtf_book'] = F['mtf'] / y
-    extra = new_borrowing(F['mtf_book'], fy27['mtf_book'], ret * fy27['pat'])
-    if fin_base is not None:   # Groww: the Q4 FY27 run-rate × 4, plus new borrowing, not below 4 × the filed floor
+
+    def next_year(fy, P_, days, fin_run, fin_txt):
+        """FY `fy` from the full year before it (P_): ADR on the growth path × days; the other lines as FY28 from FY27.
+        fin_run / fin_txt: the previous year's finance cost run-rate the new borrowing adds to, and its words."""
+        pk, ps = f'FY {fy}', f'FY{(fy - 1) % 100}'
+        d, d_rule = days
+        qs = [f'Q{k} FY {fy}' for k in (1, 2, 3, 4)]
+        ks = [step(q) if first_proj else 0 for q in qs]
+        path = sum((1 + g_q) ** k for k in ks) / 4                     # average growth factor over the year (broking)
+        path_m = sum((1 + g_m) ** k for k in ks) / 4                   # the same for MTF
+        bY, mY = adr_b * path, adr_m * path_m
+        F = {'trading_days': d, 'adr_broking': bY, 'adr_mtf': mY, 'broking': bY * d, 'mtf': mY * d}
+        ex = f'(1 + {g_q:.1%})^{ks[0]}..^{ks[-1]}'
+        ex_m = f'(1 + {g_m:.1%})^{ks[0]}..^{ks[-1]}'
+        rules[(pk, 'broking')] = f'{start} broking {adr_b:.3f} × average of {ex} = {bY:.3f} a day × {d} days'
+        rules[(pk, 'mtf')] = f'{start} MTF {adr_m:.3f} × average of {ex_m} = {mY:.3f} a day × {d} days'
+        rules[(pk, 'adr_broking')] = rules[(pk, 'broking')]
+        rules[(pk, 'adr_mtf')] = rules[(pk, 'mtf')]
+        rules[(pk, 'trading_days')] = d_rule
+        if broker == 'ANGELONE':
+            F['depository'] = P_['depository'] * F['broking'] / P_['broking']
+            rules[(pk, 'depository')] = f'{ps} × broking growth'
+            F['distribution'] = P_['distribution'] * (1 + gd)
+            rules[(pk, 'distribution')] = f'{ps} × (1 + {gd:.0%})'
+            F['treasury'] = P_['treasury'] * (1 + gt)
+            rules[(pk, 'treasury')] = f'{ps} × (1 + {gt:.0%})'
+        else:
+            for k in ('lending', 'other_operating'):
+                F[k] = P_[k] * (1 + gd)
+                rules[(pk, k)] = f'{ps} × (1 + {gd:.0%})'
+            F['float'] = P_['float'] * (1 + gt)
+            rules[(pk, 'float')] = f'{ps} × (1 + {gt:.0%})'
+        F['other'] = P_['other']
+        rules[(pk, 'other')] = ps
+        F['total_income'] = sum(F[k] for k in REVENUE_LINES[broker])
+        F['mtf_book'] = F['mtf'] / y
+        extra = new_borrowing(F['mtf_book'], P_['mtf_book'], ret * P_['pat'])
+        why = (f'{fin_txt} + {rate:.1%} × new borrowing {extra:,.0f} (book {F["mtf_book"]:,.0f} − {P_["mtf_book"]:,.0f}, '
+               f'less {ret:.0%} of {ps} PAT {P_["pat"]:.1f}')
+        if fin_base is not None:   # Groww: the previous year's run-rate plus new borrowing, not below 4 × the filed floor
+            F['finance'] = max(fin_run + rate * extra, 4 * fin_base)
+            rules[(pk, 'finance')] = why + f'), not below 4 × {fin_base_q.replace(" FY 20", " FY")} filed {fin_base:.2f}'
+        else:
+            F['finance'] = max(fin_run + rate * extra, 0.0)
+            rules[(pk, 'finance')] = why + ', not below 0)'
+        if broker == 'ANGELONE':
+            F['fees_commission'] = fee_ratio * F['broking']
+            rules[(pk, 'fees_commission')] = f'{fee_ratio:.2%} of broking'
+            for k, g in (('employee', 'pat_employee_growth_fy28'), ('depreciation', 'pat_depreciation_growth_fy28'),
+                         ('other_expenses', 'pat_other_exp_growth_fy28'), ('impairment', 'pat_impairment_growth')):
+                F[k] = P_[k] * (1 + A(g))
+                rules[(pk, k)] = f'{ps} × (1 + {A(g):.0%})'
+        else:
+            for k, g in (('employee', 'pat_employee_growth_fy28'), ('depreciation', 'pat_depreciation_growth_fy28')):
+                F[k] = P_[k] * (1 + A(g))
+                rules[(pk, k)] = f'{ps} × (1 + {A(g):.0%})'
+            F['other_expenses'] = oexp_ratio * F['broking']
+            rules[(pk, 'other_expenses')] = f'{oexp_ratio:.2%} of broking'
+        F['total_costs'] = sum(F[k] for k in COST_LINES[broker])
+        F['pbt'] = F['total_income'] - F['total_costs']
+        F['tax'] = tax * F['pbt']
+        F['pat'] = F['pbt'] - F['tax']
+        F['regime'] = 'projected'
+        F['adr_consol'] = bY + mY
+        rules[(pk, 'adr_consol')] = (f'FY{fy % 100} broking {bY:.3f} ({ex}) + '
+                                     f'MTF {mY:.3f} ({ex_m}) = {F["adr_consol"]:.3f} a day')
+        return F
+
+    d28, d28_rule = year_days(2028, 'pat_fy28_trading_days')
+    if fin_base is not None:   # Groww FY28: the Q4 FY27 run-rate × 4
         q4f = Q[FY27_Q[-1]]['finance']
-        F['finance'] = max(4 * q4f + rate * extra, 4 * fin_base)
-        rules[('FY 2028', 'finance')] = (f'4 × Q4 FY27 {q4f:.2f} + {rate:.1%} × new borrowing {extra:,.0f} (book {F["mtf_book"]:,.0f} '
-                                         f'− {fy27["mtf_book"]:,.0f}, less {ret:.0%} of FY27 PAT {fy27["pat"]:.1f}), not below '
-                                         f'4 × {fin_base_q.replace(" FY 20", " FY")} filed {fin_base:.2f}')
+        F = next_year(2028, fy27, (d28, d28_rule), 4 * q4f, f'4 × Q4 FY27 {q4f:.2f}')
     else:
-        F['finance'] = max(fy27['finance'] + rate * extra, 0.0)
-        rules[('FY 2028', 'finance')] = (f'FY27 {fy27["finance"]:.1f} + {rate:.1%} × new borrowing {extra:,.0f} (book {F["mtf_book"]:,.0f} '
-                                         f'− {fy27["mtf_book"]:,.0f}, less {ret:.0%} of FY27 PAT {fy27["pat"]:.1f}, not below 0)')
-    if broker == 'ANGELONE':
-        F['fees_commission'] = fee_ratio * F['broking']
-        rules[('FY 2028', 'fees_commission')] = f'{fee_ratio:.2%} of broking'
-        for k, g in (('employee', 'pat_employee_growth_fy28'), ('depreciation', 'pat_depreciation_growth_fy28'),
-                     ('other_expenses', 'pat_other_exp_growth_fy28'), ('impairment', 'pat_impairment_growth')):
-            F[k] = fy27[k] * (1 + A(g))
-            rules[('FY 2028', k)] = f'FY27 × (1 + {A(g):.0%})'
-    else:
-        for k, g in (('employee', 'pat_employee_growth_fy28'), ('depreciation', 'pat_depreciation_growth_fy28')):
-            F[k] = fy27[k] * (1 + A(g))
-            rules[('FY 2028', k)] = f'FY27 × (1 + {A(g):.0%})'
-        F['other_expenses'] = oexp_ratio * F['broking']
-        rules[('FY 2028', 'other_expenses')] = f'{oexp_ratio:.2%} of broking'
-    F['total_costs'] = sum(F[k] for k in COST_LINES[broker])
-    F['pbt'] = F['total_income'] - F['total_costs']
-    F['tax'] = tax * F['pbt']
-    F['pat'] = F['pbt'] - F['tax']
-    F['regime'] = 'projected'
+        F = next_year(2028, fy27, (d28, d28_rule), fy27['finance'], f'FY27 {fy27["finance"]:.1f}')
+    # FY29 days: the calendar's; without it (old vectors) FY28's assumption
+    d29 = year_days(2029, 'pat_fy28_trading_days')
+    F29 = next_year(2029, F, d29, F['finance'], f'FY28 {F["finance"]:.2f}' if fin_base is not None
+                    else f'FY28 {F["finance"]:.1f}')
     fy27.update(adr_broking=adr_b, adr_mtf=adr_m)
     rules[('FY 2027', 'adr_broking')] = f'start: {start_rule} (broking)'
     rules[('FY 2027', 'adr_mtf')] = f'start: {start_rule} (MTF gross)'
@@ -516,36 +543,32 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
     tr = TREASURY[broker]
     rest = ('depository + distribution + other' if broker == 'ANGELONE'
             else 'PL + LAS + other operating + other income')
-    for pk, L in (('FY 2026', fy26), ('FY 2027', fy27), ('FY 2028', F)):
+    for pk, L in (('FY 2026', fy26), ('FY 2027', fy27), ('FY 2028', F), ('FY 2029', F29)):
         L['op_revenue'] = L['broking'] + L['mtf']
         L['treasury_rev'] = L[tr]
         L['other_inc'] = L['total_income'] - L['op_revenue'] - L['treasury_rev']
         rules[(pk, 'op_revenue')] = 'broking + MTF' + (
-            f' = consolidated ADR {b28 + m28:.3f} × {d28} days' if pk == 'FY 2028' else '')
+            f' = consolidated ADR {L["adr_consol"]:.3f} × {L["trading_days"]} days' if pk in ('FY 2028', 'FY 2029') else '')
         rules[(pk, 'treasury_rev')] = LABELS[tr]
         rules[(pk, 'other_inc')] = f'total income − operating − treasury ({rest})'
 
-    # ADR build-up: consolidated ADR (broking + MTF gross) from the current quarter through Q4 FY28
+    # ADR build-up: consolidated ADR (broking + MTF gross) from the current quarter through Q4 FY29
     b_q = [cur]
-    while b_q[-1] != 'Q4 FY 2028' and int(b_q[-1][-4:]) <= 2028:
+    while b_q[-1] != 'Q4 FY 2029' and int(b_q[-1][-4:]) <= 2029:
         b_q.append(q_prev(b_q[-1], -1))
     buildup = {q: dict(step=step(q), adr_consol=adr_b * (1 + g_q) ** step(q) + adr_m * (1 + g_m) ** step(q))
-               for q in b_q if int(q[-4:]) <= 2028}
+               for q in b_q if int(q[-4:]) <= 2029}
     for q, v in buildup.items():
         s = v['step']
         rules[(q, 'adr_consol')] = (f'{start} broking {adr_b:.3f}' + (f' × (1 + {g_q:.1%})^{s}' if s else '')
                                     + f' + MTF {adr_m:.3f}' + (f' × (1 + {g_m:.1%})^{s}' if s else '')
                                     + f' = {v["adr_consol"]:.3f}')
-    F['adr_consol'] = b28 + m28
-    rules[('FY 2028', 'adr_consol')] = (f'FY28 broking {b28:.3f} ({expo}) + MTF {m28:.3f} ({expo_m}) '
-                                        f'= {F["adr_consol"]:.3f} a day')
-    rules[('FY 2028', 'trading_days')] = d28_rule
     a45 = adr.window('broking', 45) + adr.window('mtf', 45)
 
     # inputs of the page (defaults) and the constants of the recompute kit (src/engine/pat_kit.py)
     kit = dict(start_q=start_q, start_days=n0, start_rule=start_rule, adr_45dma=a45,
                adr_45dma_rule=f'mean of the last {min(45, len(adr.days))} engine days to {adr.as_of} (broking + MTF gross)',
-               g=g_q, g_mtf=g_m, g_mtf_own='pat_mtf_qoq_growth' in A.rows, tax=tax, retention=ret, funding_rate=rate, mtf_yield=y, fy28_days=d28, fy28_days_rule=d28_rule, dist_growth_fy28=gd,
+               g=g_q, g_mtf=g_m, g_mtf_own='pat_mtf_qoq_growth' in A.rows, tax=tax, retention=ret, funding_rate=rate, mtf_yield=y, fy28_days=d28, fy28_days_rule=d28_rule, fy29_days=d29[0], fy29_days_rule=d29[1], dist_growth_fy28=gd,
                treasury_growth_fy28=gt, adr_broking0=adr_b, adr_mtf0=adr_m, adr_cash0=adr_c,
                dep_share_of_cash=A('pat_dep_share_of_cash') if broker == 'ANGELONE' else None,
                fee_ratio=fee_ratio, oexp_ratio=oexp_ratio, finance_base=fin_base, finance_base_q=fin_base_q,
@@ -569,7 +592,8 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
             val[(period, s)] = dict(eps=eps, pe=x, price_fwd=price, price_disc=d1, target_today=tgt,
                                     upside=tgt / close['price'] - 1)
     kit.update(pe=pe, discount_fwd=disc, discount_today=today)
-    return dict(broker=broker, as_of=adr.as_of, quarters=Q, fy26=fy26, fy27=fy27, fy28=F, valuation=val, rules=rules,
+    F29['pat_margin'] = F29['pat'] / F29['total_income']      # FY29: P&L only, no valuation (the predictor is FY28's)
+    return dict(broker=broker, as_of=adr.as_of, quarters=Q, fy26=fy26, fy27=fy27, fy28=F, fy29=F29, valuation=val, rules=rules,
                 shares_cr=shares_cr, close=close, ratios=dict(fees_to_broking=fee_ratio, other_exp_to_broking=oexp_ratio,
                 last4=last4), skipped=skipped, assumptions={k: (A(k), A.ref(k)) for k in A.rows}, kit=kit)
 
@@ -594,8 +618,8 @@ def kit_rows(model, run_id):
         if q in K['buildup']:
             add(q, 'adr_consol', K['buildup'][q]['adr_consol'], 'Rs Cr / day', 'projected',
                 model['rules'][(q, 'adr_consol')], 800)
-    add('FY 2028', 'adr_consol', model['fy28']['adr_consol'], 'Rs Cr / day', 'projected',
-        model['rules'][('FY 2028', 'adr_consol')], 800)
+    for pk, fy in (('FY 2028', 'fy28'), ('FY 2029', 'fy29')):
+        add(pk, 'adr_consol', model[fy]['adr_consol'], 'Rs Cr / day', 'projected', model['rules'][(pk, 'adr_consol')], 800)
     src =lambda key: f'{key} (sb_assumptions)'
     add('inputs', 'adr_45dma', K['adr_45dma'], 'Rs Cr / day', 'actual', K['adr_45dma_rule'], 1000)
     add('inputs', 'in_qoq_growth', K['g'], 'fraction', 'projected', src('pat_adr_qoq_growth'), 1010)
@@ -606,6 +630,7 @@ def kit_rows(model, run_id):
         add('inputs', 'in_pe', x, 'x', 'projected', src('pat_pe'), 1011, scenario=s)
     add('inputs', 'in_discount_fwd', K['discount_fwd'], 'fraction', 'projected', src('pat_discount_fwd'), 1012)
     add('inputs', 'in_discount_today', K['discount_today'], 'fraction', 'projected', src('pat_discount_today'), 1013)
+    add('inputs', 'k_fy29_days', K['fy29_days'], 'days', 'projected', K['fy29_days_rule'], 1019)
     consts = [('k_tax', K['tax'], 'fraction', src('pat_tax_rate')),
               ('k_retention', K['retention'], 'fraction', src('pat_retention')),
               ('k_funding_rate', K['funding_rate'], 'fraction', src('pat_funding_rate')),
@@ -643,7 +668,7 @@ def rows(model, run_id):
     lines = (('trading_days', 'adr_broking', 'adr_mtf') + REVENUE_LINES[b] + ('total_income', 'mtf_book') +
              COST_LINES[b] + ('total_costs', 'pbt', 'tax', 'pat', 'pat_margin', 'op_revenue', 'treasury_rev', 'other_inc'))
     periods = ([('FY 2026', model['fy26'])] + [(q, model['quarters'][q]) for q in FY27_Q]
-               + [('FY 2027', model['fy27']), ('FY 2028', model['fy28'])])
+               + [('FY 2027', model['fy27']), ('FY 2028', model['fy28']), ('FY 2029', model['fy29'])])
     for line in lines:
         order += 1
         for pk, L in periods:
