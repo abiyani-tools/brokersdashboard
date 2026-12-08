@@ -224,5 +224,33 @@ class TestPatKit(unittest.TestCase):
             old = [r for r in rows if 'FY 2029' not in r['period_key'] and r['line'] != 'k_fy29_days']
             self.check_same(K.recompute(K.kit_from_rows(old), d['g'], d['pe'], d['disc'], d['today']), old, (b, 'pre-FY29 run'))
 
+    def test_fy29_own_growth_equals_rebuild(self):
+        """AB, 8 Dec 2026: FY29 has its own broking and MTF QoQ rates, compounding from Q4 FY28's ADR. Without the rows
+        they are FY28's (published as the defaults); with them, recompute at those rates equals a rebuild, and nothing
+        up to FY28 moves."""
+        cal = json.load(open(ROOT / 'seed/nse_holidays.json'))
+        for b in self.facts:
+            m = self.build(b, holidays=cal)
+            rows = P.rows(m, 'run-x')
+            kit = K.kit_from_rows(rows)
+            d = kit['defaults']
+            self.assertEqual((d['g29'], d['gm29']), (d['g'], d['gm']), b)
+            g29, gm29 = 0.02, 0.05
+            rebuilt_m = self.build(b, holidays=cal, pat_adr_qoq_growth=d['g'], pat_mtf_qoq_growth=d['gm'],
+                                   pat_adr_qoq_growth_fy29=g29, pat_mtf_qoq_growth_fy29=gm29)
+            rebuilt = P.rows(rebuilt_m, 'run-x')
+            got = K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], d['gm'], g29, gm29)
+            self.check_same(got, rebuilt, (b, 'FY29 rates'))
+            base = model_lines(rows)
+            for k, v in model_lines(rebuilt).items():
+                if 'FY 2029' not in k[0]:
+                    self.assertAlmostEqual(v, base[k], delta=TOL, msg=(b, k))
+            s4 = m['kit']['buildup']['Q4 FY 2028']
+            q1 = rebuilt_m['kit']['buildup']['Q1 FY 2029']['adr_consol']
+            self.assertAlmostEqual(q1, m['kit']['adr_broking0'] * (1 + d['g']) ** s4['step'] * (1 + g29)
+                                   + m['kit']['adr_mtf0'] * (1 + d['gm']) ** s4['step'] * (1 + gm29), delta=TOL, msg=b)
+            self.assertIn('pat_adr_qoq_growth_fy29 (sb_assumptions)',
+                          {key(r): r for r in rebuilt}[('inputs', 'in_qoq_growth_fy29', '')]['rule'])
+
 if __name__ == '__main__':
     unittest.main()

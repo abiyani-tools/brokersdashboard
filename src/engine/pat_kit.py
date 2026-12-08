@@ -6,7 +6,7 @@ the kit rows (period 'inputs', lines k_* / in_*; per quarter k_step, k_sofar_*, 
 defaults recompute() reproduces every published P&L, top-block, build-up and valuation line of pat.build() / rows().
 
     kit = kit_from_rows(rows)                    # rows as /api/brokers?view=pat returns them
-    out = recompute(kit, g, pe, disc, today, gm)  # {(period_key, line, scenario): value}
+    out = recompute(kit, g, pe, disc, today, gm, g29, gm29)  # {(period_key, line, scenario): value}
 
 g is the QoQ growth of broking (and cash) ADR, gm that of MTF ADR (AB, 13 Nov 2026: two inputs instead of one; gm
 None = the published in_mtf_qoq_growth, or g for a run published before that row).
@@ -57,15 +57,23 @@ def kit_from_rows(rows):
     pe = [V[('inputs', 'in_pe', s)] for s in SCENARIOS]
     return dict(broker=broker, values=V, inputs=inp, proj=proj, buildup=buildup, step=step,
                 defaults=dict(g=inp['in_qoq_growth'], gm=inp.get('in_mtf_qoq_growth', inp['in_qoq_growth']), pe=pe,
+                              g29=inp.get('in_qoq_growth_fy29'), gm29=inp.get('in_mtf_qoq_growth_fy29'),
                               disc=inp['in_discount_fwd'], today=inp['in_discount_today']))
 
 
-def recompute(kit, g, pe, disc, today, gm=None):
+def recompute(kit, g, pe, disc, today, gm=None, g29=None, gm29=None):
     """Every published line (not the inputs) at broking growth g, MTF growth gm, P/E [bear, base, bull] and the two
-    discount rates."""
+    discount rates. g29 / gm29: FY29's own QoQ rates from Q4 FY28 on (AB, 8 Dec 2026); None = g / gm."""
     b, V, k = kit['broker'], kit['values'], kit['inputs']
     if gm is None:
         gm = k.get('in_mtf_qoq_growth', g)
+    g29 = g if g29 is None else g29
+    gm29 = gm if gm29 is None else gm29
+    s4 = kit['step'].get('Q4 FY 2028', 0)
+
+    def gf(q, rate, rate29):   # (1 + rate)^steps to Q4 FY28 × (1 + rate29)^steps after it
+        n = kit['step'][q]
+        return (1 + rate) ** min(n, s4) * (1 + rate29) ** max(n - s4, 0)
     pub = lambda pk, line: V[(pk, line, '')]
     out = {key: v for key, v in V.items() if key[0] != 'inputs' and not key[1].startswith(('k_', 'in_'))}
     b0, m0, c0 = k['k_adr_broking0'], k['k_adr_mtf0'], k['k_adr_cash0']
@@ -76,7 +84,7 @@ def recompute(kit, g, pe, disc, today, gm=None):
     prev = dict(finance=k.get('k_prev_finance'), mtf_book=k.get('k_prev_mtf_book'), pat=k.get('k_prev_pat'),
                 broking=k.get('k_prev_broking'), float=k.get('k_prev_float'))
     for q in kit['proj']:
-        f, fm = (1 + g) ** kit['step'][q], (1 + gm) ** kit['step'][q]
+        f, fm = gf(q, g, g29), gf(q, gm, gm29)
         rem = pub(q, 'k_rem_days')
         L = {}
         L['broking'] = pub(q, 'k_sofar_broking') + rem * b0 * f
@@ -113,8 +121,8 @@ def recompute(kit, g, pe, disc, today, gm=None):
 
     def year(fy, P_, days, fin_run):
         pk, qs = f'FY {fy}', [f'Q{n} FY {fy}' for n in (1, 2, 3, 4)]
-        path = sum((1 + g) ** kit['step'][q] for q in qs) / 4
-        path_m = sum((1 + gm) ** kit['step'][q] for q in qs) / 4
+        path = sum(gf(q, g, g29) for q in qs) / 4
+        path_m = sum(gf(q, gm, gm29) for q in qs) / 4
         bY, mY = b0 * path, m0 * path_m
         F = dict(adr_broking=bY, adr_mtf=mY, broking=bY * days, mtf=mY * days)
         if b == 'ANGELONE':
@@ -153,7 +161,7 @@ def recompute(kit, g, pe, disc, today, gm=None):
 
     # build-up, top block, margins, valuation
     for q in kit['buildup']:
-        out[(q, 'adr_consol', '')] = b0 * (1 + g) ** kit['step'][q] + m0 * (1 + gm) ** kit['step'][q]
+        out[(q, 'adr_consol', '')] = b0 * gf(q, g, g29) + m0 * gf(q, gm, gm29)
     shares, close = pub('FY 2028', 'shares'), pub('FY 2028', 'close')
     for pk, L in years:
         L['pat_margin'] = L['pat'] / L['total_income']

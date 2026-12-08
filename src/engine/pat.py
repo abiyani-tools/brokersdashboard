@@ -17,7 +17,8 @@ approved on 5 Nov 2026 (docs/PAT_Model.md):
     pat_mtf_qoq_growth for MTF; without a pat_mtf_qoq_growth row MTF grows at the broking rate
   - FY29 (AB, 8 Dec 2026) continues the ADR growth path four more quarters and takes every other line from FY28
     by FY28's own rule and growth rates (Groww's finance: FY28's cost plus new borrowing, not below 4 × the floor);
-    it is a P&L column only: the predictor and the valuation stay on FY28
+    it is a P&L column only: the predictor and the valuation stay on FY28. FY29's quarters compound from Q4 FY28's ADR
+    at their own QoQ rates, pat_adr_qoq_growth_fy29 / pat_mtf_qoq_growth_fy29 (FY28's rates when absent)
 Every number is in Rs Cr (per-share figures in Rs). Each output line carries its rule in words.
 
 Inputs (all plain data, no I/O here):
@@ -57,7 +58,8 @@ LABELS = {
     'op_revenue': 'Operating revenue', 'treasury_rev': 'Treasury revenue', 'other_inc': 'Other income (top block)',
     'adr_consol': 'Consolidated ADR (broking + MTF)', 'adr_45dma': 'Consolidated ADR, 45-day average (reference)',
     # the page's inputs (defaults) and the recompute kit (src/engine/pat_kit.py)
-    'in_qoq_growth': 'QoQ broking ADR growth', 'in_mtf_qoq_growth': 'QoQ MTF ADR growth', 'in_pe': 'P/E', 'in_discount_fwd': 'Discount FY28 → FY27',
+    'in_qoq_growth': 'QoQ broking ADR growth', 'in_mtf_qoq_growth': 'QoQ MTF ADR growth',
+    'in_qoq_growth_fy29': 'FY29 QoQ broking ADR growth', 'in_mtf_qoq_growth_fy29': 'FY29 QoQ MTF ADR growth', 'in_pe': 'P/E', 'in_discount_fwd': 'Discount FY28 → FY27',
     'in_discount_today': 'Discount FY27 → today',
     'k_step': 'Quarters after the current one', 'k_tax': 'Tax rate', 'k_retention': 'Retained share of PAT',
     'k_funding_rate': 'Funding rate', 'k_mtf_yield': 'MTF yield', 'k_fy28_days': 'FY28 trading days', 'k_fy29_days': 'FY29 trading days',
@@ -341,8 +343,20 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
     # broking (and cash) at g_q, MTF at its own g_m (the broking rate when the broker has no pat_mtf_qoq_growth row)
     g_q = A('pat_adr_qoq_growth')
     g_m = A('pat_mtf_qoq_growth') if 'pat_mtf_qoq_growth' in A.rows else g_q
+    # FY29's own QoQ rates (AB, 8 Dec 2026): from Q4 FY28's ADR on; without a row FY29 grows at FY28's rate
+    g_q29 = A('pat_adr_qoq_growth_fy29') if 'pat_adr_qoq_growth_fy29' in A.rows else g_q
+    g_m29 = A('pat_mtf_qoq_growth_fy29') if 'pat_mtf_qoq_growth_fy29' in A.rows else g_m
     first_proj = q_of(adr.as_of) if q_of(adr.as_of) in FY27_Q else None
     step = lambda q: 0 if first_proj is None else (int(q[-4:]) * 4 + int(q[1])) - (int(first_proj[-4:]) * 4 + int(first_proj[1]))
+    s4 = step('Q4 FY 2028')                        # the last quarter at the FY28 rates; FY29's quarters compound on it
+    # growth factor of quarter q: (1 + g)^steps to Q4 FY28 × (1 + g29)^steps after it
+    gf = lambda q, g, g29: (1 + g) ** min(step(q), s4) * (1 + g29) ** max(step(q) - s4, 0)
+    def gtxt(s, g, g29):                            # the factor in words, for the rules
+        if not s:
+            return ''
+        if s <= s4:
+            return f' × (1 + {g:.1%})^{s}'
+        return f' × (1 + {g:.1%})^{s4} × (1 + {g29:.1%})^{s - s4}'
 
     tax, ret, rate = A('pat_tax_rate'), A('pat_retention'), A('pat_funding_rate')
     kit_q = {}                                     # per projected quarter: what the page's recompute needs
@@ -455,12 +469,16 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
         d, d_rule = days
         qs = [f'Q{k} FY {fy}' for k in (1, 2, 3, 4)]
         ks = [step(q) if first_proj else 0 for q in qs]
-        path = sum((1 + g_q) ** k for k in ks) / 4                     # average growth factor over the year (broking)
-        path_m = sum((1 + g_m) ** k for k in ks) / 4                   # the same for MTF
+        path = sum(gf(q, g_q, g_q29) for q in qs) / 4                 # average growth factor over the year (broking)
+        path_m = sum(gf(q, g_m, g_m29) for q in qs) / 4               # the same for MTF
         bY, mY = adr_b * path, adr_m * path_m
         F = {'trading_days': d, 'adr_broking': bY, 'adr_mtf': mY, 'broking': bY * d, 'mtf': mY * d}
-        ex = f'(1 + {g_q:.1%})^{ks[0]}..^{ks[-1]}'
-        ex_m = f'(1 + {g_m:.1%})^{ks[0]}..^{ks[-1]}'
+        if ks[0] > s4:   # FY29: FY28's rate to Q4 FY28, then FY29's own
+            ex = f'(1 + {g_q:.1%})^{s4} × (1 + {g_q29:.1%})^{ks[0] - s4}..^{ks[-1] - s4}'
+            ex_m = f'(1 + {g_m:.1%})^{s4} × (1 + {g_m29:.1%})^{ks[0] - s4}..^{ks[-1] - s4}'
+        else:
+            ex = f'(1 + {g_q:.1%})^{ks[0]}..^{ks[-1]}'
+            ex_m = f'(1 + {g_m:.1%})^{ks[0]}..^{ks[-1]}'
         rules[(pk, 'broking')] = f'{start} broking {adr_b:.3f} × average of {ex} = {bY:.3f} a day × {d} days'
         rules[(pk, 'mtf')] = f'{start} MTF {adr_m:.3f} × average of {ex_m} = {mY:.3f} a day × {d} days'
         rules[(pk, 'adr_broking')] = rules[(pk, 'broking')]
@@ -556,19 +574,20 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
     b_q = [cur]
     while b_q[-1] != 'Q4 FY 2029' and int(b_q[-1][-4:]) <= 2029:
         b_q.append(q_prev(b_q[-1], -1))
-    buildup = {q: dict(step=step(q), adr_consol=adr_b * (1 + g_q) ** step(q) + adr_m * (1 + g_m) ** step(q))
+    buildup = {q: dict(step=step(q), adr_consol=adr_b * gf(q, g_q, g_q29) + adr_m * gf(q, g_m, g_m29))
                for q in b_q if int(q[-4:]) <= 2029}
     for q, v in buildup.items():
         s = v['step']
-        rules[(q, 'adr_consol')] = (f'{start} broking {adr_b:.3f}' + (f' × (1 + {g_q:.1%})^{s}' if s else '')
-                                    + f' + MTF {adr_m:.3f}' + (f' × (1 + {g_m:.1%})^{s}' if s else '')
+        rules[(q, 'adr_consol')] = (f'{start} broking {adr_b:.3f}' + gtxt(s, g_q, g_q29)
+                                    + f' + MTF {adr_m:.3f}' + gtxt(s, g_m, g_m29)
                                     + f' = {v["adr_consol"]:.3f}')
     a45 = adr.window('broking', 45) + adr.window('mtf', 45)
 
     # inputs of the page (defaults) and the constants of the recompute kit (src/engine/pat_kit.py)
     kit = dict(start_q=start_q, start_days=n0, start_rule=start_rule, adr_45dma=a45,
                adr_45dma_rule=f'mean of the last {min(45, len(adr.days))} engine days to {adr.as_of} (broking + MTF gross)',
-               g=g_q, g_mtf=g_m, g_mtf_own='pat_mtf_qoq_growth' in A.rows, tax=tax, retention=ret, funding_rate=rate, mtf_yield=y, fy28_days=d28, fy28_days_rule=d28_rule, fy29_days=d29[0], fy29_days_rule=d29[1], dist_growth_fy28=gd,
+               g=g_q, g_mtf=g_m, g_mtf_own='pat_mtf_qoq_growth' in A.rows, g29=g_q29, g_mtf29=g_m29,
+               g29_own='pat_adr_qoq_growth_fy29' in A.rows, g_mtf29_own='pat_mtf_qoq_growth_fy29' in A.rows, tax=tax, retention=ret, funding_rate=rate, mtf_yield=y, fy28_days=d28, fy28_days_rule=d28_rule, fy29_days=d29[0], fy29_days_rule=d29[1], dist_growth_fy28=gd,
                treasury_growth_fy28=gt, adr_broking0=adr_b, adr_mtf0=adr_m, adr_cash0=adr_c,
                dep_share_of_cash=A('pat_dep_share_of_cash') if broker == 'ANGELONE' else None,
                fee_ratio=fee_ratio, oexp_ratio=oexp_ratio, finance_base=fin_base, finance_base_q=fin_base_q,
@@ -626,6 +645,11 @@ def kit_rows(model, run_id):
     add('inputs', 'in_mtf_qoq_growth', K['g_mtf'], 'fraction', 'projected',
         src('pat_mtf_qoq_growth') if K['g_mtf_own'] else 'pat_adr_qoq_growth (sb_assumptions; no pat_mtf_qoq_growth row)',
         1014)
+    add('inputs', 'in_qoq_growth_fy29', K['g29'], 'fraction', 'projected',
+        src('pat_adr_qoq_growth_fy29') if K['g29_own'] else 'pat_adr_qoq_growth (no pat_adr_qoq_growth_fy29 row: FY29 at the FY28 rate)',
+        1015)
+    add('inputs', 'in_mtf_qoq_growth_fy29', K['g_mtf29'], 'fraction', 'projected',
+        src('pat_mtf_qoq_growth_fy29') if K['g_mtf29_own'] else 'the FY28 MTF rate (no pat_mtf_qoq_growth_fy29 row)', 1016)
     for s, x in zip(SCENARIOS, K['pe']):
         add('inputs', 'in_pe', x, 'x', 'projected', src('pat_pe'), 1011, scenario=s)
     add('inputs', 'in_discount_fwd', K['discount_fwd'], 'fraction', 'projected', src('pat_discount_fwd'), 1012)

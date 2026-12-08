@@ -6,8 +6,8 @@ tests/fixtures/pat_vectors_<BROKER>.json, contract of 10 Nov 2026; two growth in
 Reads a vectors file (its `rows`: sb_pat_lines rows as /api/brokers?view=pat returns them), adds the
 in_mtf_qoq_growth input row when the rows predate it (value = in_qoq_growth, the rate MTF grew at in that run, so
 the published lines stay reproducible), and rewrites `cases` from pat_kit.recompute(): the defaults, broking growth
-moved, MTF growth moved, both moved, and other P/E and discounts. test_pat_kit.py checks recompute() against
-pat.build() for the same inputs.
+moved, MTF growth moved, both moved, other P/E and discounts, and FY29's own rates (g29 / gm29, 8 Dec 2026).
+test_pat_kit.py checks recompute() against pat.build() for the same inputs.
 """
 from __future__ import annotations
 
@@ -42,11 +42,17 @@ def main(src, dst):
              ('g 2%, gm 0%', 0.02, 0.0, pe, d['disc'], d['today']),
              ('gm 30% (MTF book outgrows retained PAT: new borrowing)', g, 0.30, pe, d['disc'], d['today']),
              ('pe 20/25/30, disc 15%, today 8%', g, gm, [20.0, 25.0, 30.0], 0.15, 0.08)]
+    # FY29's own rates (8 Dec 2026): None = the FY28 rate of the case
+    cases = [c + (None, None) for c in cases] + [
+        ('FY29 g 2%, gm 5%', g, gm, pe, d['disc'], d['today'], 0.02, 0.05),
+        ('g + 0.015, FY29 g 6%, gm 0%', g + 0.015, gm, pe, d['disc'], d['today'], 0.06, 0.0)]
     doc['cases'] = []
-    for name, cg, cgm, cpe, disc, today in cases:
-        out = K.recompute(kit, cg, cpe, disc, today, cgm)
-        doc['cases'].append(dict(name=name, g=cg, gm=cgm, pe=cpe, disc=disc, today=today,
-                                 expect={f'{pk}|{line}|{s}': v for (pk, line, s), v in sorted(out.items())}))
+    for name, cg, cgm, cpe, disc, today, g29, gm29 in cases:
+        out = K.recompute(kit, cg, cpe, disc, today, cgm, g29, gm29)
+        case = dict(name=name, g=cg, gm=cgm, pe=cpe, disc=disc, today=today)
+        if g29 is not None:
+            case.update(g29=g29, gm29=gm29)
+        doc['cases'].append(dict(case, expect={f'{pk}|{line}|{s}': v for (pk, line, s), v in sorted(out.items())}))
     doc['_about'] = (doc.get('_about', '').split(' Two growth inputs')[0]
                      + ' Two growth inputs since 13 Nov 2026: g (broking and cash ADR) and gm (MTF ADR); cases are '
                        'recompute(kit, g, pe, disc, today, gm), written by seed/build_pat_vectors.py.')
