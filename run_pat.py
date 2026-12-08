@@ -142,6 +142,28 @@ def pb_db_run(reader, writer, b):
         print(f"{b}: dry run, {len(rows)} P/B rows (nothing written)")
 
 
+def saved_defaults(reader, broker):
+    """The broker's inputs saved as the default on the dashboard (sb_input_defaults, migration 20261208; AB, 8 Dec 2026),
+    as sb_assumptions-shaped rows. [] when the table is not there yet, so the run goes on with sb_assumptions alone."""
+    try:
+        rows = reader.table('sb_input_defaults', broker_id=broker)
+    except Exception as e:
+        print(f'::notice title=Saved defaults {broker}::not read ({str(e)[:120]}); using sb_assumptions alone')
+        return []
+    out = []
+    for r in rows:
+        when = (r.get('saved_at') or '')[:10]
+        out.append(dict(broker_id=broker, key=r['key'], value=r.get('value'), value_text=r.get('value_text'),
+                        source_ref=f'saved on the dashboard {when}'.strip(), saved=True))
+    return out
+
+
+def overlay(assumptions, saved):
+    """sb_assumptions rows with each saved key's rows (the '*' one and the broker's own) replaced by the saved row."""
+    keys = {r['key'] for r in saved}
+    return [a for a in assumptions if a['key'] not in keys] + saved
+
+
 def db_inputs(reader, broker):
     """The latest successful live ADR run of the broker and everything the model reads (reviewed facts only)."""
     runs = [r for r in reader.table('sb_runs', broker_id=broker, mode='live') if r['status'] == 'success']
@@ -151,6 +173,7 @@ def db_inputs(reader, broker):
     daily = reader.table('sb_daily_revenue', run_id=run['run_id'])
     facts = [f for f in reader.table('sb_disclosure_facts', broker_id=broker) if f['status'] == 'reviewed']
     assumptions = [a for b in ('*', broker) for a in reader.table('sb_assumptions', broker_id=b) if a['key'].startswith(('pat_', 'val_'))]
+    assumptions = overlay(assumptions, saved_defaults(reader, broker))
     prices = sorted(reader.table('sb_share_prices', broker_id=broker), key=lambda r: r['trade_date'])
     if not prices:
         raise P.PatInputMissing(f'{broker}: no share prices')
@@ -296,7 +319,9 @@ def report(m, run_id, val=None):
         L.append('| **Net value** | | ' + ' | '.join(f"**{val['net'][s]:,.2f}**" for s in V.SCENARIOS) + ' |')
         L.append('| Upside vs close | | ' + ' | '.join(f"{val['upside'][s]:+.1%}" for s in V.SCENARIOS) + ' |')
         r, q = val['regression'], val['ratio']
-        L += ['', f"- Current ADR {val['adr_now']:.2f} Cr / day: mean of {val['adr_quarter_days']} days of {val['adr_quarter']} (broking + MTF)",
+        L += ['', (f"- Current ADR {val['adr_now']:.2f} Cr / day: {val['dma_days']}-day ADR on {val['dma_date']} (saved basis); quarter to date {val['adr_qtd']:.2f}"
+               if val.get('adr_basis') == 'dma' else
+               f"- Current ADR {val['adr_now']:.2f} Cr / day: mean of {val['adr_quarter_days']} days of {val['adr_quarter']} (broking + MTF)"),
               f"- Regression: price = {r['slope']:.3f} × {val['dma_days']}-day ADR + {r['intercept']:.2f}, R² {r['r2']:.3f}, "
               f"{r['n']} days {r['fit_from']} to {r['fit_to']}",
               f"- Ratio: price ÷ {val['dma_days']}-day ADR mean {q['mean']:.3f}, SD {q['sd']:.3f} (STDEV.P), {q['n']} days",

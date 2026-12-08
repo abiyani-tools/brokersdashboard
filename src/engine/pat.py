@@ -639,7 +639,9 @@ def kit_rows(model, run_id):
                 model['rules'][(q, 'adr_consol')], 800)
     for pk, fy in (('FY 2028', 'fy28'), ('FY 2029', 'fy29')):
         add(pk, 'adr_consol', model[fy]['adr_consol'], 'Rs Cr / day', 'projected', model['rules'][(pk, 'adr_consol')], 800)
-    src =lambda key: f'{key} (sb_assumptions)'
+    def src(key):   # a value saved on the dashboard (run_pat.py overlay) names that, else its sb_assumptions row
+        ref = (model['assumptions'].get(key) or (None, None))[1] or ''
+        return f'{key} ({ref})' if ref.startswith('saved on the dashboard') else f'{key} (sb_assumptions)'
     add('inputs', 'adr_45dma', K['adr_45dma'], 'Rs Cr / day', 'actual', K['adr_45dma_rule'], 1000)
     add('inputs', 'in_qoq_growth', K['g'], 'fraction', 'projected', src('pat_adr_qoq_growth'), 1010)
     add('inputs', 'in_mtf_qoq_growth', K['g_mtf'], 'fraction', 'projected',

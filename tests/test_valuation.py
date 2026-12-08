@@ -142,6 +142,34 @@ class TestWindows(unittest.TestCase):
         keys = {(r['section'], r['period_key'], r['line'], r['scenario']) for r in V.lines(m, 'run')}
         self.assertEqual(len(keys), len(V.lines(m, 'run')))                  # the table's primary key holds
 
+    def test_saved_adr_basis_dma(self):
+        """val_adr_basis 'dma' (saved on the dashboard, 8 Dec 2026): the regression and ratio value the latest 45-day
+        ADR; adr_qtd still carries the quarter's average and adr_basis_dma says which. The default stays the quarter."""
+        from src.engine.pat import Assume
+        b, adr, prices, c = wb('ANGELONE')
+        daily = [dict(trade_date=d, segment=s, revenue_cr=(v if s == 'fo' else 0.0)) for d, v in adr
+                 for s in ('fo', 'cash', 'comm', 'mtf_gross')]
+        seed = json.load(open(Path(__file__).parents[1] / 'seed/valuation_assumptions.json'))['assumptions']
+        targets = {s: c[f'adr_{s}'] for s in V.SCENARIOS}
+        q = V.build('ANGELONE', daily, prices, targets, Assume(seed, 'ANGELONE'))
+        saved = dict(broker_id='ANGELONE', key='val_adr_basis', value=None, value_text='dma', source_ref='saved on the dashboard')
+        m = V.build('ANGELONE', daily, prices, targets, Assume(seed + [saved], 'ANGELONE'))
+        last = [r for r in V.build_daily(adr, prices) if r['dma'] is not None][-1]
+        self.assertEqual(q['adr_basis'], 'qtd')
+        self.assertAlmostEqual(q['adr_now'], q['adr_qtd'])
+        self.assertAlmostEqual(m['adr_now'], last['dma'])
+        self.assertAlmostEqual(m['adr_qtd'], q['adr_now'])
+        reg = m['windows']['all']['regression']
+        self.assertAlmostEqual(m['windows']['all']['values']['regression']['base'], reg['slope'] * last['dma'] + reg['intercept'])
+        common = {r['line']: r for r in V.lines(m, 'run') if r['section'] == 'common'}
+        self.assertEqual(common['adr_basis_dma']['value'], 1.0)
+        self.assertAlmostEqual(common['adr_qtd']['value'], q['adr_now'])
+        self.assertIn('45-day average', common['adr_now']['rule'])
+        self.assertEqual({r['line']: r['value'] for r in V.lines(q, 'run') if r['section'] == 'common'}['adr_basis_dma'], 0.0)
+        bad = dict(saved, value_text='week')
+        with self.assertRaises(V.ValuationInputMissing):
+            V.build('ANGELONE', daily, prices, targets, Assume(seed + [bad], 'ANGELONE'))
+
     def test_groww_pe_from_its_results_dates(self):
         """Groww's TTM P/E: the pre-listing quarters count from the listing day, each later quarter from its results
         date, so the series starts on 21 Nov 2025 (Q2 FY26 results); the whole series is the 'all' band."""
