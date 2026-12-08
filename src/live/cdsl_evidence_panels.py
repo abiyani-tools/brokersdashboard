@@ -446,6 +446,11 @@ def pl_history():
         line, fy = PL_VENDOR.get(f['metric']), 'FY%02d' % (_fy_num(f['period_key']) % 100)
         if line and fy not in annual.get(line, {}):          # filings win where both exist
             annual.setdefault(line, {})[fy] = {'v': f['value'], 'src': f['source_ref'], 'type': 'data_vendor'}
+    # AIC (r23) before FY23, from the annual reports' revenue note (AB, 8 Dec 2026: the AIC line of the holder chart);
+    # years without a report on file stay out (SOURCE NEEDED in the extract)
+    for fy, f in _load('cdsl_aic_history_ar.json')['facts'].items():
+        if f['v'] is not None and fy not in annual.get('r23', {}):
+            annual.setdefault('r23', {})[fy] = {'v': f['v'], 'src': f['src'], 'type': f['type']}
     # Total income for the vendor years: revenue from operations + other income (the vendor gives no total line;
     # FY23-FY26 the sum is within 0.4% of the filed total income)
     ss = {(f['metric'], f['period_key']): f for f in pre_run}
@@ -477,7 +482,7 @@ def pl_history():
             'run_starts': {'annual': 'FY25', 'quarterly': 'Q1 FY25'},
             'note': 'Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 '
                     'results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec '
-                    '2026); no line split for those years, only totals. Other income (r27) is on the model\'s basis: total '
+                    '2026); no line split for those years, only totals, except AIC FY20-FY22 from the annual reports. Other income (r27) is on the model\'s basis: total '
                     'income less the four revenue lines. EPS before the 1:1 bonus (Aug 2024) is halved, '
                     'marked derived.'}
 
