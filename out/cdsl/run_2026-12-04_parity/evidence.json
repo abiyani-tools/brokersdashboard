@@ -195,6 +195,248 @@
      "y_holder_growth_qoq": -0.000952535579463
     }
    ],
+   "history": [
+    {
+     "date": "2016-12-31",
+     "holder_growth_qoq": 0.0258868172537,
+     "nifty500_12m_to_prior_qe": 0.112660056274,
+     "in_regression": false
+    },
+    {
+     "date": "2017-03-31",
+     "holder_growth_qoq": -0.0024866242502,
+     "nifty500_12m_to_prior_qe": 0.0383731737239,
+     "in_regression": false
+    },
+    {
+     "date": "2017-06-30",
+     "holder_growth_qoq": 0.0132550362487,
+     "nifty500_12m_to_prior_qe": 0.239129592461,
+     "in_regression": false
+    },
+    {
+     "date": "2017-09-30",
+     "holder_growth_qoq": 0.0454928116675,
+     "nifty500_12m_to_prior_qe": 0.193502177401,
+     "in_regression": false
+    },
+    {
+     "date": "2017-12-31",
+     "holder_growth_qoq": 0.000333537421975,
+     "nifty500_12m_to_prior_qe": 0.162971527482,
+     "in_regression": false
+    },
+    {
+     "date": "2018-03-31",
+     "holder_growth_qoq": 0.0353588781031,
+     "nifty500_12m_to_prior_qe": 0.359146760612,
+     "in_regression": false
+    },
+    {
+     "date": "2018-06-30",
+     "holder_growth_qoq": 0.0135072539135,
+     "nifty500_12m_to_prior_qe": 0.114702222,
+     "in_regression": false
+    },
+    {
+     "date": "2018-09-30",
+     "holder_growth_qoq": 0.0161822023014,
+     "nifty500_12m_to_prior_qe": 0.0997227423304,
+     "in_regression": false
+    },
+    {
+     "date": "2018-12-31",
+     "holder_growth_qoq": 0.0247561459218,
+     "nifty500_12m_to_prior_qe": 0.06,
+     "in_regression": false
+    },
+    {
+     "date": "2019-03-31",
+     "holder_growth_qoq": 0.0012442462596,
+     "nifty500_12m_to_prior_qe": -0.0337858840016,
+     "in_regression": false
+    },
+    {
+     "date": "2019-06-30",
+     "holder_growth_qoq": 0.0139470235148,
+     "nifty500_12m_to_prior_qe": 0.0843347808036,
+     "in_regression": false
+    },
+    {
+     "date": "2019-09-30",
+     "holder_growth_qoq": 0.0101373692618,
+     "nifty500_12m_to_prior_qe": 0.0540794219887,
+     "in_regression": false
+    },
+    {
+     "date": "2019-12-31",
+     "holder_growth_qoq": 0.0242296662928,
+     "nifty500_12m_to_prior_qe": 0.0246709082931,
+     "in_regression": false
+    },
+    {
+     "date": "2020-03-31",
+     "holder_growth_qoq": 0.0784615657275,
+     "nifty500_12m_to_prior_qe": 0.0766139585605,
+     "in_regression": false
+    },
+    {
+     "date": "2020-06-30",
+     "holder_growth_qoq": 0.0912986784613,
+     "nifty500_12m_to_prior_qe": -0.275976075416,
+     "in_regression": false
+    },
+    {
+     "date": "2020-09-30",
+     "holder_growth_qoq": 0.0767537095838,
+     "nifty500_12m_to_prior_qe": -0.122505293566,
+     "in_regression": false
+    },
+    {
+     "date": "2020-12-31",
+     "holder_growth_qoq": 0.00803588033369,
+     "nifty500_12m_to_prior_qe": 9.09976554722e-05,
+     "in_regression": false
+    },
+    {
+     "date": "2021-03-31",
+     "holder_growth_qoq": 0.0878455502941,
+     "nifty500_12m_to_prior_qe": 0.166699586226,
+     "in_regression": false
+    },
+    {
+     "date": "2021-06-30",
+     "holder_growth_qoq": 0.111664084756,
+     "nifty500_12m_to_prior_qe": 0.75991710437,
+     "in_regression": false
+    },
+    {
+     "date": "2021-09-30",
+     "holder_growth_qoq": 0.111881712023,
+     "nifty500_12m_to_prior_qe": 0.589836928305,
+     "in_regression": false
+    },
+    {
+     "date": "2021-12-31",
+     "holder_growth_qoq": 0.139471316701,
+     "nifty500_12m_to_prior_qe": 0.611330853427,
+     "in_regression": false
+    },
+    {
+     "date": "2022-03-31",
+     "holder_growth_qoq": 0.102915513024,
+     "nifty500_12m_to_prior_qe": 0.301945599611,
+     "in_regression": true
+    },
+    {
+     "date": "2022-06-30",
+     "holder_growth_qoq": 0.0645526628132,
+     "nifty500_12m_to_prior_qe": 0.209587695006,
+     "in_regression": true
+    },
+    {
+     "date": "2022-09-30",
+     "holder_growth_qoq": 0.0218459886539,
+     "nifty500_12m_to_prior_qe": -0.00638287607943,
+     "in_regression": true
+    },
+    {
+     "date": "2022-12-31",
+     "holder_growth_qoq": 0.00973479353445,
+     "nifty500_12m_to_prior_qe": -0.0148345972304,
+     "in_regression": true
+    },
+    {
+     "date": "2023-03-31",
+     "holder_growth_qoq": 0.0142056032895,
+     "nifty500_12m_to_prior_qe": 0.0301843133594,
+     "in_regression": true
+    },
+    {
+     "date": "2023-06-30",
+     "holder_growth_qoq": -0.00432822891266,
+     "nifty500_12m_to_prior_qe": -0.0226023028635,
+     "in_regression": true
+    },
+    {
+     "date": "2023-09-30",
+     "holder_growth_qoq": 0.0685076443765,
+     "nifty500_12m_to_prior_qe": 0.227259655426,
+     "in_regression": true
+    },
+    {
+     "date": "2023-12-31",
+     "holder_growth_qoq": 0.056266691897,
+     "nifty500_12m_to_prior_qe": 0.166106403855,
+     "in_regression": true
+    },
+    {
+     "date": "2024-03-31",
+     "holder_growth_qoq": 0.119687484184,
+     "nifty500_12m_to_prior_qe": 0.257643772837,
+     "in_regression": true
+    },
+    {
+     "date": "2024-06-30",
+     "holder_growth_qoq": 0.0697855604736,
+     "nifty500_12m_to_prior_qe": 0.391355866423,
+     "in_regression": true
+    },
+    {
+     "date": "2024-09-30",
+     "holder_growth_qoq": 0.10343573058,
+     "nifty500_12m_to_prior_qe": 0.373079732197,
+     "in_regression": true
+    },
+    {
+     "date": "2024-12-31",
+     "holder_growth_qoq": 0.0535443880255,
+     "nifty500_12m_to_prior_qe": 0.402056370933,
+     "in_regression": true
+    },
+    {
+     "date": "2025-03-31",
+     "holder_growth_qoq": 0.024694726963,
+     "nifty500_12m_to_prior_qe": 0.151640704817,
+     "in_regression": true
+    },
+    {
+     "date": "2025-06-30",
+     "holder_growth_qoq": -0.000966279044243,
+     "nifty500_12m_to_prior_qe": 0.0535370017008,
+     "in_regression": true
+    },
+    {
+     "date": "2025-09-30",
+     "holder_growth_qoq": 0.00694884397123,
+     "nifty500_12m_to_prior_qe": 0.0468756233461,
+     "in_regression": true
+    },
+    {
+     "date": "2025-12-31",
+     "holder_growth_qoq": 0.0126978994769,
+     "nifty500_12m_to_prior_qe": -0.0623257387029,
+     "in_regression": true
+    },
+    {
+     "date": "2026-03-31",
+     "holder_growth_qoq": -0.00347187675454,
+     "nifty500_12m_to_prior_qe": 0.0668658437391,
+     "in_regression": true
+    },
+    {
+     "date": "2026-06-30",
+     "holder_growth_qoq": 0.0350966037016,
+     "nifty500_12m_to_prior_qe": -0.0380279809087,
+     "in_regression": true
+    },
+    {
+     "date": "2026-09-30",
+     "holder_growth_qoq": -0.000952535579463,
+     "nifty500_12m_to_prior_qe": -0.026317683722,
+     "in_regression": true
+    }
+   ],
    "a": 0.0128896407149,
    "b": 0.203097947634,
    "r2": 0.647165075016,

@@ -320,3 +320,20 @@ def test_valuation_carries_ttm_sales_and_mcap_to_sales():
     for r in v['daily']:
         ts = sum(by_q[q] for q in r['ttm_quarters'])
         assert abs(r['ttm_sales_cr'] - ts) < 1e-9 and abs(r['mcap_sales'] - r['close'] * r['shares_cr'] / ts) < 1e-9
+
+
+def test_m1_history_is_8a_columns_l_and_s_from_dec_2016():
+    # the 10-year holder growth vs lagged Nifty 500 chart (AB, 8 Dec 2026): engine series = the workbook's 8a L and S
+    from src.live.cdsl_model_publish import _m1_history, run_from_fixture
+    inputs, _, fx = run_from_fixture()
+    h = _m1_history(inputs)
+    cell = lambda col, r: fx['cells']['8a_Mkt_Data']['%s%d' % (col, r)]['v']
+    assert len(h) == 40 and h[0]['date'] == '2016-12-31' and h[-1]['date'] == '2026-09-30'
+    for i, r in enumerate(range(11, 51)):
+        assert abs(h[i]['holder_growth_qoq'] - cell('L', r)) < 1e-12 and abs(h[i]['nifty500_12m_to_prior_qe'] - cell('S', r)) < 1e-12
+    assert [p['date'] for p in h if p['in_regression']] == [p['date'] for p in BUILT_REG_POINTS()]
+
+
+def BUILT_REG_POINTS():
+    from src.live.cdsl_model_publish import _m1_regression, run_from_fixture
+    return _m1_regression(run_from_fixture()[0])

@@ -1,6 +1,6 @@
 {
  "broker": "CDSL",
- "engine_version": "fff82ef",
+ "engine_version": "08779f4",
  "parity_pass": true,
  "parity_cells": 1044,
  "parity_mismatches": 0,
