@@ -1,0 +1,42 @@
+{
+ "unit": "Rs crore",
+ "basis": "consolidated, Revenue from operations, row 'Annual Issuer charges'",
+ "facts": {
+  "FY17": {
+   "v": null,
+   "src": "SOURCE NEEDED: CDSL Annual Report FY19 (comparative FY18) and FY18 (comparative FY17), consolidated Revenue from operations note; no multi-year AIC history in FY21/FY23 ARs",
+   "type": "annual_report"
+  },
+  "FY18": {
+   "v": null,
+   "src": "SOURCE NEEDED: CDSL Annual Report FY19 (comparative FY18) and FY18 (comparative FY17), consolidated Revenue from operations note; no multi-year AIC history in FY21/FY23 ARs",
+   "type": "annual_report"
+  },
+  "FY19": {
+   "v": null,
+   "src": "SOURCE NEEDED: CDSL Annual Report FY19 (comparative FY18) and FY18 (comparative FY17), consolidated Revenue from operations note; no multi-year AIC history in FY21/FY23 ARs",
+   "type": "annual_report"
+  },
+  "FY20": {
+   "v": 77.48,
+   "src": "CDSL Annual Report FY21 (consolidated financial statements) (AR_2020_2021.pdf, sha256 b5a687014bd56f08…) p.194, Note 18 Revenue from operations, Rs lakh 7,748.47 /100, column comparative March 31, 2020",
+   "type": "annual_report"
+  },
+  "FY21": {
+   "v": 86.12,
+   "src": "CDSL Annual Report FY21 (consolidated financial statements) (AR_2020_2021.pdf, sha256 b5a687014bd56f08…) p.194, Note 18 Revenue from operations, Rs lakh 8,611.89 /100, column year ended March 31, 2021",
+   "type": "annual_report"
+  },
+  "FY22": {
+   "v": 115.4,
+   "src": "CDSL Annual Report FY23 (consolidated financial statements) (AR_22694_CDSL_2022_2023_08082023182850.pdf, sha256 481a79b44d6031be…) p.263, Note 19 Revenue from contracts with customers (Revenue from operations), Rs lakh 11,540.21 /100, column comparative March 31, 2022",
+   "type": "annual_report"
+  },
+  "FY23": {
+   "v": 183.22,
+   "src": "CDSL Annual Report FY23 (consolidated financial statements) (AR_22694_CDSL_2022_2023_08082023182850.pdf, sha256 481a79b44d6031be…) p.263, Note 19 Revenue from contracts with customers (Revenue from operations), Rs lakh 18,321.51 /100, column year ended March 31, 2023",
+   "type": "annual_report"
+  }
+ },
+ "retrieved": "2026-12-08"
+}

@@ -203,3 +203,12 @@ def test_pl_history_other_income_is_on_the_model_basis():
         for per, c in rows['r27'].items():
             assert abs(c['v'] - (rows['r30'][per]['v'] - rows['r31'][per]['v'])) < 1e-9, per
     assert set(p['annual']['r27']) == {'FY23', 'FY24'}       # no split for the vendor years
+
+
+def test_pl_history_aic_from_the_annual_reports():
+    from src.live import cdsl_evidence_panels as EP
+    h = EP.pl_history()['annual']
+    assert {k: h['r23'][k]['v'] for k in ('FY20', 'FY21', 'FY22', 'FY23')} == {'FY20': 77.48, 'FY21': 86.12, 'FY22': 115.4, 'FY23': 183.22}
+    assert 'p.194' in h['r23']['FY21']['src'] and 'p.263' in h['r23']['FY22']['src']
+    assert 'FY19' not in h['r23']                                    # no annual report on file: left out
+    assert 'FY22' not in h.get('r31', {})                            # the other revenue lines are not filed for FY22
