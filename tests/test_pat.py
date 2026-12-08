@@ -86,9 +86,11 @@ class TestPat(unittest.TestCase):
         self.assertEqual(q3['trading_days'], q3_done + wd - 3)    # less Diwali-Balipratipada, Guru Nanak, Christmas
         self.assertEqual(q4['trading_days'], 64 - 4)              # less Republic Day, Id-Ul-Fitr, Holi, Good Friday
         self.assertEqual(m['fy28']['trading_days'], 60 + 66 + 65 + 63)
+        # FY29 (AB, 8 Dec 2026): 260 weekdays less 17 weekday holidays (Good Friday and Ambedkar Jayanti share 14 Apr 2028)
+        self.assertEqual(m['fy29']['trading_days'], 60 + 62 + 60 + 61)
         self.assertIn('Christmas 25 Dec', m['kit']['quarters']['Q3 FY 2027']['rem_rule'])
         with self.assertRaises(P.PatInputMissing):
-            P.Calendar(cal).days(dt.date(2028, 3, 31), dt.date(2028, 4, 3))
+            P.Calendar(cal).days(dt.date(2029, 3, 31), dt.date(2029, 4, 2))
 
     def test_angel_rules_match_workbook(self):
         """Employee and impairment reproduce 'PAT predictor Q2FY27'!J63:J64 (Rs Cr). Depreciation and other expenses

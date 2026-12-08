@@ -6,20 +6,20 @@ the kit rows (period 'inputs', lines k_* / in_*; per quarter k_step, k_sofar_*, 
 defaults recompute() reproduces every published P&L, top-block, build-up and valuation line of pat.build() / rows().
 
     kit = kit_from_rows(rows)                    # rows as /api/brokers?view=pat returns them
-    out = recompute(kit, g, pe, disc, today, gm)  # {(period_key, line, scenario): value}
+    out = recompute(kit, g, pe, disc, today, gm, g29, gm29)  # {(period_key, line, scenario): value}
 
 g is the QoQ growth of broking (and cash) ADR, gm that of MTF ADR (AB, 13 Nov 2026: two inputs instead of one; gm
 None = the published in_mtf_qoq_growth, or g for a run published before that row).
 
 Lines that do not depend on g (Angel: distribution, treasury, other and the cost lines other than finance and fees &
 commission; Groww: lending, other operating, other, employee, depreciation; FY 2026; trading days; shares; close) are
-the published values. No I/O here.
+the published values. FY 2029 (AB, 8 Dec 2026), when the run publishes k_fy29_days, follows FY 2028 by the same rules
+(a P&L column only, no valuation). No I/O here.
 """
 from __future__ import annotations
 
 SCENARIOS = ('bear', 'base', 'bull')
 FY27_Q = ('Q1 FY 2027', 'Q2 FY 2027', 'Q3 FY 2027', 'Q4 FY 2027')
-FY28_Q = ('Q1 FY 2028', 'Q2 FY 2028', 'Q3 FY 2028', 'Q4 FY 2028')
 REVENUE_LINES = {
     'ANGELONE': ('broking', 'depository', 'distribution', 'mtf', 'treasury', 'other'),
     'GROWW': ('broking', 'mtf', 'float', 'lending', 'other_operating', 'other'),
@@ -57,15 +57,23 @@ def kit_from_rows(rows):
     pe = [V[('inputs', 'in_pe', s)] for s in SCENARIOS]
     return dict(broker=broker, values=V, inputs=inp, proj=proj, buildup=buildup, step=step,
                 defaults=dict(g=inp['in_qoq_growth'], gm=inp.get('in_mtf_qoq_growth', inp['in_qoq_growth']), pe=pe,
+                              g29=inp.get('in_qoq_growth_fy29'), gm29=inp.get('in_mtf_qoq_growth_fy29'),
                               disc=inp['in_discount_fwd'], today=inp['in_discount_today']))
 
 
-def recompute(kit, g, pe, disc, today, gm=None):
+def recompute(kit, g, pe, disc, today, gm=None, g29=None, gm29=None):
     """Every published line (not the inputs) at broking growth g, MTF growth gm, P/E [bear, base, bull] and the two
-    discount rates."""
+    discount rates. g29 / gm29: FY29's own QoQ rates from Q4 FY28 on (AB, 8 Dec 2026); None = g / gm."""
     b, V, k = kit['broker'], kit['values'], kit['inputs']
     if gm is None:
         gm = k.get('in_mtf_qoq_growth', g)
+    g29 = g if g29 is None else g29
+    gm29 = gm if gm29 is None else gm29
+    s4 = kit['step'].get('Q4 FY 2028', 0)
+
+    def gf(q, rate, rate29):   # (1 + rate)^steps to Q4 FY28 × (1 + rate29)^steps after it
+        n = kit['step'][q]
+        return (1 + rate) ** min(n, s4) * (1 + rate29) ** max(n - s4, 0)
     pub = lambda pk, line: V[(pk, line, '')]
     out = {key: v for key, v in V.items() if key[0] != 'inputs' and not key[1].startswith(('k_', 'in_'))}
     b0, m0, c0 = k['k_adr_broking0'], k['k_adr_mtf0'], k['k_adr_cash0']
@@ -76,7 +84,7 @@ def recompute(kit, g, pe, disc, today, gm=None):
     prev = dict(finance=k.get('k_prev_finance'), mtf_book=k.get('k_prev_mtf_book'), pat=k.get('k_prev_pat'),
                 broking=k.get('k_prev_broking'), float=k.get('k_prev_float'))
     for q in kit['proj']:
-        f, fm = (1 + g) ** kit['step'][q], (1 + gm) ** kit['step'][q]
+        f, fm = gf(q, g, g29), gf(q, gm, gm29)
         rem = pub(q, 'k_rem_days')
         L = {}
         L['broking'] = pub(q, 'k_sofar_broking') + rem * b0 * f
@@ -108,54 +116,62 @@ def recompute(kit, g, pe, disc, today, gm=None):
     Y27 = {line: sum(out[(q, line, '')] for q in FY27_Q) for line in REVENUE_LINES[b] + COST_LINES[b] + TOTALS}
     Y27['mtf_book'] = sum(out[(q, 'mtf_book', '')] for q in FY27_Q) / 4
 
-    # FY28
-    path = sum((1 + g) ** kit['step'][q] for q in FY28_Q) / 4
-    path_m = sum((1 + gm) ** kit['step'][q] for q in FY28_Q) / 4
-    b28, m28 = b0 * path, m0 * path_m
-    d28 = k['k_fy28_days']
+    # FY28 from FY27; FY29 (AB, 8 Dec 2026; runs that publish k_fy29_days) from FY28 by the same rules
     gd, gt = k['k_dist_growth_fy28'], k['k_treasury_growth_fy28']
-    F = dict(adr_broking=b28, adr_mtf=m28, broking=b28 * d28, mtf=m28 * d28)
-    if b == 'ANGELONE':
-        F['depository'] = Y27['depository'] * F['broking'] / Y27['broking']
-        F['distribution'] = Y27['distribution'] * (1 + gd)
-        F['treasury'] = Y27['treasury'] * (1 + gt)
-    else:
-        F['lending'] = Y27['lending'] * (1 + gd)
-        F['other_operating'] = Y27['other_operating'] * (1 + gd)
-        F['float'] = Y27['float'] * (1 + gt)
-    F['other'] = Y27['other']
-    F['total_income'] = sum(F[x] for x in REVENUE_LINES[b])
-    F['mtf_book'] = F['mtf'] / y
-    nb28 = new_borrowing(F['mtf_book'], Y27['mtf_book'], ret * Y27['pat'])
-    if base is not None:                 # the Q4 FY27 run-rate × 4, not below 4 × the floor
-        F['finance'] = max(4 * out[(FY27_Q[-1], 'finance', '')] + rate * nb28, 4 * base)
-    else:
-        F['finance'] = max(Y27['finance'] + rate * nb28, 0.0)
-    if b == 'ANGELONE':
-        F['fees_commission'] = k['k_fee_ratio'] * F['broking']
-        for line in ('employee', 'depreciation', 'other_expenses', 'impairment'):
-            F[line] = pub('FY 2028', line)
-    else:
-        F['other_expenses'] = k['k_oexp_ratio'] * F['broking']
-        for line in ('employee', 'depreciation'):
-            F[line] = pub('FY 2028', line)
-    F['total_costs'] = sum(F[x] for x in COST_LINES[b])
-    F['pbt'] = F['total_income'] - F['total_costs']
-    F['tax'] = tax * F['pbt']
-    F['pat'] = F['pbt'] - F['tax']
+
+    def year(fy, P_, days, fin_run):
+        pk, qs = f'FY {fy}', [f'Q{n} FY {fy}' for n in (1, 2, 3, 4)]
+        path = sum(gf(q, g, g29) for q in qs) / 4
+        path_m = sum(gf(q, gm, gm29) for q in qs) / 4
+        bY, mY = b0 * path, m0 * path_m
+        F = dict(adr_broking=bY, adr_mtf=mY, broking=bY * days, mtf=mY * days)
+        if b == 'ANGELONE':
+            F['depository'] = P_['depository'] * F['broking'] / P_['broking']
+            F['distribution'] = P_['distribution'] * (1 + gd)
+            F['treasury'] = P_['treasury'] * (1 + gt)
+        else:
+            F['lending'] = P_['lending'] * (1 + gd)
+            F['other_operating'] = P_['other_operating'] * (1 + gd)
+            F['float'] = P_['float'] * (1 + gt)
+        F['other'] = P_['other']
+        F['total_income'] = sum(F[x] for x in REVENUE_LINES[b])
+        F['mtf_book'] = F['mtf'] / y
+        nb = new_borrowing(F['mtf_book'], P_['mtf_book'], ret * P_['pat'])
+        F['finance'] = max(fin_run + rate * nb, 4 * base if base is not None else 0.0)
+        if b == 'ANGELONE':
+            F['fees_commission'] = k['k_fee_ratio'] * F['broking']
+            for line in ('employee', 'depreciation', 'other_expenses', 'impairment'):
+                F[line] = pub(pk, line)
+        else:
+            F['other_expenses'] = k['k_oexp_ratio'] * F['broking']
+            for line in ('employee', 'depreciation'):
+                F[line] = pub(pk, line)
+        F['total_costs'] = sum(F[x] for x in COST_LINES[b])
+        F['pbt'] = F['total_income'] - F['total_costs']
+        F['tax'] = tax * F['pbt']
+        F['pat'] = F['pbt'] - F['tax']
+        F['adr_consol'] = bY + mY
+        return F
+
+    # Groww: the Q4 FY27 run-rate × 4 (not below 4 × the floor); Angel One: FY27's cost
+    F = year(2028, Y27, k['k_fy28_days'], 4 * out[(FY27_Q[-1], 'finance', '')] if base is not None else Y27['finance'])
+    years = [('FY 2027', Y27), ('FY 2028', F)]
+    if 'k_fy29_days' in k:
+        years.append(('FY 2029', year(2029, F, k['k_fy29_days'], F['finance'])))
 
     # build-up, top block, margins, valuation
     for q in kit['buildup']:
-        out[(q, 'adr_consol', '')] = b0 * (1 + g) ** kit['step'][q] + m0 * (1 + gm) ** kit['step'][q]
-    F['adr_consol'] = b28 + m28
+        out[(q, 'adr_consol', '')] = b0 * gf(q, g, g29) + m0 * gf(q, gm, gm29)
     shares, close = pub('FY 2028', 'shares'), pub('FY 2028', 'close')
-    for pk, L in (('FY 2027', Y27), ('FY 2028', F)):
+    for pk, L in years:
         L['pat_margin'] = L['pat'] / L['total_income']
         L['op_revenue'] = L['broking'] + L['mtf']
         L['treasury_rev'] = L[TREASURY[b]]
         L['other_inc'] = L['total_income'] - L['op_revenue'] - L['treasury_rev']
         for line, v in L.items():
             out[(pk, line, '')] = v
+        if pk == 'FY 2029':                # a P&L column only: no valuation
+            continue
         eps = L['pat'] / shares
         for s, x in zip(SCENARIOS, pe):
             price = x * eps
