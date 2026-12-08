@@ -1,6 +1,8 @@
 -- "Save as default" on the dashboard's Brokers PAT Predictor and Valuation Model tabs (AB, 8 Dec 2026: no gate for the
 -- reader, saved for everyone, and the engine publishes at the saved values on its next run).
--- NOT APPLIED YET.
+-- APPLIED 8 Dec 2026 (AB: "Yes, apply and push") as migration sb_input_defaults, without this file's begin / commit.
+-- Checked after: the tables and functions exist, the November ones are gone, anon can call the save but cannot
+-- write the table or set the hash, and a save answers "Saving is not set up yet" until the hash is set.
 --
 -- It answers the review of the November Save (sucaanalytics-max/ExchangesDash#91, closed by migration
 -- 20261114_sb_pat_save_revoke_anon.sql):
