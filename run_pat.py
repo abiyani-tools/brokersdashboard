@@ -73,9 +73,11 @@ def local_history(broker):
 def valuation(b, m, daily, prices, assumptions, facts):
     """The valuation model on top of a PAT model m; None (with a warning) when its inputs are missing."""
     A = P.Assume(assumptions, b)
-    targets = {s: m['valuation'][('FY 2028', s)]['target_today'] for s in P.SCENARIOS}
+    # the ADR leg: FY 2029's target price today (AB, 8 Dec 2026: FY29 PAT discounted to FY27, then to today)
+    fy = 'FY 2029' if ('FY 2029', P.SCENARIOS[0]) in m['valuation'] else 'FY 2028'
+    targets = {s: m['valuation'][(fy, s)]['target_today'] for s in P.SCENARIOS}
     try:
-        return V.build(b, daily, prices, targets, A, V.pe_quarters(facts, A), m['shares_cr'])
+        return V.build(b, daily, prices, targets, A, V.pe_quarters(facts, A), m['shares_cr'], target_fy=fy)
     except (V.ValuationInputMissing, P.PatInputMissing) as e:
         print(f'::warning title=Valuation {b} skipped::{e}')
         return None
@@ -277,7 +279,9 @@ def report(m, run_id, val=None):
                  + ('total_costs', 'pbt', 'tax', 'pat', 'mtf_book', 'op_revenue', 'treasury_rev', 'other_inc')):
         L.append(f'| {P.LABELS[line]} | ' + ' | '.join('' if per[c].get(line) is None else f'{per[c][line]:,.1f}' for c in cols) + ' |')
     L += ['', '## Valuation', '', '| | Bear | Base | Bull |', '|---|---:|---:|---:|']
-    for pk in ('FY 2027', 'FY 2028'):
+    for pk in ('FY 2027', 'FY 2028', 'FY 2029'):
+        if (pk, 'base') not in m['valuation']:
+            continue
         for k in ('eps', 'pe', 'price_fwd', 'price_disc', 'target_today', 'upside'):
             if pk == 'FY 2027' and k == 'target_today':
                 continue
@@ -300,7 +304,7 @@ def report(m, run_id, val=None):
               f"- Regression: price = {r['slope']:.3f} × {val['dma_days']}-day ADR + {r['intercept']:.2f}, R² {r['r2']:.3f}, "
               f"{r['n']} days {r['fit_from']} to {r['fit_to']}",
               f"- Ratio: price ÷ {val['dma_days']}-day ADR mean {q['mean']:.3f}, SD {q['sd']:.3f} (STDEV.P), {q['n']} days",
-              '- ADR: the FY 2028 target price today above']
+              f"- ADR: the {val.get('target_fy', 'FY 2028')} target price today above"]
         if val['pe']:
             for k, w in val['pe']['windows'].items():
                 if w:

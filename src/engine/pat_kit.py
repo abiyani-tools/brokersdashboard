@@ -14,7 +14,7 @@ None = the published in_mtf_qoq_growth, or g for a run published before that row
 Lines that do not depend on g (Angel: distribution, treasury, other and the cost lines other than finance and fees &
 commission; Groww: lending, other operating, other, employee, depreciation; FY 2026; trading days; shares; close) are
 the published values. FY 2029 (AB, 8 Dec 2026), when the run publishes k_fy29_days, follows FY 2028 by the same rules
-(a P&L column only, no valuation). No I/O here.
+and is valued the same way, discounted two years to FY 2027 (÷ (1 + disc)²) then to today. No I/O here.
 """
 from __future__ import annotations
 
@@ -170,13 +170,11 @@ def recompute(kit, g, pe, disc, today, gm=None, g29=None, gm29=None):
         L['other_inc'] = L['total_income'] - L['op_revenue'] - L['treasury_rev']
         for line, v in L.items():
             out[(pk, line, '')] = v
-        if pk == 'FY 2029':                # a P&L column only: no valuation
-            continue
         eps = L['pat'] / shares
         for s, x in zip(SCENARIOS, pe):
             price = x * eps
-            disc1 = price / (1 + disc)
-            target = disc1 / (1 + today) if pk == 'FY 2028' else disc1    # FY 2027: one discount step (as build())
+            disc1 = price / (1 + disc) ** (2 if pk == 'FY 2029' else 1)   # FY 2029: two years to FY 2027 (as build())
+            target = disc1 / (1 + today) if pk != 'FY 2027' else disc1     # FY 2027: one discount step
             for line, v in (('eps', eps), ('pe', x), ('price_fwd', price), ('price_disc', disc1),
                             ('target_today', target), ('upside', target / close - 1)):
                 out[(pk, line, s)] = v

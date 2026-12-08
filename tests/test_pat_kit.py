@@ -217,7 +217,15 @@ class TestPatKit(unittest.TestCase):
             if b == 'GROWW':
                 self.assertGreaterEqual(f29['finance'], 4 * 4.71 - TOL)
             rows = P.rows(m, 'run-x')
-            self.assertFalse([r for r in rows if r['period_key'] == 'FY 2029' and r['scenario']], 'FY29 has no valuation')
+            # FY29's valuation (AB, 8 Dec 2026): FY29 PAT × the same P/E, ÷ (1 + d)² to FY27, then ÷ (1 + today)
+            d_, t_ = A(b, 'pat_discount_fwd'), A(b, 'pat_discount_today')
+            for s, x in zip(P.SCENARIOS, m['kit']['pe']):
+                v = m['valuation'][('FY 2029', s)]
+                self.assertAlmostEqual(v['eps'], f29['pat'] / m['shares_cr'], delta=TOL, msg=b)
+                self.assertAlmostEqual(v['price_disc'], x * v['eps'] / (1 + d_) ** 2, delta=TOL, msg=b)
+                self.assertAlmostEqual(v['target_today'], v['price_disc'] / (1 + t_), delta=TOL, msg=b)
+                v28 = m['valuation'][('FY 2028', s)]
+                self.assertAlmostEqual(v28['target_today'], x * v28['eps'] / (1 + d_) / (1 + t_), delta=TOL, msg=b)
             kit = K.kit_from_rows(rows)
             d = kit['defaults']
             self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, (b, 'FY29'))

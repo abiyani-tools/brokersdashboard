@@ -325,8 +325,8 @@ def covered(first_day, start):
     return dt.date.fromisoformat(first_day) <= dt.date.fromisoformat(start) + dt.timedelta(days=COVER_SLACK_DAYS)
 
 
-def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=None):
-    """A: assumption reader (src.engine.pat.Assume) with the val_* keys. pat_targets: {scenario: FY 2028 target
+def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=None, target_fy='FY 2028'):
+    """A: assumption reader (src.engine.pat.Assume) with the val_* keys. pat_targets: {scenario: target_fy's target
     price today} from the PAT model. Returns the model dict that lines() flattens: one valuation per covered window."""
     start = str(A('val_series_start'))
     dma_days = int(A('val_dma_days'))
@@ -378,7 +378,7 @@ def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=Non
                 if b:
                     bands[key] = b
             pe = dict(series=series, windows=bands)
-    return dict(broker=broker, as_of=as_of, adr_now=adr_now, adr_quarter=q, adr_quarter_days=qdays, band=band,
+    return dict(broker=broker, as_of=as_of, adr_now=adr_now, target_fy=target_fy, adr_quarter=q, adr_quarter_days=qdays, band=band,
                 weights=w, close=close, windows=windows, rows=rows, pe=pe, start=start, dma_days=dma_days,
                 # the workbook window, flat, for the report and callers that want one answer
                 regression=base['regression'], ratio=base['ratio'], values=base['values'], net=base['net'],
@@ -414,7 +414,7 @@ def lines(model, run_id):
             'ratio': {
                 'bear': f"({rat['mean']:.3f} − {rat['sd']:.3f}) × {a:.2f}", 'base': f"{rat['mean']:.3f} × {a:.2f}",
                 'bull': f"({rat['mean']:.3f} + {rat['sd']:.3f}) × {a:.2f}"},
-            'adr': {s: 'PAT model FY 2028 target price today (sb_pat_lines)' for s in SCENARIOS},
+            'adr': {s: f"PAT model {model.get('target_fy', 'FY 2028')} target price today (sb_pat_lines)" for s in SCENARIOS},
         }
         for m in METHODS:
             for s in SCENARIOS:

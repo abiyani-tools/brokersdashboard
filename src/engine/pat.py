@@ -17,7 +17,9 @@ approved on 5 Nov 2026 (docs/PAT_Model.md):
     pat_mtf_qoq_growth for MTF; without a pat_mtf_qoq_growth row MTF grows at the broking rate
   - FY29 (AB, 8 Dec 2026) continues the ADR growth path four more quarters and takes every other line from FY28
     by FY28's own rule and growth rates (Groww's finance: FY28's cost plus new borrowing, not below 4 × the floor);
-    it is a P&L column only: the predictor and the valuation stay on FY28. FY29's quarters compound from Q4 FY28's ADR
+    and has its own valuation (AB, 8 Dec 2026): FY29 PAT × the same P/E, discounted two years to FY27 at
+    pat_discount_fwd (÷ (1 + d)²), then to today; the Valuation Model's ADR leg reads FY29's target price today.
+    FY29's quarters compound from Q4 FY28's ADR
     at their own QoQ rates, pat_adr_qoq_growth_fy29 / pat_mtf_qoq_growth_fy29 (FY28's rates when absent)
 Every number is in Rs Cr (per-share figures in Rs). Each output line carries its rule in words.
 
@@ -601,17 +603,17 @@ def build(broker, facts, daily, assumptions, close, shares=None, holidays=None):
     pe = A.pe()
     disc, today = A('pat_discount_fwd'), A('pat_discount_today')
     val = {}
-    for period, L in (('FY 2027', fy27), ('FY 2028', F)):
+    # FY27: one discount step; FY28: to FY27, then today; FY29 (AB, 8 Dec 2026): two years to FY27 (÷ (1 + d)²), then today
+    for period, L, years in (('FY 2027', fy27, 1), ('FY 2028', F, 1), ('FY 2029', F29, 2)):
         L['pat_margin'] = L['pat'] / L['total_income']
         eps = L['pat'] / shares_cr
         for s, x in zip(SCENARIOS, pe):
             price = x * eps
-            d1 = price / (1 + disc)
-            tgt = d1 / (1 + today) if period == 'FY 2028' else d1
+            d1 = price / (1 + disc) ** years
+            tgt = d1 / (1 + today) if period != 'FY 2027' else d1
             val[(period, s)] = dict(eps=eps, pe=x, price_fwd=price, price_disc=d1, target_today=tgt,
                                     upside=tgt / close['price'] - 1)
     kit.update(pe=pe, discount_fwd=disc, discount_today=today)
-    F29['pat_margin'] = F29['pat'] / F29['total_income']      # FY29: P&L only, no valuation (the predictor is FY28's)
     return dict(broker=broker, as_of=adr.as_of, quarters=Q, fy26=fy26, fy27=fy27, fy28=F, fy29=F29, valuation=val, rules=rules,
                 shares_cr=shares_cr, close=close, ratios=dict(fees_to_broking=fee_ratio, other_exp_to_broking=oexp_ratio,
                 last4=last4), skipped=skipped, assumptions={k: (A(k), A.ref(k)) for k in A.rows}, kit=kit)

@@ -39,14 +39,16 @@ Output table: `sb_pat_lines` (`migrations/20261105_sb_pat_lines.sql`). Rs Cr thr
    (AB, 5 Nov 2026; replaces the workbook's FY28 growth of 27% broking / 35% or 50% MTF); depository with broking; distribution / lending / other
    operating × (1 + 20% / 50%); treasury / float × 1.15; finance cost, fees & commission and Groww's other expenses
    by the same linked rules as FY27; employee, depreciation, other expenses as the workbook (× 1.12 / 1.15 / 1.10).
-   **FY29E** (AB, 8 Dec 2026): a P&L column only (no valuation). ADR continues from Q4 FY28 at FY29's own QoQ rates
+   **FY29E** (AB, 8 Dec 2026): a P&L column, valued too (step 4). ADR continues from Q4 FY28 at FY29's own QoQ rates
    (`pat_adr_qoq_growth_fy29` / `pat_mtf_qoq_growth_fy29`; FY28's rates when absent): Q1 FY29 = Q4 FY28 × (1 + g29) …
    Q4 FY29 × (1 + g29)^4, FY29 ADR = the average of the four × FY29's NSE trading days (60 + 62 + 60 + 61 = 243, the
    calendar estimated to March 2029); every other line from FY28 by FY28's rule and growth rates (finance: FY28's cost
    + funding rate × new borrowing; Groww's not below 4 × the filed floor).
-4. **Valuation** (FY27 and FY28): EPS = PAT ÷ shares; price = P/E × EPS (`pat_pe`: Angel 22 / 27 / 32, Groww
-   44.3 / 50 / 55.7); discounted by `pat_discount_fwd` (20%); FY28 a second step to today (`pat_discount_today`, 10%);
-   upside vs the latest close. The FY 2028 base target today is the ADR leg of the valuation (`src/engine/valuation.py`).
+4. **Valuation** (FY27, FY28 and FY29): EPS = PAT ÷ shares; price = P/E × EPS (`pat_pe`: Angel 22 / 27 / 32, Groww
+   44.3 / 50 / 55.7; FY29 at the same P/E); discounted by `pat_discount_fwd` (20%) to FY27, once for FY28 and twice
+   for FY29 (÷ 1.20², AB, 8 Dec 2026); FY28 and FY29 a further step to today (`pat_discount_today`, 5% from 8 Dec 2026, AB; 10% before); upside vs the
+   latest close. The ADR leg of the valuation (`src/engine/valuation.py`) is the FY 2029 target today per scenario
+   (FY 2028's before 8 Dec 2026, and for a run without FY29); its rule names the year.
 
 Output rows also carry the divisor and price behind the valuation (lines `shares` and `close`, per valuation year), so
 the dashboard needs no other table. Dashboard: ExchangesDash Brokers → PAT Predictor (`js/33-brokers-pat.js`, view
