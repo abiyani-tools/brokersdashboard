@@ -22,7 +22,9 @@
 --   2. Adds a section column ('pat' or 'valuation') to public.sb_input_saves, the log of every Save with the values
 --      it replaced (0 rows today), so any Save can be undone.
 --   3. Creates private.sb_save_token (one row: the SHA-256 of the dashboard's save token, never the token) and
---      private.sb_set_save_token(token), which AB runs once in the SQL editor; no API role can call it.
+--      private.sb_set_save_token_hash(sha256_hex), run once in the SQL editor; no API role can call it. Only the
+--      hash crosses between people: the ExchangesDash owner makes the token, keeps it in their Vercel and sends the
+--      hash, which cannot be used to save.
 --   4. Creates public.sb_save_input_defaults(broker, section, inputs, token): checks the token, the broker, the
 --      section and every value (growth −50 % … +100 % a quarter, P/E above 0 and up to 200, discounts 0 … 100 %,
 --      weights 0 … 100 % adding up to more than 0, stored scaled to add up to 1, basis 'qtd' or 'dma'; pat_* keys only
@@ -34,14 +36,17 @@
 --   Checked 8 Dec 2026 in a transaction that aborted itself (nothing kept): no token → "not set up"; a good Save of
 --   each tab writes its rows and its log line; a wrong token, another tab's key, out-of-range growth, a text growth,
 --   an unsaveable key (pat_tax_rate), an unknown broker and a bad basis are refused; no sb_assumptions row changes.
+--   The hash setter: shasum's hash of a token matches the database's digest of it; a raw token is refused.
 --   Unchanged: every sb_assumptions row (Groww's pat_mtf_qoq_growth included), private.sb_save_attempts.
 --
--- After applying, AB (once): put a random token in Vercel (Production) as BROKERS_SAVE_TOKEN and run
---   select private.sb_set_save_token('<the same token>');
+-- After applying (once):
+--   the ExchangesDash owner: TOKEN=$(openssl rand -hex 32); put it in Vercel (Production) as BROKERS_SAVE_TOKEN,
+--     redeploy, and send AB the output of: printf %s "$TOKEN" | shasum -a 256   (the hash only, never the token)
+--   AB, in the SQL editor: select private.sb_set_save_token_hash('<the 64-character hash>');
 -- in the SQL editor. Until then every Save answers "Saving is not set up yet".
 --
 -- Rolling back:
---   drop function public.sb_save_input_defaults(text, text, jsonb, text); drop function private.sb_set_save_token(text);
+--   drop function public.sb_save_input_defaults(text, text, jsonb, text); drop function private.sb_set_save_token_hash(text);
 --   drop table private.sb_save_token; drop table public.sb_input_defaults;
 --   alter table public.sb_input_saves drop column section;
 --   (the engine then reads sb_assumptions alone, as before; the November functions are in 20261113_*.sql)
@@ -77,21 +82,21 @@ create table private.sb_save_token (
 );
 revoke all on private.sb_save_token from public, anon, authenticated;
 
-create function private.sb_set_save_token(p text)
+create function private.sb_set_save_token_hash(p_hash text)
 returns void
 language plpgsql
 security definer
-set search_path = private, extensions
+set search_path = private
 as $$
 begin
-  if p is null or length(p) < 32 then
-    raise exception 'use a random token of at least 32 characters';
+  if p_hash is null or lower(trim(p_hash)) !~ '^[0-9a-f]{64}$' then
+    raise exception 'pass the SHA-256 of the token as 64 hex characters (printf %%s "$TOKEN" | shasum -a 256)';
   end if;
-  insert into private.sb_save_token (id, token_hash, set_at) values (1, encode(digest(p, 'sha256'), 'hex'), now())
+  insert into private.sb_save_token (id, token_hash, set_at) values (1, lower(trim(p_hash)), now())
   on conflict (id) do update set token_hash = excluded.token_hash, set_at = excluded.set_at;
 end;
 $$;
-revoke all on function private.sb_set_save_token(text) from public, anon, authenticated;
+revoke all on function private.sb_set_save_token_hash(text) from public, anon, authenticated;
 
 -- 4. save
 create function public.sb_save_input_defaults(p_broker text, p_section text, p_inputs jsonb, p_token text)
