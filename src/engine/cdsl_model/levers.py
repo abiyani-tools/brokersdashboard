@@ -13,6 +13,7 @@ Scenarios are overrides.  Names (workbook cell in brackets):
   txn_nowcast_avg_session, txn_q3fy27_nowcast, txn_rs_per_debit, txn_drift_raw, txn_drift   [9a B22, B24; 12 B7, B8, B9]
   ipo_growth_fy27, ipo_growth_after, ipo_base, ipo_slope, ipo_seasonality (list Q1..Q4), ipo_fee_per_record,
   ipo_h1_actual, ipo_fy26_count, ipo_appetite ({FY: x})                                      [10 B7..B18, B24, C25:F25]
+  ipo_q3fy27_count, ipo_runrate_growth_after          (ipo_mode 'runrate' only; not workbook cells)
   online_growth_h2fy27, online_taper, online_growth_fy28/29/30, online_base, online_slope    [11 B7..B13]
   ecas_growth, evoting_growth, other_operating                                               [13 B7, B8, B9]
   treasury_yield, dps, payout, capex, treasury_start                                         [13 B13, B14, B15, B16, B17]

@@ -52,6 +52,10 @@ META = {
     'ipo_h1_actual': ('10_IPO_CA!B7:B18 (H1 count block)', 'count', 'Main-board IPOs actually listed in H1 FY27 (Q1 + Q2), from SUMIFS over the monthly list'),
     'ipo_fy26_count': ('10_IPO_CA!B7:B18 (FY26 count block)', 'count', 'FY26 main-board IPO count'),
     'ipo_appetite': ('10_IPO_CA!C25:F25', 'x', 'Appetite multiplier on IPO income per FY (1.0 = fitted level)'),
+    'ipo_q3fy27_count': ('not a workbook cell: data/extracted/cdsl_ipo_listings_q3fy27.json', 'count',
+                         'Q3FY27 main-board IPOs listed + scheduled (StockScans, 9 Dec 2026); used only by switch ipo_runrate'),
+    'ipo_runrate_growth_after': ('not a workbook cell: ipo_ca.RUNRATE_GROWTH_AFTER', 'fraction a year',
+                                 'FY28-FY30 main-board IPO count growth under switch ipo_runrate (AB, 9 Dec 2026)'),
     'ecas_growth': ('13_Other_Income!B7', 'fraction a year', 'e-CAS income growth'),
     'evoting_growth': ('13_Other_Income!B8', 'fraction a year', 'e-voting income growth'),
     'other_operating': ('13_Other_Income!B9', 'Rs cr a quarter', 'AVERAGE(F50:F53): other income ex investment, e-CAS and e-voting'),
@@ -93,10 +97,14 @@ def collect():
     rows = []
     for key, base, val in flatten(levers):
         cell, unit, rule = META[base]
+        if cell.startswith('not a workbook cell'):        # ipo_runrate levers (AB, 9 Dec 2026)
+            rationale, set_by = '%s. Rule: %s.' % (cell, rule), 'AB'
+        else:
+            rationale = '%s. Rule: %s. Workbook %s, saved %s.' % (cell, rule, fx['meta']['workbook'].rsplit('/', 1)[-1],
+                                                                 fx['meta']['mtime'][:10])
+            set_by = 'workbook'
         rows.append(dict(key=key, effective_from=EFFECTIVE, value=stable_float(float(val)), unit=unit,
-                         rationale='%s. Rule: %s. Workbook %s, saved %s.' % (cell, rule, fx['meta']['workbook'].rsplit('/', 1)[-1],
-                                                                            fx['meta']['mtime'][:10]),
-                         set_by='workbook', set_on=EFFECTIVE))
+                         rationale=rationale, set_by=set_by, set_on=EFFECTIVE))
     return rows
 
 
@@ -104,7 +112,7 @@ def build():
     rows = collect()
     h = ['-- CDSL model levers into sb_cdsl_assumptions (seed/build_cdsl_assumptions_sql.py). DRAFT. NOT YET APPLIED.',
          "-- Needs migrations/20261204_sb_cdsl_tables.sql applied first, and AB's OK (CLAUDE.md rule 7).",
-         "-- %d rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'). Upsert on (key, effective_from)." % len(rows)]
+         "-- %d rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the two ipo_runrate levers set_by 'AB'). Upsert on (key, effective_from)." % len(rows)]
     s = '\n'.join(h) + '\n\nbegin;\n\n'
     s += 'insert into public.sb_cdsl_assumptions (key, effective_from, value, unit, rationale, set_by, set_on) values\n'
     s += ',\n'.join("  (%s, '%s'::date, %s, %s, %s, %s, '%s'::date)" % (lit(r['key']), r['effective_from'], lit(r['value']),

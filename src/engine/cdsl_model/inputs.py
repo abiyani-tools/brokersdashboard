@@ -24,6 +24,7 @@ Date keys are ISO 'YYYY-MM-DD'. Units: Rs crore unless stated; accounts in lakh;
 from __future__ import annotations
 
 import json
+import os
 
 from .periods import QUARTERS, QCOLS, quarter_key_from_label
 
@@ -268,6 +269,15 @@ def load_workbook_inputs(fixture_path):
             aic[it.split()[2]] = float(r['value'])
     inp['m2_inputs'] = {'bo_accounts_monthly_lakh': bo, 'billed_folios_cr': billed, 'reported_aic_cr': aic}
     refs['m2_inputs'] = 'AIC_method1_backtest.csv input rows (fixture backtests.AIC_method1_backtest)'
+
+    # ---- not in the workbook: Q3FY27 main-board listings for ipo_mode 'runrate' (switch ipo_runrate) --------------
+    from .ipo_ca import q3fy27_listings, LISTINGS_Q3FY27
+    lst = q3fy27_listings()
+    inp['ipo']['q3fy27_listings'] = {
+        'count': len(lst['listings']), 'listed': sum(1 for r in lst['listings'] if r['status'] == 'listed'),
+        'scheduled': sum(1 for r in lst['listings'] if r['status'] == 'scheduled'), 'as_of': lst['as_of'],
+        'source': lst['source']}
+    refs['ipo']['q3fy27_listings'] = 'data/extracted/' + os.path.basename(LISTINGS_Q3FY27)
     return inp
 
 

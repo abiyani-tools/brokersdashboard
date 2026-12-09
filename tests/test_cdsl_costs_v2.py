@@ -182,7 +182,7 @@ def test_cli_published_run_is_v2(tmp_path):
                         '--prices', str(tmp_path / 'none.csv')], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr
     run = json.loads((out / 'run.json').read_text())
-    assert run['switches_named'] == ['costs_v2'] and run['switches_on']['costs_mode'] == 'v2' and run['parity_pass']
+    assert run['switches_named'] == ['costs_v2', 'ipo_runrate'] and run['switches_on']['costs_mode'] == 'v2' and run['switches_on']['ipo_mode'] == 'runrate' and run['parity_pass']
     lines = json.loads((out / 'model_lines.json').read_text())
     assert {l['line'] for l in lines if l['line'].startswith('v2_')} >= {'v2_employee', 'v2_depreciation', 'v2_capex'}
     assert all(l['sort_order'] >= 1000 for l in lines if l['line'].startswith('v2_'))
@@ -191,11 +191,11 @@ def test_cli_published_run_is_v2(tmp_path):
 
 
 def test_published_switches_and_run_folders():
-    assert P.PUBLISHED_SWITCHES == ('costs_v2',) and C2.DEFAULTS['kyc_pct_online'] == 0.175
+    assert P.PUBLISHED_SWITCHES == ('costs_v2', 'ipo_runrate') and C2.DEFAULTS['kyc_pct_online'] == 0.175
     d = os.path.join(ROOT, 'out', 'cdsl')
     pub = json.load(open(os.path.join(d, 'run_2026-12-04', 'run.json')))
     par = json.load(open(os.path.join(d, 'run_2026-12-04_parity', 'run.json')))
-    assert pub['switches_named'] == ['costs_v2'] and pub['parity_pass'] and 'switches_named' not in par
+    assert pub['switches_named'] == ['costs_v2', 'ipo_runrate'] and pub['parity_pass'] and 'switches_named' not in par
     assert par['parity_cells'] == 1044 and par['parity_mismatches'] == 0
     assert not os.path.exists(os.path.join(d, 'run_2026-12-04_costs_v2'))
     for run in ('run_2026-12-04', 'run_2026-12-04_parity'):
@@ -215,7 +215,9 @@ def test_cli_parity_flag_writes_the_workbook_run(tmp_path):
 def test_vectors_fixture_has_the_costs_v2_case():
     doc = json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'cdsl_model_vectors.json')))
     cv = doc['costs_v2']
-    assert [c['name'] for c in cv['cases']] == ['costs_v2_base', 'costs_v2_overrides']
+    assert [c['name'] for c in cv['cases']] == ['costs_v2_base', 'costs_v2_overrides', 'costs_v2_ipo_runrate',
+                                                 'costs_v2_ipo_runrate_overrides']
+    assert cv['cases'][2]['switches']['ipo_mode'] == 'runrate'
     base = cv['cases'][0]
     assert base['rows']['47']['FY28'] == pytest.approx(R[47]['FY28'])
     assert base['v2_levers']['g_employee'] == pytest.approx(V['g_employee'])

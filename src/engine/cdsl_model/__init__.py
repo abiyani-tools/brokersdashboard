@@ -11,6 +11,7 @@ Row numbers are the 9_PL_Model rows (10..62).  Switches (all default to workbook
   aic_source   'm1' | 'm2' | 'avg'        (m1 = holders method, m2 = BO-accounts method)
   m2_k_choice  'last' | 'mean4' | 'trend' (folios per account used by m2 for FY28+ bills)
   costs_mode   'workbook' | 'v2'          ('v2' = the switch costs_v2, see costs_v2.py; levers 'v2_<name>' override its inputs)
+  ipo_mode     'workbook' | 'runrate'     ('runrate' = the switch ipo_runrate: Q3FY27 from known listings, see ipo_ca.py)
   txn_nowcast_source 'typed'              (live nowcast from src/engine/cdsl.py is a later switch)
 """
 from __future__ import annotations

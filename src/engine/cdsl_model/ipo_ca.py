@@ -23,11 +23,27 @@ Parity quirks
   QUIRK_IPO_H1_ACTUAL        D34/E34 = (FY27E count - H1 actual) x Q3 or Q4 share / (Q3 + Q4 shares);
                              negative if H1 exceeds the annual estimate.
   QUIRK_IPO_FY24_TYPED       E48:F51 typed FY24 values (BO accounts, revenue).
+
+Switch ipo_mode 'runrate' (named switch `ipo_runrate`, not in the workbook; AB approved 9 Dec 2026)
+  The workbook back-solves H2FY27 as (FY26 count x 1.41 - H1 actual), giving Q3FY27 56 and Q4FY27 26.5 IPOs, while
+  Q3FY27 actually lists about 42 (Oct 18, Nov 7, Dec about 17) against 63 in Q2FY27.  Under 'runrate':
+    Q3FY27 = listed + scheduled main-board IPOs (lever ipo_q3fy27_count, data/extracted/cdsl_ipo_listings_q3fy27.json);
+    Q4FY27 = Q3FY27 x Q4 share / Q3 share (the Q3 run-rate carried with the usual Q3 -> Q4 seasonal step);
+    FY27 count = H1 actual + Q3 + Q4; FY28..FY30 = previous FY x (1 + ipo_runrate_growth_after, 10%), x seasonality.
+  Rs-per-IPO, base, appetite and demerger fees are unchanged.
 """
 from __future__ import annotations
 
+import json
+import os
+
 from .periods import QUARTERS, N_ACTUAL, fy_of, quarter_end_date
 from .stats import ols
+
+LISTINGS_Q3FY27 = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data', 'extracted',
+                              'cdsl_ipo_listings_q3fy27.json')
+RUNRATE_GROWTH_AFTER = 0.10     # FY28..FY30 main-board IPO growth under ipo_mode 'runrate' (AB, 9 Dec 2026)
+IPO_MODES = ('workbook', 'runrate')
 
 CAL_QUARTERS = ['Q%dFY%d' % (q, fy) for fy in (24, 25, 26) for q in (1, 2, 3, 4)] + ['Q1FY27', 'Q2FY27']  # rows 48..61
 
@@ -41,6 +57,12 @@ def demerger_fees_by_quarter(inputs, qkey, share, fee=None):
     """SUMIFS($I$74:$I$89, $D$74:$D$89, key), I = holders x share x Rs per record / 10^7."""
     fee = inputs['ipo']['fee_per_record_rs'] if fee is None else fee
     return sum(d['holders'] * share * fee / 10 ** 7 for d in inputs['ipo']['demergers'] if d['quarter'] == qkey)
+
+
+def q3fy27_listings(path=LISTINGS_Q3FY27):
+    """Main-board listings in Q3FY27 (listed + scheduled), as of the file's as_of date."""
+    with open(path) as fh:
+        return json.load(fh)
 
 
 def calibration(inputs, share, fee=None):
@@ -92,6 +114,9 @@ def levers(inputs, share, overrides=None):
                                 + main_board_count_by_quarter(inputs, 'Q2FY27'))
     L['ipo_fy26_count'] = ov.get('ipo_fy26_count', ann['FY26'])
     L['ipo_appetite'] = ov.get('ipo_appetite', dict(inputs['ipo']['appetite_factor']))
+    # ipo_mode 'runrate' only (no effect on the workbook run)
+    L['ipo_q3fy27_count'] = ov.get('ipo_q3fy27_count', inputs['ipo']['q3fy27_listings']['count'])
+    L['ipo_runrate_growth_after'] = ov.get('ipo_runrate_growth_after', RUNRATE_GROWTH_AFTER)
     return L
 
 
@@ -105,15 +130,35 @@ def annual_counts(L):
     return out
 
 
-def project(inputs, L, accounts_lakh, share):
-    """Rows 34-41 for the 14 estimate quarters. accounts_lakh = {qkey: P&L row 62}."""
+def annual_counts_runrate(L):
+    """FY27..FY30 main-board IPOs under ipo_mode 'runrate' (FY27 = H1 actual + Q3 known + Q4 from the Q3 run-rate)."""
     s = L['ipo_seasonality']
-    ann = annual_counts(L)
+    q3 = L['ipo_q3fy27_count']
+    q4 = q3 * s[3] / s[2]
+    c = L['ipo_h1_actual'] + q3 + q4
+    out = {'FY27': c}
+    for fy in ('FY28', 'FY29', 'FY30'):
+        c = c * (1 + L['ipo_runrate_growth_after'])
+        out[fy] = c
+    return out, {'Q3FY27': q3, 'Q4FY27': q4}
+
+
+def project(inputs, L, accounts_lakh, share, mode='workbook'):
+    """Rows 34-41 for the 14 estimate quarters. accounts_lakh = {qkey: P&L row 62}. mode: 'workbook' | 'runrate'."""
+    if mode not in IPO_MODES:
+        raise NotImplementedError("ipo_mode '%s' (known: %s)" % (mode, ', '.join(IPO_MODES)))
+    s = L['ipo_seasonality']
+    if mode == 'runrate':
+        ann, fy27_q = annual_counts_runrate(L)
+    else:
+        ann, fy27_q = annual_counts(L), None
     out = {r: {} for r in (34, 35, 36, 37, 38, 39, 40, 41)}
     for q in QUARTERS[N_ACTUAL:]:
         fy = fy_of(q)
         qn = int(q[1])
-        if fy == 'FY27':       # QUIRK_IPO_H1_ACTUAL
+        if fy27_q and q in fy27_q:
+            out[34][q] = fy27_q[q]
+        elif fy == 'FY27':     # QUIRK_IPO_H1_ACTUAL
             out[34][q] = (ann['FY27'] - L['ipo_h1_actual']) * s[qn - 1] / (s[2] + s[3])
         else:
             out[34][q] = ann[fy] * s[qn - 1]
