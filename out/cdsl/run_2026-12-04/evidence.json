@@ -6440,6 +6440,21 @@
   "payload": {
    "annual": {
     "r23": {
+     "FY20": {
+      "v": 77.48,
+      "src": "CDSL Annual Report FY21 (consolidated financial statements) (AR_2020_2021.pdf, sha256 b5a687014bd56f08\u2026) p.194, Note 18 Revenue from operations, Rs lakh 7,748.47 /100, column comparative March 31, 2020",
+      "type": "annual_report"
+     },
+     "FY21": {
+      "v": 86.12,
+      "src": "CDSL Annual Report FY21 (consolidated financial statements) (AR_2020_2021.pdf, sha256 b5a687014bd56f08\u2026) p.194, Note 18 Revenue from operations, Rs lakh 8,611.89 /100, column year ended March 31, 2021",
+      "type": "annual_report"
+     },
+     "FY22": {
+      "v": 115.4,
+      "src": "CDSL Annual Report FY23 (consolidated financial statements) (AR_22694_CDSL_2022_2023_08082023182850.pdf, sha256 481a79b44d6031be\u2026) p.263, Note 19 Revenue from contracts with customers (Revenue from operations), Rs lakh 11,540.21 /100, column comparative March 31, 2022",
+      "type": "annual_report"
+     },
      "FY23": {
       "v": 183.22,
       "src": "CDSL Annual Report FY23 (consolidated financial statements) (date n/e, CDSL_AR_FY23.pdf, sha256 481a79b44d6031be\u2026) p.263, Note 19 Revenue from operations, row 'Annual Issuer charges'",
@@ -7430,7 +7445,7 @@
     "annual": "FY25",
     "quarterly": "Q1 FY25"
    },
-   "note": "Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec 2026); no line split for those years, only totals. Other income (r27) is on the model's basis: total income less the four revenue lines. EPS before the 1:1 bonus (Aug 2024) is halved, marked derived.",
+   "note": "Actuals before the run, by model line. FY23-FY24 and Q1 FY23-Q4 FY24: CDSL filings (annual reports, Reg 33 results, investor decks; page in each source). FY19-FY22: StockScans connector, consolidated (AB, 6 Dec 2026); no line split for those years, only totals, except AIC FY20-FY22 from the annual reports. Other income (r27) is on the model's basis: total income less the four revenue lines. EPS before the 1:1 bonus (Aug 2024) is halved, marked derived.",
    "source_refs": [
     "CDSL_AIC_Method2_Workings.xlsx (saved 2026-12-04, sha256 2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6)",
     "data/extracted/cdsl_pl_history.json (filing or deck page in every fact)",

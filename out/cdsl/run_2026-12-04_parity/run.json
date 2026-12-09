@@ -1,6 +1,6 @@
 {
  "broker": "CDSL",
- "engine_version": "08779f4",
+ "engine_version": "b57eee9",
  "parity_pass": true,
  "parity_cells": 1044,
  "parity_mismatches": 0,
@@ -9,7 +9,8 @@
   "m2_k_choice": "last",
   "m2_basis": "monthly",
   "costs_mode": "workbook",
-  "txn_nowcast_source": "typed"
+  "txn_nowcast_source": "typed",
+  "ipo_mode": "workbook"
  },
  "as_of": "2026-12-04",
  "notes": "CDSL model (parity, workbook 4 Dec 2026)",

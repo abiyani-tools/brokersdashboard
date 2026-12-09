@@ -1,6 +1,6 @@
 -- CDSL model levers into sb_cdsl_assumptions (seed/build_cdsl_assumptions_sql.py). DRAFT. NOT YET APPLIED.
 -- Needs migrations/20261204_sb_cdsl_tables.sql applied first, and AB's OK (CLAUDE.md rule 7).
--- 77 rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'). Upsert on (key, effective_from).
+-- 79 rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the two ipo_runrate levers set_by 'AB'). Upsert on (key, effective_from).
 
 begin;
 
@@ -56,6 +56,8 @@ insert into public.sb_cdsl_assumptions (key, effective_from, value, unit, ration
   ('ipo_appetite.FY28', '2026-12-04'::date, 1.0, 'x', '10_IPO_CA!C25:F25. Rule: Appetite multiplier on IPO income per FY (1.0 = fitted level). Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('ipo_appetite.FY29', '2026-12-04'::date, 1.0, 'x', '10_IPO_CA!C25:F25. Rule: Appetite multiplier on IPO income per FY (1.0 = fitted level). Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('ipo_appetite.FY30', '2026-12-04'::date, 1.0, 'x', '10_IPO_CA!C25:F25. Rule: Appetite multiplier on IPO income per FY (1.0 = fitted level). Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
+  ('ipo_q3fy27_count', '2026-12-04'::date, 42.0, 'count', 'not a workbook cell: data/extracted/cdsl_ipo_listings_q3fy27.json. Rule: Q3FY27 main-board IPOs listed + scheduled (StockScans, 9 Dec 2026); used only by switch ipo_runrate.', 'AB', '2026-12-04'::date),
+  ('ipo_runrate_growth_after', '2026-12-04'::date, 0.1, 'fraction a year', 'not a workbook cell: ipo_ca.RUNRATE_GROWTH_AFTER. Rule: FY28-FY30 main-board IPO count growth under switch ipo_runrate (AB, 9 Dec 2026).', 'AB', '2026-12-04'::date),
   ('ecas_growth', '2026-12-04'::date, 0.05, 'fraction a year', '13_Other_Income!B7. Rule: e-CAS income growth. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('evoting_growth', '2026-12-04'::date, 0.1, 'fraction a year', '13_Other_Income!B8. Rule: e-voting income growth. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('other_operating', '2026-12-04'::date, 8.61, 'Rs cr a quarter', '13_Other_Income!B9. Rule: AVERAGE(F50:F53): other income ex investment, e-CAS and e-voting. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),

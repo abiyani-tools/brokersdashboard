@@ -323,7 +323,8 @@
     "demergers": "10_IPO_CA!A74:F89 (D quarter, E holders, F as-of)",
     "calibration_typed_fy24": "10_IPO_CA!E48:F51",
     "fee_per_record_rs": "10_IPO_CA!B17",
-    "appetite_factor": "10_IPO_CA!C25:F25"
+    "appetite_factor": "10_IPO_CA!C25:F25",
+    "q3fy27_listings": "data/extracted/cdsl_ipo_listings_q3fy27.json"
    },
    "online": {
     "taper": "11_Online_Data!B8"
@@ -2124,6 +2125,13 @@
     "FY28": 1,
     "FY29": 1,
     "FY30": 1
+   },
+   "q3fy27_listings": {
+    "count": 42,
+    "listed": 29,
+    "scheduled": 13,
+    "as_of": "2026-12-09",
+    "source": "StockScans IPO lists (getIpoList mainboard: listed, live), read 9 Dec 2026; https://www.stockscans.in/ipo"
    }
   },
   "online": {
@@ -2316,6 +2324,8 @@
    "FY29": 1,
    "FY30": 1
   },
+  "ipo_q3fy27_count": 42,
+  "ipo_runrate_growth_after": 0.1,
   "ecas_growth": 0.05,
   "evoting_growth": 0.1,
   "other_operating": 8.61,
@@ -2354,7 +2364,8 @@
   "m2_k_choice": "last",
   "m2_basis": "monthly",
   "costs_mode": "v2",
-  "txn_nowcast_source": "typed"
+  "txn_nowcast_source": "typed",
+  "ipo_mode": "runrate"
  },
  "costs_v2": {
   "evidence": {

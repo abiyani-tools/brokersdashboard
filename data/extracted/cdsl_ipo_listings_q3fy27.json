@@ -1,0 +1,219 @@
+{
+ "description": "Main-board IPO listings in Q3FY27 (Oct-Dec 2026), by listing date: listed, plus issues with a fixed listing date (open, closed awaiting listing, or upcoming with dates). Used by the ipo_runrate switch (ipo_ca.py) as the Q3FY27 main-board IPO count. Same basis as 10_IPO_CA rows 121-163 (Oct-26 = 18 matches).",
+ "quarter": "Q3FY27",
+ "as_of": "2026-12-09",
+ "source": "StockScans IPO lists (getIpoList mainboard: listed, live), read 9 Dec 2026; https://www.stockscans.in/ipo",
+ "note": "Scheduled issues that slip past 31 Dec 2026, or late-December issues not yet announced, change the count: refresh at quarter end.",
+ "listings": [
+  {
+   "listing_date": "2026-10-01",
+   "name": "A-One Steels India Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-01",
+   "name": "Moneyview Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-05",
+   "name": "AceVector Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-05",
+   "name": "German Green Steel & Power Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-05",
+   "name": "Orient Cables (India) Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-05",
+   "name": "Runwal Enterprises Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-06",
+   "name": "Shah Investor's Home Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-06",
+   "name": "SRIT India Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-08",
+   "name": "Nityas Gems & Jewellery Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-08",
+   "name": "Vishal Nirmiti Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-21",
+   "name": "HD Fire Protect Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-22",
+   "name": "Fusion CX Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-23",
+   "name": "Bonfiglioli Transmissions Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-23",
+   "name": "Sahajanand Medical Technologies Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-23",
+   "name": "Tonbo Imaging India Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-23",
+   "name": "Zetwerk Manufacturing Businesses Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-28",
+   "name": "Jio Platforms Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-10-28",
+   "name": "Paras Healthcare Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-02",
+   "name": "EAAA India Alternatives Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-03",
+   "name": "BLS Polymers Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-03",
+   "name": "SFC Environmental Technologies Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-04",
+   "name": "M. K. Sons Fine Jewels Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-05",
+   "name": "Bombay Coated and Special Steels Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-26",
+   "name": "Crystal Crop Protection Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-11-27",
+   "name": "Mahanadi Coalfields Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-12-03",
+   "name": "Foodlink F&B Holdings (India) Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-12-08",
+   "name": "Matangi Rubber Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-12-09",
+   "name": "Monomark Engineering India Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-12-09",
+   "name": "Swara Baby Products Ltd",
+   "status": "listed"
+  },
+  {
+   "listing_date": "2026-12-10",
+   "name": "Encube Ethicals Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-11",
+   "name": "Integris Medtech Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-11",
+   "name": "Tmc Transformers India Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-11",
+   "name": "Travelstack Tech Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-14",
+   "name": "Gujarat Victory Forgings Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-15",
+   "name": "Mehta Hitech Industries Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-15",
+   "name": "Milestone Gears Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-16",
+   "name": "Incred Holdings Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-16",
+   "name": "Veritas Finance Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-17",
+   "name": "Lalbaba Engineering Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-17",
+   "name": "Social Worth Technologies Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-18",
+   "name": "Atomberg Technologies Ltd",
+   "status": "scheduled"
+  },
+  {
+   "listing_date": "2026-12-18",
+   "name": "Oravel Stays Ltd",
+   "status": "scheduled"
+  }
+ ]
+}

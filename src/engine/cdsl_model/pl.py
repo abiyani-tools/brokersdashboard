@@ -24,7 +24,7 @@ from .levers import compute_levers
 from .periods import (QUARTERS, FYS, N_ACTUAL, fy_of, quarters_of_fy, quarter_end_date)
 
 DEFAULT_SWITCHES = {'aic_source': 'm1', 'm2_k_choice': 'last', 'm2_basis': 'monthly',
-                    'costs_mode': 'workbook', 'txn_nowcast_source': 'typed'}
+                    'costs_mode': 'workbook', 'txn_nowcast_source': 'typed', 'ipo_mode': 'workbook'}
 
 SUM_ROWS = (23, 24, 25, 26, 27, 30, 31, 36, 37, 38, 39, 40, 45, 46, 47, 50)
 SUM_ROWS_EST_ONLY = (28, 29)          # FY27..FY30 only
@@ -75,7 +75,7 @@ def run(inputs, levers=None, switches=None, v2_evidence=None):
     # ---- sheet 12, 10, 13 (non-sequential parts) ----
     accounts_est = {q: rows[62][q] for q in est}
     tx = txn.project(inputs, L, accounts_est)
-    ip = ipo_ca.project(inputs, L, accounts_est, L['share'])
+    ip = ipo_ca.project(inputs, L, accounts_est, L['share'], sw['ipo_mode'])
     cas = cas_other.project(inputs, L)
     for q in est:
         rows[24][q] = tx[19][q]

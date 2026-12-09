@@ -5,7 +5,7 @@
 Writes: the workbook inputs (plain JSON), the default levers, the base run's `rows` (every row x period), five
 scenarios (seeded random lever overrides, random.Random(20261204); every one varies the Nifty view, a, b, share,
 k growth, residual, employee/IT levers, IPO growth, IPO appetite, the txn drift, the AIC source and the m2 k choice)
-each with its full `rows`, the back-tests of both AIC methods, the costs_v2 case (evidence + two runs), and SYNTHETIC valuation unit vectors (made-up
+each with its full `rows`, the back-tests of both AIC methods, the costs_v2 case (evidence + four runs, two of them with the ipo_runrate switch), and SYNTHETIC valuation unit vectors (made-up
 prices and EPS, not market data).  Tuple keys of the Python back-tests are written as 'rule|FY'.
 """
 from __future__ import annotations
@@ -110,10 +110,15 @@ def costs_v2_cases(inputs):
     from src.engine.cdsl_model import costs_v2 as C2
     ev = C2.load_evidence()
     cases = []
-    for name, ov in (('costs_v2_base', {}),
-                     ('costs_v2_overrides', {'v2_ipf_ratio': 0.043, 'v2_capex_cr_year': 90.0, 'v2_g_employee': 0.12,
-                                             'v2_dep_delta': 0.2, 'v2_impairment_pct_oprev': 0.012})):
-        res = run_model(inputs, ov or None, {'costs_mode': 'v2'}, ev)
+    for name, ov, ipo_mode in (('costs_v2_base', {}, 'workbook'),
+                               ('costs_v2_overrides', {'v2_ipf_ratio': 0.043, 'v2_capex_cr_year': 90.0, 'v2_g_employee': 0.12,
+                                                       'v2_dep_delta': 0.2, 'v2_impairment_pct_oprev': 0.012}, 'workbook'),
+                               # the published run (costs_v2 + ipo_runrate), and ipo_runrate with its own levers moved
+                               ('costs_v2_ipo_runrate', {}, 'runrate'),
+                               ('costs_v2_ipo_runrate_overrides', {'ipo_q3fy27_count': 35, 'ipo_runrate_growth_after': 0.15},
+                                'runrate')):
+        sw = {'costs_mode': 'v2'} if ipo_mode == 'workbook' else {'costs_mode': 'v2', 'ipo_mode': ipo_mode}
+        res = run_model(inputs, ov or None, sw, ev)
         v2 = res['v2']
         cases.append({'name': name, 'levers': plain(ov), 'switches': res['switches'], 'rows': plain(res['rows']),
                       'tag': res['tag'], 'v2_levers': plain(v2['levers']), 'components': plain(v2['components']),
@@ -121,6 +126,14 @@ def costs_v2_cases(inputs):
     return {'_about': 'costs_v2 vectors: evidence = data/extracted AR facts as read by costs_v2.load_evidence(); '
                       'each case = run_model(inputs, levers, {costs_mode: v2}, evidence)',
             'evidence': plain(ev), 'cases': cases}
+
+
+def ipo_runrate_case(inputs):
+    """Workbook costs + the ipo_runrate switch: the dashboard's 'Cost mode: Workbook' run once the published base is
+    costs_v2 + ipo_runrate (the cost bridge keeps the IPO switch)."""
+    sw = {'ipo_mode': 'runrate'}
+    res = run_model(inputs, None, sw)
+    return {'switches': res['switches'], 'rows': plain(res['rows']), 'tag': res['tag']}
 
 
 def build():
@@ -132,7 +145,7 @@ def build():
             'inputs': plain(inputs), 'levers': plain(levers), 'switches': base['switches'],
             'base': {'rows': plain(base['rows']), 'tag': base['tag']},
             'scenarios': scenarios(inputs, levers), 'backtests': backtests(inputs),
-            'valuation': valuation_vectors(), 'costs_v2': costs_v2_cases(inputs)}
+            'valuation': valuation_vectors(), 'costs_v2': costs_v2_cases(inputs), 'ipo_runrate': ipo_runrate_case(inputs)}
 
 
 def main(dst=OUT):
