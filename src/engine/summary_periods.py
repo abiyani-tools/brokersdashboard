@@ -34,6 +34,8 @@ BROKER_SELECTIONS = {
 }
 SEGMENT_PANELS = ('F&O', 'Cash', 'Commodities', 'MTF', 'MTF (net)', 'Transaction charges')
 PANELS = ('Consolidated', 'Broking', 'MTF', 'F&O', 'Cash', 'Commodities')
+# Week-table row: the average of the latest Monday … Friday of each segment (GuardedSeg.latest_weekdays)
+LATEST_WEEKDAYS_LABEL = 'Latest Mon–Fri average'
 
 
 def panels_of(segs):
@@ -140,6 +142,14 @@ class GuardedSeg(Seg):
         if have < n:
             return Insufficient(f"{self.name} {WEEKDAYS[k]} x{n}: {have} dates")
         return super().weekday(k, n)
+
+    def latest_weekdays(self):
+        import datetime as dt
+        have = {dt.date.fromisoformat(d).weekday() for d in self._filtered(self.s)}
+        missing = [WEEKDAYS[k] for k in range(5) if k not in have]
+        if missing:
+            return Insufficient(f"{self.name} latest Mon-Fri: no {', '.join(missing)}")
+        return super().latest_weekdays()
 
 
 def keyfn_for(label):
@@ -294,7 +304,11 @@ def asof_rows(segs, panel, as_of):
     rows = [r('Week', 'Last 5 trading days', w[0], 'WoW', _cmp(w[0], w[1], 'WoW')),
             r('Week', 'Last 5 trading days | vs 45D', w[0], 'vs last 45 days', _cmp(w[0], w[2], 'vs 45D')),
             r('Week', 'Previous 5 trading days', w[1]), r('Week', 'Last 45 trading days', w[2]),
-            r('Week', 'Last 20 trading days', w[3])]
+            r('Week', 'Last 20 trading days', w[3]),
+            # as the exchange Revenue Summary's Week table (AB, 2 Dec 2026): last 10 days, and the latest of
+            # each weekday averaged ("Mon–Fri Avg (Latest)"). Live rows only; the parity grid has neither.
+            r('Week', 'Last 10 trading days', v(lambda s: s.lastn(10))),
+            r('Week', LATEST_WEEKDAYS_LABEL, v(lambda s: s.latest_weekdays()))]
     for k, d in enumerate(WEEKDAYS):
         latest, a3, a10 = (v(lambda s, n=n: s.weekday(k, n)) for n in (1, 3, 10))
         rows += [r('Weekday', d, latest, 'vs avg of last 3', _cmp(latest, a3, f'{d} vs 3')),

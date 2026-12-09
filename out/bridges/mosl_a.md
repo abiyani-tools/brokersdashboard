@@ -178,7 +178,7 @@ Parameters that moved:
 | MTF | share of industry book | Q2 FY 2027 | 0.0578 | 0.0635 | +9.974% |
 | MTF | share of industry book | Q3 FY 2027 | — | 0.0635 |  |
 
-Week / weekday tables (as of the last date) that changed: 150 rows over all panels; the Consolidated panel:
+Week / weekday tables (as of the last date) that changed: 162 rows over all panels; the Consolidated panel:
 
 | Panel | Table | Row | Before | After |
 |---|---|---|---:|---:|
@@ -187,6 +187,8 @@ Week / weekday tables (as of the last date) that changed: 150 rows over all pane
 | Consolidated | Week | Previous 5 trading days | 9.529330 | 9.998240 |
 | Consolidated | Week | Last 45 trading days | 8.526564 | 9.189508 |
 | Consolidated | Week | Last 20 trading days | 9.053290 | 9.699266 |
+| Consolidated | Week | Last 10 trading days | 9.305612 | 9.886610 |
+| Consolidated | Week | Latest Mon–Fri average | 9.356851 | 10.069555 |
 | Consolidated | Weekday | Monday | 9.706808 | 10.577803 |
 | Consolidated | Weekday | Monday | vs 10 | 9.706808 | 10.577803 |
 | Consolidated | Weekday | Average of last 3 Mondays | 8.532289 | 9.257750 |

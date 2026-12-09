@@ -124,3 +124,35 @@ def test_parity_publish_rows_carry_the_selection(run):
     assert ('Cash', 'M', 'FY 2026 February') in sel and ('MTF', 'asof', '2026-10-21') in sel
     keys = [(r['panel'], r['period_type'], r['period_key'], r['table_name'], r['row_label']) for r in rows]
     assert len(keys) == len(set(keys))
+
+
+def test_week_table_last_10_days_and_latest_weekdays(live_rows):
+    """The two rows added to match the exchange Week table (AB, 2 Dec 2026), recomputed from the daily series."""
+    import datetime as dt
+    segs = SP.make_segments(daily.run(load_snapshot(SNAP))['daily'], guarded=True, calendar=load_snapshot(SNAP).cal)
+    asof = '2026-10-21'
+    for name in ('F&O', 'Cash', 'Commodities', 'MTF'):
+        seg = segs[name]
+        s = seg._filtered(seg.s)
+        days = sorted(s)
+        assert _row(live_rows, name, 'asof', asof, 'Last 10 trading days')['value'] == pytest.approx(mean(s[d] for d in days[-10:]), rel=1e-12)
+        latest = {}
+        for d in reversed(days):
+            latest.setdefault(dt.date.fromisoformat(d).weekday(), d)
+        assert sorted(latest)[:5] == [0, 1, 2, 3, 4]
+        want = mean(s[latest[k]] for k in range(5))
+        assert _row(live_rows, name, 'asof', asof, SP.LATEST_WEEKDAYS_LABEL)['value'] == pytest.approx(want, rel=1e-12)
+    get = lambda p, lab: _row(live_rows, p, 'asof', asof, lab)['value']
+    for lab in ('Last 10 trading days', SP.LATEST_WEEKDAYS_LABEL):
+        assert get('Broking', lab) == pytest.approx(get('F&O', lab) + get('Cash', lab) + get('Commodities', lab), rel=1e-12)
+        assert get('Consolidated', lab) == pytest.approx(get('Broking', lab) + get('MTF', lab), rel=1e-12)
+
+
+def test_latest_weekdays_needs_every_weekday():
+    seg = SP.GuardedSeg('X', {'2026-10-19': 1.0, '2026-10-20': 2.0, '2026-10-21': 3.0}, ['2026-10-19', '2026-10-20', '2026-10-21'])
+    got = seg.latest_weekdays()
+    assert SP.is_insufficient(got) and 'Thursday' in str(got) and 'Friday' in str(got)
+    full = SP.GuardedSeg('X', {'2026-10-13': 9.0, '2026-10-16': 5.0, '2026-10-17': 7.0, '2026-10-19': 1.0, '2026-10-20': 2.0,
+                               '2026-10-21': 3.0, '2026-10-22': 4.0}, [])
+    # 13 Oct is a Tuesday superseded by 20 Oct; 17 Oct is a Saturday (a Budget-day session), left out
+    assert full.latest_weekdays() == pytest.approx(mean([1.0, 2.0, 3.0, 4.0, 5.0]))

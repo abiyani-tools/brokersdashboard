@@ -123,6 +123,16 @@ class Seg:
         ds = sorted((d for d in s if dt.date.fromisoformat(d).weekday() == k), reverse=True)[:n]
         return mean(s[d] for d in ds)
 
+    def latest_weekdays(self):
+        """Average of the latest Monday, Tuesday, Wednesday, Thursday and Friday: one of each weekday, so a
+        holiday that repeats a weekday in the last 5 trading days cannot skew it. On the Week table's series
+        (self.s, as lastn), not the weekday table's (self.w), so it compares with the last 5 days."""
+        s = self._filtered(self.s)
+        latest = {}
+        for d in sorted(s, reverse=True):
+            latest.setdefault(dt.date.fromisoformat(d).weekday(), d)
+        return mean(s[latest[k]] for k in range(5))
+
 
 def build(daily, broker='ANGELONE'):
     spec = SPECS[broker]
