@@ -64,7 +64,8 @@ def run(I):
 
     # ── Commodities ──
     mcx = I.series('mcx', 'contracts')
-    comm_m, comm_tr, comm_tr_q = C.calib_comm(I, _sum_by(mcx, fy_month_of))
+    comm_m, comm_tr, comm_tr_q = C.calib_comm(I, _sum_by(mcx, fy_month_of),
+                                              _sum_by({d: 1 for d, v in mcx.items() if v}, fy_month_of))
     res['calib']['comm_month'], res['calib']['comm_take_rate'] = comm_m, (comm_tr, comm_tr_q)
     comm = {}
     q_rates = SW.quarter_comm_rates(I, tr) if 'f' in I.switches else None    # switch f (D3)

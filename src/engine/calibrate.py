@@ -167,7 +167,7 @@ def calib_cash(I, daily_trades_by_quarter, tr):
 
 
 # ── Commodities: Commodities!U14:AB44, take rate AI11 ──
-def calib_comm(I, mcx_by_month):
+def calib_comm(I, mcx_by_month, mcx_days_by_month=None):
     months = month_seq('FY 2025 April', month_end(I, 'FY 2027 October'))     # rows 14-44
     aa_src = I.fact[('share_comm', 'Commodities')]                       # AA hardcoded (14-37, 41, 42)
     ws_f = I.fact[('share_comm', 'Working sheet - Angel One')]          # AA38:AA40 = WS F165:F167
@@ -176,10 +176,14 @@ def calib_comm(I, mcx_by_month):
         from .switches import extend_monthly
         aa_src = extend_monthly(I, 'share_comm', aa_src, also_present=(ws_f,))
         ws_c = extend_monthly(I, 'total_orders', ws_c)
-    out, prev, cpos = {}, None, []
+    out, prev, cpos, per_day = {}, None, [], []
+    vol = 'l' in I.switches                                              # live (l): volume-adjusted projection
     for m in months:
         q = quarter_of_month(m)
         r = {'mcx_contracts': mcx_by_month.get(m)}                       # W
+        if vol and r['mcx_contracts'] and (mcx_days_by_month or {}).get(m):
+            r['mcx_days'] = mcx_days_by_month[m]
+            r['mcx_per_day'] = r['mcx_contracts'] / 1e6 / r['mcx_days']  # Mn contracts per MCX trading day
         # share AA
         if m in aa_src:
             r['share'], r['share_rule'] = aa_src[m], 'actual'
@@ -197,6 +201,14 @@ def calib_comm(I, mcx_by_month):
             r['cpo'] = (r['mcx_contracts'] / 1e6) / r['mkt_orders']      # Z = (W/1e6) / X
             r['regime'], r['rule'] = 'actual', 'Z = (W/1e6) / (Y/AA)'
             cpos.append(r['cpo'])
+            if vol:
+                per_day.append(r['mcx_per_day'])
+        elif vol and 'mcx_per_day' in r:                                 # live (l)
+            from .switches import comm_cpo_volume_adjusted
+            r['cpo'], r['beta'] = comm_cpo_volume_adjusted(cpos, per_day, r['mcx_per_day'])
+            r['rule'], r['regime'] = 'avg_last_3_actual x (MCX/day / its 3M avg)^beta', 'projected'
+        elif vol:                                                        # live (l), no MCX days yet: carry
+            r['cpo'], r['rule'], r['regime'] = prev['cpo'], 'carry', 'projected'
         else:
             nproj = sum(1 for v in out.values() if v['regime'] == 'projected')
             if nproj == 0:

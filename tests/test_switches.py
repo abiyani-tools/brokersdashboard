@@ -351,7 +351,7 @@ def test_switch_j_moves_only_mtf_and_only_before_q3_fy27_through_the_share():
 
 
 def test_switch_j_does_not_touch_parity_or_the_other_switches():
-    assert SW.ORDER == 'abcdefghijk' and SW.check('j') == frozenset('j')
+    assert SW.ORDER == 'abcdefghijkl' and SW.check('j') == frozenset('j')
     SW.check('abcdefghij')
     # j off: switches a-i give the previous MTF calibration (no new keys, override kept)
     q = _mtf_q('abcdefghi')
@@ -403,3 +403,39 @@ def test_switch_k_moves_only_projected_fo_days():
     changed = [d for d in ra['daily']['fo'] if ra['daily']['fo'][d] != rb['daily']['fo'][d]]
     assert changed and all(ra['daily']['fo'][d]['regime'] == 'projected' for d in changed)
     assert SW.check('k') == frozenset('k') and SW.cumulative('k') == (frozenset('abcdefghij'), frozenset('abcdefghijk'))
+
+
+def test_switch_l_projected_comm_cpo_is_the_3m_avg_scaled_by_mcx_volume():
+    from math import log
+    from statistics import mean
+    before = daily.run(load_snapshot(SNAP, 'abcdefghijk', REVIEWED))['calib']['comm_month']
+    after = daily.run(load_snapshot(SNAP, 'abcdefghijkl', REVIEWED))['calib']['comm_month']
+    actual = [m for m, r in after.items() if r['regime'] == 'actual']
+    proj = [m for m, r in after.items() if r['regime'] == 'projected']
+    assert actual[0] == 'FY 2025 April' and actual[-1] == 'FY 2027 September' and proj[0] == 'FY 2027 October'
+    for m in actual:                                                    # reported months are untouched
+        assert after[m]['cpo'] == before[m]['cpo']
+    m0 = proj[0]                                                        # October: 14 MCX days to 21 Oct in the snapshot
+    assert after[m0]['mcx_days'] == 14
+    assert after[m0]['mcx_per_day'] == pytest.approx(after[m0]['mcx_contracts'] / 1e6 / 14, rel=1e-15)
+    x = [log(after[m]['mcx_per_day']) for m in actual]; y = [log(after[m]['cpo']) for m in actual]
+    beta = sum((a - mean(x)) * (b - mean(y)) for a, b in zip(x, y)) / sum((a - mean(x)) ** 2 for a in x)
+    assert after[m0]['beta'] == pytest.approx(beta, rel=1e-12) and 0.3 < beta < 0.5
+    want = mean(after[m]['cpo'] for m in actual[-3:]) * (
+        after[m0]['mcx_per_day'] / mean(after[m]['mcx_per_day'] for m in actual[-3:])) ** beta
+    assert after[m0]['cpo'] == pytest.approx(want, rel=1e-12)
+    assert before[m0]['cpo'] == pytest.approx(mean(before[m]['cpo'] for m in actual[-3:]), rel=1e-15)   # Z41 without l
+    assert after[m0]['cpo'] > before[m0]['cpo']                         # October MCX volume above the Jul-Sep average
+
+
+def test_switch_l_moves_only_projected_comm_days():
+    ra = daily.run(load_snapshot(SNAP, 'abcdefghijk', REVIEWED))
+    rb = daily.run(load_snapshot(SNAP, 'abcdefghijkl', REVIEWED))
+    for seg in ('fo', 'cash', 'mtf'):
+        assert ra['daily'][seg] == rb['daily'][seg], seg
+    changed = [d for d in ra['daily']['comm'] if ra['daily']['comm'][d] != rb['daily']['comm'][d]]
+    assert changed and all(ra['daily']['comm'][d]['regime'] == 'projected' for d in changed)
+    for d in changed:                                                   # orders and revenue scale by old CPO / new CPO
+        k = ra['daily']['comm'][d]['cpo'] / rb['daily']['comm'][d]['cpo']
+        assert rb['daily']['comm'][d]['rev_mn'] == pytest.approx(ra['daily']['comm'][d]['rev_mn'] * k, rel=1e-12)
+    assert SW.check('l') == frozenset('l') and SW.cumulative('l') == (frozenset('abcdefghijk'), frozenset('abcdefghijkl'))

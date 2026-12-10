@@ -1,0 +1,93 @@
+month    CPO    MCX Mn/day  days  VIX
+2024-04    6.61      2.62    22  11.74
+2024-05    7.06      3.11    23  20.14
+2024-06    6.21      3.23    20  15.56
+2024-07    5.64      3.21    23  13.54
+2024-08    6.95      3.96    21  14.90
+2024-09    8.61      4.89    21  13.29
+2024-10    5.87      4.06    22  13.93
+2024-11    7.36      4.20    21  15.26
+2024-12    8.13      4.21    21  14.02
+2025-01    6.88      4.17    23  16.00
+2025-02    6.74      3.88    21  14.52
+2025-03    6.62      3.80    21  13.44
+2025-04    6.79      4.84    21  16.83
+2025-05    5.78      4.45    22  18.02
+2025-06    6.82      5.04    21  14.31
+2025-07    6.94      4.69    23  11.65
+2025-08    7.99      5.23    20  11.96
+2025-09    8.77      6.37    22  10.68
+2025-10    8.36      8.49    22  11.06
+2025-11    9.01      9.27    20  12.30
+2025-12    9.29      9.67    22  10.20
+2026-01    7.92     11.38    21  11.95
+2026-02    8.30      9.97    21  12.91
+2026-03   10.50     11.66    22  22.11
+2026-04   11.74     13.18    21  19.97
+2026-05   11.53     14.51    21  17.76
+2026-06   14.84     17.89    22  14.54
+2026-07   11.91     17.85    23  12.82
+2026-08   13.65     20.00    21  11.48
+2026-09   14.62     23.93    22  11.99
+
+Trend: +2.6% a month (r = +0.83); first 6 months avg 6.85, last 6 13.05
+Monthly change s.d. 15.0%, autocorrelation -0.34
+
+## 1 month(s) ahead: targets 2025-04 .. 2026-09 (n = 18); beta re-estimated from earlier months only
+| Method | Mean abs error | RMSE | Bias |
+|---|---:|---:|---:|
+| Switch l: 3M avg x (MCX/day / its 3M avg)^beta | 9.9% | 12.2% | +1.8% |
+| Last month x (MCX/day / last month)^beta | 10.3% | 12.2% | +1.1% |
+| 2M avg | 11.0% | 13.4% | +6.1% |
+| Last month | 11.2% | 13.4% | +4.4% |
+| 3M avg | 11.9% | 14.3% | +7.7% |
+| Engine rule now (3M, 2M+proj, carry) | 11.9% | 14.3% | +7.7% |
+| 6M avg | 15.7% | 18.5% | +12.2% |
+| 12M avg | 20.5% | 24.5% | +18.3% |
+Switch l vs engine rule: better in 12/18 months, +2.02pp, sign-flip p = 0.116
+Latest 9 months only: Last month 13.9%, 3M avg 14.1%, Engine rule now (3M, 2M+proj, carry) 14.1%, Switch l: 3M avg x (MCX/day / its 3M avg)^beta 11.2%
+Last month vs 3M avg: 3M better in 8/18, sign-flip p = 0.66
+
+## 2 month(s) ahead: targets 2025-05 .. 2026-09 (n = 17); beta re-estimated from earlier months only
+| Method | Mean abs error | RMSE | Bias |
+|---|---:|---:|---:|
+| Switch l: 3M avg x (MCX/day / its 3M avg)^beta | 11.7% | 14.8% | +3.8% |
+| Last month x (MCX/day / last month)^beta | 13.1% | 15.1% | +3.0% |
+| 2M avg | 14.2% | 17.2% | +10.2% |
+| Last month | 14.2% | 17.0% | +8.8% |
+| Engine rule now (3M, 2M+proj, carry) | 14.7% | 17.6% | +10.9% |
+| 3M avg | 15.9% | 18.8% | +12.2% |
+| 6M avg | 19.2% | 22.4% | +16.4% |
+| 12M avg | 24.2% | 28.2% | +22.0% |
+Switch l vs engine rule: better in 12/17 months, +2.98pp, sign-flip p = 0.059
+
+## 3 month(s) ahead: targets 2025-06 .. 2026-09 (n = 16); beta re-estimated from earlier months only
+| Method | Mean abs error | RMSE | Bias |
+|---|---:|---:|---:|
+| Switch l: 3M avg x (MCX/day / its 3M avg)^beta | 12.9% | 16.3% | +6.8% |
+| Last month x (MCX/day / last month)^beta | 13.5% | 16.4% | +5.4% |
+| Last month | 15.7% | 20.3% | +13.8% |
+| 2M avg | 17.6% | 21.6% | +16.1% |
+| Engine rule now (3M, 2M+proj, carry) | 18.2% | 22.0% | +16.7% |
+| 3M avg | 19.2% | 22.8% | +17.9% |
+| 6M avg | 22.2% | 25.7% | +21.7% |
+| 12M avg | 26.9% | 31.6% | +26.8% |
+Switch l vs engine rule: better in 13/16 months, +5.30pp, sign-flip p = 0.021
+
+## India VIX
+Level: corr(CPO, VIX) = -0.03, p = 0.87
+Detrended level: corr(ln CPO less trend, VIX) = +0.09, p = 0.64
+Changes: corr(% chg CPO, VIX change monthly avg, points) = +0.09, p = 0.63
+Changes: corr(% chg CPO, VIX change month-end, points) = +0.09, p = 0.65
+Changes: corr(% chg CPO, VIX change monthly avg, %) = +0.07, p = 0.72
+VIX change with MCX volume held fixed: partial r = -0.02
+
+## MCX volume
+Level: corr(ln CPO, ln MCX/day) = +0.92; beta (levels, all 30 months) = 0.3955
+Changes: corr(% chg CPO, % chg MCX/day) = +0.55, p = 0.003; slope 0.70
+
+## Live months now (last actual Sep-26)
+3M avg Jul-Sep = 13.3952; MCX/day 3M avg = 20.5938 Mn; beta = 0.3955
+2026-10: MCX 25.72 Mn/day (21 days) -> CPO 13.3952 -> 14.6255; commodity orders and revenue x 0.9159
+2026-11: MCX 30.35 Mn/day (22 days) -> CPO 13.8890 -> 15.6154; commodity orders and revenue x 0.8894
+2026-12: MCX 17.11 Mn/day (7 days) -> CPO 13.8890 -> 12.4491; commodity orders and revenue x 1.1157

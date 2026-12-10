@@ -444,8 +444,11 @@ def test_angel_and_groww_dry_run_output_is_byte_identical_to_before_mosl(monkeyp
     # All four moved on 10 Dec 2026 with Angel switch k (October F&O CPO = mean of Jul-Sep, Groww borrows it): 96 rows
     # each in Angel's 1,827 and Groww's 1,302, all F&O / Broking / Consolidated in October, Q3 FY27, FY 2027 and as-of;
     # reports differ in those figures and the switch letters. Was ab06a0b1..., c586391f..., f93fb8fb..., 996bccad...
-    assert got == {'summary_rows.json': 'e1922b2a2ccf5d0e9e070b05344918dc', 'report.md': 'dffe2641798484b0e6b7b8d5892864e9',
-                   'groww/summary_rows.json': 'fa1b70aee656b3a9a63eff86fc293cc9',
-                   'groww/report.md': 'c6c37652bdc945d614f06a0c80e738dd'}
+    # All four moved on 10 Dec 2026 with Angel switch l (projected commodity CPO scaled by MCX volume, Groww borrows it):
+    # 96 rows each, all Commodities / Broking / Consolidated in October, Q3 FY27, FY 2027 and as-of; both
+    # reports differ in those figures and the switch letters. Was e1922b2a..., dffe2641..., fa1b70ae..., c6c37652...
+    assert got == {'summary_rows.json': '349852c188a12c1a93cb8b02314716e7', 'report.md': 'c48549ac4329dab7809c45d00c581de0',
+                   'groww/summary_rows.json': '7911d8e9694b9155e7287b1802940d7d',
+                   'groww/report.md': 'de256b907471bbeadf33e69c073037be'}
     # groww/report.md moved on 30 Nov 2026 with g-k signed off (was 3d33abc2...): only the switch letters in two lines
     # ('g-abcdefgijk', 'IR switches ik'); g-k is a no-op on this fixture (one IR capture), the summary rows are unchanged.

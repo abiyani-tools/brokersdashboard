@@ -1,11 +1,11 @@
-"""Parity → live switches (LIVE_SPEC §4), one per letter, applied in order a → k.
+"""Parity → live switches (LIVE_SPEC §4), one per letter, applied in order a → l.
 
 A cell switch replaces workbook cells (as read through Inputs.ws) with reviewed disclosure facts.
 Every replacement must resolve to a fact with status 'reviewed' and the same unit as the seed it
 replaces; anything else raises. With no switches on, Inputs behaves exactly as in parity mode.
 """
 WS = 'Working sheet - Angel One'
-ORDER = 'abcdefghijk'
+ORDER = 'abcdefghijkl'
 
 # switch -> {(sheet, col, row): (metric, period_key)}
 CELL_SWITCHES = {
@@ -57,6 +57,13 @@ PROJECTION_SWITCHES = {
     #     disclosed total orders = the mean of the last 3 actual months, then carried; the workbook carries the last
     #     actual month (H52:H56). Groww borrows this monthly CPO (groww.py), so its F&O moves with it.
     'k': 'fo_cpo_avg_last_3_months',
+    # (l) AB, 10 Dec 2026: commodity contracts per order (Commodities!Z) for every projected month = the mean of the
+    #     last 3 actual months x (that month's MCX contracts per trading day / the same 3 months' average)^beta, beta =
+    #     slope of ln CPO on ln MCX contracts/day over all actual months. The workbook uses Z41 (avg of last 3),
+    #     Z42 (avg of last 2 and Z41), then carries, so extra MCX volume all became extra Angel orders. Backtest
+    #     (out/analysis/comm_cpo_volume): 1/2/3 months ahead error 9.9/11.7/12.9% vs 11.9/14.7/18.2%. Groww
+    #     borrows this monthly CPO (groww.py), so its commodity moves with it.
+    'l': 'comm_cpo_volume_adjusted',
 }
 
 # switch -> a quarter the workbook has no column for, built from reviewed facts, and the pins it moves
@@ -263,3 +270,18 @@ def mtf_basis(I, q, pin_book, override):
             raise SwitchError(f'switch j: avg_funding_book {q} is in {f.unit!r}, expected Rs Mn (fact {f.fact_id})')
         return f.value / 10, f'fact {f.fact_id}', None
     return pin_book, 'pin', None
+
+
+def comm_volume_beta(cpos, per_day):
+    """(l) OLS slope of ln(commodity contracts per order) on ln(MCX contracts per trading day), actual months."""
+    from math import log
+    x, y = [log(v) for v in per_day], [log(v) for v in cpos]
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    return sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+
+
+def comm_cpo_volume_adjusted(cpos, per_day, per_day_now):
+    """(l) mean of the last 3 actual CPOs x (MCX contracts/day now / their 3-month average)^beta -> (cpo, beta)."""
+    from statistics import mean
+    beta = comm_volume_beta(cpos, per_day)
+    return mean(cpos[-3:]) * (per_day_now / mean(per_day[-3:])) ** beta, beta

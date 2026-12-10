@@ -33,6 +33,8 @@ def calibration_rows(run_id, calib):
         add('comm', 'M', m, 'share', r['share'], 'actual' if r['share_rule'].startswith('actual') else 'projected', r['share_rule'])
         add('comm', 'M', m, 'mcx_contracts', r.get('mcx_contracts'), 'actual', 'sum of MCX contracts')
         add('comm', 'M', m, 'comm_orders_mn', r.get('comm_orders'), 'actual', 'total orders x commodity %')
+        add('comm', 'M', m, 'mcx_per_day_mn', r.get('mcx_per_day'), 'actual', 'MCX contracts / MCX trading days (switch l)')
+        add('comm', 'M', m, 'cpo_volume_beta', r.get('beta'), 'projected', 'slope ln CPO on ln MCX/day, actual months (switch l)')
     if 'comm_take_rate_q' in calib:                                    # live switch f: each quarter's own rate
         from .inputs import quarter_of_month
         from .switches import comm_rate_for
