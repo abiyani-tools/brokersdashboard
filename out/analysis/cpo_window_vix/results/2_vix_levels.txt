@@ -1,0 +1,10 @@
+Post-break sample Jan-25..Nov-26, n=23
+1) Level: corr(CPO, avg VIX) = -0.05  t=-0.22  permutation p=0.827
+2) ln CPO on trend + VIX: VIX coef -0.30% per VIX point (t=-0.51); trend +1.04%/month (t=+3.79); R2=0.42
+3) Changes: corr(% chg CPO, chg VIX) = -0.11  t=-0.50  permutation p=0.614  (n=22)
+4) Lead: corr(% chg CPO this month, chg VIX last month) = -0.12  p=0.602
+5) CPO by VIX bucket: VIX<13 mean 13.65 (n=11); 13-15 12.29 (n=4); >=15 13.56 (n=8)
+6) Changes: corr(% chg CPO, % chg market contracts/day) = +0.76  t=+5.19  p=0.000
+7) % chg CPO on chg VIX + % chg mkt/day: VIX -1.21%/pt (t=-2.41); mkt elasticity +0.54 (t=+6.20); R2=0.67
+8) corr(ln market contracts/day, VIX) level = +0.23
+9) Pooled Jun-24..Nov-26 (n=29), ln CPO on post-SEBI dummy + VIX: VIX -0.31%/pt (t=-0.39); dummy -48% (t=-12.3)
