@@ -351,7 +351,7 @@ def test_switch_j_moves_only_mtf_and_only_before_q3_fy27_through_the_share():
 
 
 def test_switch_j_does_not_touch_parity_or_the_other_switches():
-    assert SW.ORDER == 'abcdefghij' and SW.check('j') == frozenset('j')
+    assert SW.ORDER == 'abcdefghijk' and SW.check('j') == frozenset('j')
     SW.check('abcdefghij')
     # j off: switches a-i give the previous MTF calibration (no new keys, override kept)
     q = _mtf_q('abcdefghi')
@@ -376,3 +376,30 @@ def test_bridge_j_is_reproducible_and_lists_the_pins_kept():
     assert {r['period'] for r in b['rows']} >= {'FY 2027', 'Q2 FY 2027', 'FY 2027 October', 'FY 2026', 'Q1 FY 2027'}
     non_mtf = [r for r in b['rows'] if r['panel'] in ('Broking', 'F&O', 'Cash', 'Commodities')]
     assert all(r['delta'] == 0 for r in non_mtf)
+
+
+# ── (k) F&O contracts per order: first unreported month = mean of the last 3 actual months, then carried ──
+def test_switch_k_first_projected_month_is_the_mean_of_the_last_3_actual_cpos():
+    from statistics import mean
+    before = daily.run(load_snapshot(SNAP, 'abcdefghij', REVIEWED))['calib']['fo_month']
+    after = daily.run(load_snapshot(SNAP, 'abcdefghijk', REVIEWED))['calib']['fo_month']
+    actual = [m for m, r in after.items() if r['regime'] == 'actual']
+    proj = [m for m, r in after.items() if r['regime'] == 'projected']
+    assert proj and actual[-1] == 'FY 2027 September' and proj[0] == 'FY 2027 October'
+    for m in actual:                                                    # reported months are untouched
+        assert after[m]['cpo'] == before[m]['cpo']
+    avg3 = mean(after[m]['cpo'] for m in actual[-3:])
+    assert after[proj[0]]['cpo'] == pytest.approx(avg3, rel=1e-15) and after[proj[0]]['rule'] == 'avg_last_3_actual_months'
+    assert before[proj[0]]['cpo'] == before[actual[-1]]['cpo']           # without k: the last actual month carried
+    for m in proj[1:]:
+        assert after[m]['cpo'] == after[proj[0]]['cpo'] and after[m]['rule'] == 'carry'
+
+
+def test_switch_k_moves_only_projected_fo_days():
+    ra = daily.run(load_snapshot(SNAP, 'abcdefghij', REVIEWED))
+    rb = daily.run(load_snapshot(SNAP, 'abcdefghijk', REVIEWED))
+    for seg in ('cash', 'comm', 'mtf'):
+        assert ra['daily'][seg] == rb['daily'][seg], seg
+    changed = [d for d in ra['daily']['fo'] if ra['daily']['fo'][d] != rb['daily']['fo'][d]]
+    assert changed and all(ra['daily']['fo'][d]['regime'] == 'projected' for d in changed)
+    assert SW.check('k') == frozenset('k') and SW.cumulative('k') == (frozenset('abcdefghij'), frozenset('abcdefghijk'))
