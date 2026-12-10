@@ -1,0 +1,14 @@
+
+1 month ahead 2025-07..2026-11 (n=17)
+  3M avg x (volume + VIX vs 3M avg), rolling betas     5.3%  RMSE 7.2%
+  Last month x (volume + VIX), rolling betas           5.6%  RMSE 7.4%
+  3M avg x VIX only, rolling beta                      5.9%  RMSE 7.2%
+  3M avg                                               6.5%  RMSE 7.7%
+
+1 month ahead 2026-01..2026-11 (n=11)
+  3M avg x VIX only, rolling beta                      6.2%  RMSE 7.6%
+  3M avg x (volume + VIX vs 3M avg), rolling betas     6.2%  RMSE 8.1%
+  3M avg                                               6.2%  RMSE 7.5%
+  Last month x (volume + VIX), rolling betas           6.8%  RMSE 8.7%
+
+Full-sample fit: CPO %chg = 54% x volume %chg -1.21% per VIX point

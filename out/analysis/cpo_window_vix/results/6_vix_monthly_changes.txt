@@ -1,0 +1,45 @@
+
+### Post-break only (n=22 monthly changes, 2025-02 .. 2026-11)
+| VIX change measure | Pearson r | p (permutation) | Spearman | Slope: CPO %chg per unit | r after removing market volume |
+|---|---:|---:|---:|---:|---:|
+| Monthly avg, points | -0.11 | 0.61 | -0.15 | -0.41% per pt | -0.48 |
+| Monthly avg, % | -0.09 | 0.67 | -0.15 | -0.05% per 1% VIX | -0.51 |
+| Month-end close, points | -0.04 | 0.85 | +0.08 | -0.10% per pt | -0.47 |
+| Month-end close, % | +0.00 | 1.00 | +0.04 | +0.00% per 1% VIX | -0.53 |
+| Previous month's month-end change (lead) | -0.12 | 0.60 | -0.34 | | |
+VIX avg up >1pt: n=7, CPO -3.4% avg, rose in 2/7  |  flat ±1pt: n=4, +2.5%  |  down >1pt: n=11, +0.0%, rose in 8/11
+market volume %chg vs CPO %chg: r=+0.76; VIX avg pts vs volume %chg: r=+0.26
+
+### Post-break + 2024 same-regime months (n=25 monthly changes, 2024-09 .. 2026-11)
+| VIX change measure | Pearson r | p (permutation) | Spearman | Slope: CPO %chg per unit | r after removing market volume |
+|---|---:|---:|---:|---:|---:|
+| Monthly avg, points | -0.13 | 0.53 | -0.23 | -0.47% per pt | -0.45 |
+| Monthly avg, % | -0.11 | 0.59 | -0.23 | -0.06% per 1% VIX | -0.48 |
+| Month-end close, points | -0.05 | 0.80 | -0.01 | -0.12% per pt | -0.46 |
+| Month-end close, % | -0.01 | 0.95 | -0.03 | -0.01% per 1% VIX | -0.52 |
+| Previous month's month-end change (lead) | -0.06 | 0.75 | -0.32 | | |
+VIX avg up >1pt: n=8, CPO -3.0% avg, rose in 2/8  |  flat ±1pt: n=5, +1.5%  |  down >1pt: n=12, +0.5%, rose in 9/12
+market volume %chg vs CPO %chg: r=+0.74; VIX avg pts vs volume %chg: r=+0.23
+
+2025-02  VIX  -1.5pt  CPO  -28.1%  vol  -35.8%
+2025-03  VIX  -1.1pt  CPO  +10.4%  vol  +15.6%
+2025-04  VIX  +3.4pt  CPO   -4.8%  vol   +1.4%
+2025-05  VIX  +1.2pt  CPO   -9.8%  vol  -10.5%
+2025-06  VIX  -3.7pt  CPO   +0.9%  vol   -1.9%
+2025-07  VIX  -2.7pt  CPO  +10.2%  vol   +8.0%
+2025-08  VIX  +0.3pt  CPO   +7.0%  vol  +10.7%
+2025-09  VIX  -1.3pt  CPO   +2.0%  vol   +3.6%
+2025-10  VIX  +0.4pt  CPO   +1.3%  vol  +13.3%
+2025-11  VIX  +1.2pt  CPO   -4.0%  vol   -6.7%
+2025-12  VIX  -2.1pt  CPO   +5.3%  vol   -2.2%
+2026-01  VIX  +1.8pt  CPO   +9.0%  vol  +36.8%
+2026-02  VIX  +1.0pt  CPO   -6.1%  vol  -14.0%
+2026-03  VIX  +9.2pt  CPO   -3.5%  vol   +3.3%
+2026-04  VIX  -2.1pt  CPO   +6.1%  vol   -6.3%
+2026-05  VIX  -2.2pt  CPO   -0.5%  vol   +0.1%
+2026-06  VIX  -3.2pt  CPO   +3.1%  vol   +1.6%
+2026-07  VIX  -1.7pt  CPO   +7.7%  vol  -11.3%
+2026-08  VIX  -1.3pt  CPO  -16.6%  vol  -25.9%
+2026-09  VIX  +0.5pt  CPO   +7.8%  vol  +15.2%
+2026-10  VIX  +3.1pt  CPO  +10.5%  vol  +29.4%
+2026-11  VIX  +1.3pt  CPO  -21.0%  vol   -5.7%

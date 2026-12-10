@@ -1,0 +1,3 @@
+Last month minus 2M avg: mean abs-error gap +0.12pp, t=+0.14, sign-flip p=0.88, 2M better in 8/17 months
+Last month minus 3M avg: mean abs-error gap +0.66pp, t=+0.58, sign-flip p=0.57, 3M better in 9/17 months
+Last month minus 6M avg: mean abs-error gap +0.21pp, t=+0.15, sign-flip p=0.88, 6M better in 7/17 months
