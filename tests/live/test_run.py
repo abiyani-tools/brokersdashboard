@@ -61,7 +61,7 @@ def test_report_says_whether_the_run_was_published(run):
 def test_live_dry_run_on_the_snapshot(run):
     rep = run['report']
     assert not rep.blocking, rep.summary()
-    assert run['switches'] == 'abcdefghij' and run['as_of'] == '2026-10-21'
+    assert run['switches'] == 'abcdefghijk' and run['as_of'] == '2026-10-21'
     # known exceptions are reported, not dropped
     assert {i.dates[0].isoformat() for i in rep.find('jump', 'mcx:contracts', 'info') if not i.source} == {'2025-01-01'}
     # 1 Feb 2025 is a special session ('budget', AB 23 Oct 2026): not jump-tested at all
@@ -73,11 +73,12 @@ def test_live_dry_run_on_the_snapshot(run):
 
 
 def test_live_headline_equals_the_cumulative_bridge(run):
-    # out/bridges/j.md, the 'After' column (switches a-j)
+    # out/bridges/k.md, the 'After' column (switches a-k); before k (out/bridges/j.md): FY 2027 17.496484,
+    # October 20.318078 -- k moves only the first projected month's F&O (October on this snapshot)
     get = {(r['panel'], r['row_label']): r['value'] for r in run['rows'] if r['period_type'] in ('FY', 'Q', 'M')}
-    assert get[('Consolidated', 'FY 2027')] == pytest.approx(17.496484, abs=5e-7)
+    assert get[('Consolidated', 'FY 2027')] == pytest.approx(17.490103, abs=5e-7)
     assert get[('Consolidated', 'Q2 FY 2027')] == pytest.approx(16.495983, abs=5e-7)
-    assert get[('Consolidated', 'FY 2027 October')] == pytest.approx(20.318078, abs=5e-7)
+    assert get[('Consolidated', 'FY 2027 October')] == pytest.approx(20.250348, abs=5e-7)
 
 
 def test_new_month_after_the_workbook_grid_is_calibrated_in_live_mode(tmp_path):

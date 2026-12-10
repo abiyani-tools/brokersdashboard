@@ -1,11 +1,11 @@
-"""Parity → live switches (LIVE_SPEC §4), one per letter, applied in order a → j.
+"""Parity → live switches (LIVE_SPEC §4), one per letter, applied in order a → k.
 
 A cell switch replaces workbook cells (as read through Inputs.ws) with reviewed disclosure facts.
 Every replacement must resolve to a fact with status 'reviewed' and the same unit as the seed it
 replaces; anything else raises. With no switches on, Inputs behaves exactly as in parity mode.
 """
 WS = 'Working sheet - Angel One'
-ORDER = 'abcdefghij'
+ORDER = 'abcdefghijk'
 
 # switch -> {(sheet, col, row): (metric, period_key)}
 CELL_SWITCHES = {
@@ -53,6 +53,10 @@ PROJECTION_SWITCHES = {
     #     one with a rate carry the latest (decision Q4). A quarter before the first one with a rate
     #     (Q1 FY25: no revenue mix disclosed) uses the earliest rate, flagged as projected.
     'f': 'comm_take_rate_quarterly',
+    # (k) AB, 10 Dec 2026: F&O contracts per order (' F&O market'!H) for the first month after the last month with
+    #     disclosed total orders = the mean of the last 3 actual months, then carried; the workbook carries the last
+    #     actual month (H52:H56). Groww borrows this monthly CPO (groww.py), so its F&O moves with it.
+    'k': 'fo_cpo_avg_last_3_months',
 }
 
 # switch -> a quarter the workbook has no column for, built from reviewed facts, and the pins it moves

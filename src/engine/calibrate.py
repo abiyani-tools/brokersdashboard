@@ -82,7 +82,7 @@ def calib_fo(I, daily_contracts_by_month, tr):
         orders_src = extend_monthly(I, 'total_orders', orders_src)
     last_fo_pct_q = I.pin('fo_pct_last_actual_quarter')[1]                # Q4 FY 2026
     last_tr_q = I.pin('fo_take_rate_last_actual_quarter')[1]              # Q4 FY 2026
-    out, shares, fo_pct_hist = {}, [], []
+    out, shares, fo_pct_hist, cpos = {}, [], [], []
     prev = None
     for m in months:
         q = quarter_of_month(m)
@@ -110,6 +110,11 @@ def calib_fo(I, daily_contracts_by_month, tr):
             r['fo_orders'] = r['fo_pct'] * r['total_orders']                     # F = E × C
             r['angel_contracts_mn'] = r['share'] * r['mkt_contracts'] / 1e6      # G = O/1e6, O = N × J
             r['cpo'], r['regime'], r['rule'] = r['angel_contracts_mn'] / r['fo_orders'], 'actual', 'H = G / F'
+            cpos.append(r['cpo'])
+        elif 'k' in I.switches and prev['regime'] == 'actual':          # live (k): first unreported = avg of last 3
+            r['cpo'], r['regime'], r['rule'] = mean(cpos[-3:]), 'projected', 'avg_last_3_actual_months'
+        elif 'k' in I.switches:                                            # ... then carry that average
+            r['cpo'], r['regime'], r['rule'] = prev['cpo'], 'projected', 'carry'
         else:
             r['cpo'], r['regime'], r['rule'] = prev['cpo'], 'projected', 'carry_last_actual_month (H52:H56)'
         out[m] = r
