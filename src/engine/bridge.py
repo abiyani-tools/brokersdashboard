@@ -2,7 +2,7 @@
 
 Periods: FY 2027 (to date), Q2 FY 2027, FY 2027 October (to date), and the comparison bases FY 2026,
 Q3 FY 2026 and FY 2026 October. Rs crore per trading day; MTF is gross.
-"Before" = the switches earlier in the order a → k; "after" adds this one, so bridges add up.
+"Before" = the switches earlier in the order a → l; "after" adds this one, so bridges add up.
 
     python3 -m src.engine.bridge a            # writes out/bridges/a.md
 """

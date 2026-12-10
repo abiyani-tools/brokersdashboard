@@ -1,0 +1,215 @@
+{
+ "source": "sb_calibration, segment comm, period_type M, regime actual, live run 8bcc26ae-b826-499d-9555-ed365635e80c (10 Dec 2026)",
+ "rows": [
+  {
+   "period_key": "FY 2025 April",
+   "month": "2024-04",
+   "cpo": 6.60579580909878,
+   "share": 0.576,
+   "mcx_contracts": 57581523
+  },
+  {
+   "period_key": "FY 2025 May",
+   "month": "2024-05",
+   "cpo": 7.06101492251006,
+   "share": 0.572,
+   "mcx_contracts": 71559762
+  },
+  {
+   "period_key": "FY 2025 June",
+   "month": "2024-06",
+   "cpo": 6.21495581340396,
+   "share": 0.595,
+   "mcx_contracts": 64574813
+  },
+  {
+   "period_key": "FY 2025 July",
+   "month": "2024-07",
+   "cpo": 5.64130198051176,
+   "share": 0.615,
+   "mcx_contracts": 73837118
+  },
+  {
+   "period_key": "FY 2025 August",
+   "month": "2024-08",
+   "cpo": 6.94788892412399,
+   "share": 0.633,
+   "mcx_contracts": 83210721
+  },
+  {
+   "period_key": "FY 2025 September",
+   "month": "2024-09",
+   "cpo": 8.61025477911334,
+   "share": 0.618,
+   "mcx_contracts": 102673902
+  },
+  {
+   "period_key": "FY 2025 October",
+   "month": "2024-10",
+   "cpo": 5.87082418888139,
+   "share": 0.613,
+   "mcx_contracts": 89394320
+  },
+  {
+   "period_key": "FY 2025 November",
+   "month": "2024-11",
+   "cpo": 7.35899110537715,
+   "share": 0.597,
+   "mcx_contracts": 88197830
+  },
+  {
+   "period_key": "FY 2025 December",
+   "month": "2024-12",
+   "cpo": 8.12921197407464,
+   "share": 0.599,
+   "mcx_contracts": 88360776
+  },
+  {
+   "period_key": "FY 2025 January",
+   "month": "2025-01",
+   "cpo": 6.88424274277858,
+   "share": 0.609,
+   "mcx_contracts": 95803404
+  },
+  {
+   "period_key": "FY 2025 February",
+   "month": "2025-02",
+   "cpo": 6.73577809372785,
+   "share": 0.552,
+   "mcx_contracts": 81497004
+  },
+  {
+   "period_key": "FY 2025 March",
+   "month": "2025-03",
+   "cpo": 6.61813860565733,
+   "share": 0.569,
+   "mcx_contracts": 79880207
+  },
+  {
+   "period_key": "FY 2026 April",
+   "month": "2025-04",
+   "cpo": 6.79245241647333,
+   "share": 0.561,
+   "mcx_contracts": 101608802
+  },
+  {
+   "period_key": "FY 2026 May",
+   "month": "2025-05",
+   "cpo": 5.77801293859866,
+   "share": 0.565,
+   "mcx_contracts": 97848612
+  },
+  {
+   "period_key": "FY 2026 June",
+   "month": "2025-06",
+   "cpo": 6.81589309328371,
+   "share": 0.583,
+   "mcx_contracts": 105787130
+  },
+  {
+   "period_key": "FY 2026 July",
+   "month": "2025-07",
+   "cpo": 6.93710975293524,
+   "share": 0.637,
+   "mcx_contracts": 107904546
+  },
+  {
+   "period_key": "FY 2026 August",
+   "month": "2025-08",
+   "cpo": 7.99444551091358,
+   "share": 0.676,
+   "mcx_contracts": 104659039
+  },
+  {
+   "period_key": "FY 2026 September",
+   "month": "2025-09",
+   "cpo": 8.77113130302498,
+   "share": 0.643,
+   "mcx_contracts": 140180851
+  },
+  {
+   "period_key": "FY 2026 October",
+   "month": "2025-10",
+   "cpo": 8.35657539496753,
+   "share": 0.551,
+   "mcx_contracts": 186847566
+  },
+  {
+   "period_key": "FY 2026 November",
+   "month": "2025-11",
+   "cpo": 9.0066460971867,
+   "share": 0.525,
+   "mcx_contracts": 185347296
+  },
+  {
+   "period_key": "FY 2026 December",
+   "month": "2025-12",
+   "cpo": 9.29498451832527,
+   "share": 0.519,
+   "mcx_contracts": 212808581
+  },
+  {
+   "period_key": "FY 2026 January",
+   "month": "2026-01",
+   "cpo": 7.916463659718,
+   "share": 0.485,
+   "mcx_contracts": 239036761
+  },
+  {
+   "period_key": "FY 2026 February",
+   "month": "2026-02",
+   "cpo": 8.30357973301612,
+   "share": 0.57,
+   "mcx_contracts": 209467705
+  },
+  {
+   "period_key": "FY 2026 March",
+   "month": "2026-03",
+   "cpo": 10.502081517892,
+   "share": 0.572,
+   "mcx_contracts": 256613361
+  },
+  {
+   "period_key": "FY 2027 April",
+   "month": "2026-04",
+   "cpo": 11.7357150402955,
+   "share": 0.567,
+   "mcx_contracts": 276726380
+  },
+  {
+   "period_key": "FY 2027 May",
+   "month": "2026-05",
+   "cpo": 11.5331585049149,
+   "share": 0.486,
+   "mcx_contracts": 304654259
+  },
+  {
+   "period_key": "FY 2027 June",
+   "month": "2026-06",
+   "cpo": 14.837809829563,
+   "share": 0.52,
+   "mcx_contracts": 393552600
+  },
+  {
+   "period_key": "FY 2027 July",
+   "month": "2026-07",
+   "cpo": 11.9139244711169,
+   "share": 0.48,
+   "mcx_contracts": 410490064
+  },
+  {
+   "period_key": "FY 2027 August",
+   "month": "2026-08",
+   "cpo": 13.6510160903624,
+   "share": 0.437,
+   "mcx_contracts": 420033179
+  },
+  {
+   "period_key": "FY 2027 September",
+   "month": "2026-09",
+   "cpo": 14.620692301042,
+   "share": 0.417,
+   "mcx_contracts": 526512594
+  }
+ ]
+}
