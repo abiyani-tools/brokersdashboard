@@ -563,3 +563,28 @@ def test_valuation_skips_days_without_positive_ttm_eps_synthetic():
     prices = [('2026-01-0%d' % i, 100.0) for i in range(1, 7)]
     pe = valuation.pe_series(prices, s)
     assert [d for d, _ in pe] == ['2026-01-05', '2026-01-06'] and pe[0][1] == 25.0
+
+
+# ---------------------------------------------------------------- share_decay (AB, 11 Dec 2026)
+def test_share_decay_path_and_bills():
+    from src.engine.cdsl_model import aic_m1, load_workbook_inputs, run_model
+    from src.live import cdsl_model_publish as P
+    inp = load_workbook_inputs(P.FIXTURE)
+    flat = run_model(inp, None, {'share_mode': 'flat'})
+    dec = run_model(inp, None, {'share_mode': 'decay'})
+    s0 = flat['levers']['share']
+    sp = dec['aux']['aic_share']
+    assert sp['FY27'] == s0
+    assert abs(sp['FY28'] - (s0 + 0.0215)) < 1e-12
+    assert abs(sp['FY29'] - (s0 + 0.0215 * 1.95)) < 1e-12
+    assert abs(sp['FY30'] - (s0 + 0.0215 * (1 + 0.95 + 0.95 ** 2))) < 1e-12
+    assert flat['aux']['aic_share'] == {fy: s0 for fy in ('FY27', 'FY28', 'FY29', 'FY30')}
+    # FY28 bill uses the FY27 holder year (unchanged); FY29/FY30 bills scale with the share of the year before
+    assert dec['rows'][17]['Q4FY28'] == flat['rows'][17]['Q4FY28']
+    for fy, hy in (('FY29', 'FY28'), ('FY30', 'FY29')):
+        assert abs(dec['rows'][17]['Q4' + fy] / flat['rows'][17]['Q4' + fy] - sp[hy] / s0) < 1e-12
+    # the workbook run is untouched; an unknown mode is refused
+    assert run_model(inp)['rows'] == flat['rows']
+    import pytest
+    with pytest.raises(NotImplementedError):
+        aic_m1.share_path(flat['levers'], 'linear')
