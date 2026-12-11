@@ -1,6 +1,6 @@
 -- CDSL model levers into sb_cdsl_assumptions (seed/build_cdsl_assumptions_sql.py). DRAFT. NOT YET APPLIED.
 -- Needs migrations/20261204_sb_cdsl_tables.sql applied first, and AB's OK (CLAUDE.md rule 7).
--- 81 rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the ipo_runrate and share_decay levers set_by 'AB'). Upsert on (key, effective_from).
+-- 82 rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the ipo_runrate, share_decay and residual_growth levers set_by 'AB'). Upsert on (key, effective_from).
 
 begin;
 
@@ -17,6 +17,7 @@ insert into public.sb_cdsl_assumptions (key, effective_from, value, unit, ration
   ('billed_folios_fy27', '2026-12-04'::date, 38.73, 'cr', '9a_PL_Drivers!B16. Rule: FY27 billed folios, as disclosed. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('share_step', '2026-12-04'::date, 0.0215, 'fraction', 'not a workbook cell: aic_m1.SHARE_STEP. Rule: First-year rise in the CDSL share used for the AIC bills under switch share_decay (AB, 11 Dec 2026).', 'AB', '2026-12-04'::date),
   ('share_step_decay', '2026-12-04'::date, 0.95, 'x', 'not a workbook cell: aic_m1.SHARE_STEP_DECAY. Rule: Each later year''s share rise = previous rise x this, under switch share_decay (AB, 11 Dec 2026).', 'AB', '2026-12-04'::date),
+  ('residual_growth', '2026-12-04'::date, 0.1, 'fraction a year', 'not a workbook cell: aic_m1.RESIDUAL_GROWTH. Rule: Growth of the AIC residual from the FY28 bill under switch residual_growth (AB, 11 Dec 2026).', 'AB', '2026-12-04'::date),
   ('nifty_view.Q3FY27', '2026-12-04'::date, 0.035, 'QoQ growth', '9_PL_Model!N10:AA10. Rule: AB view of the Nifty 500 return per projected quarter (yellow cells), applied to the Nifty 500 because the holder equation is fitted on it. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('nifty_view.Q4FY27', '2026-12-04'::date, 0.035, 'QoQ growth', '9_PL_Model!N10:AA10. Rule: AB view of the Nifty 500 return per projected quarter (yellow cells), applied to the Nifty 500 because the holder equation is fitted on it. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),
   ('nifty_view.Q1FY28', '2026-12-04'::date, 0.035, 'QoQ growth', '9_PL_Model!N10:AA10. Rule: AB view of the Nifty 500 return per projected quarter (yellow cells), applied to the Nifty 500 because the holder equation is fitted on it. Workbook CDSL_AIC_Method2_Workings.xlsx, saved 2026-12-04.', 'workbook', '2026-12-04'::date),

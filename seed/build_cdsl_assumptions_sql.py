@@ -52,6 +52,8 @@ META = {
     'ipo_h1_actual': ('10_IPO_CA!B7:B18 (H1 count block)', 'count', 'Main-board IPOs actually listed in H1 FY27 (Q1 + Q2), from SUMIFS over the monthly list'),
     'ipo_fy26_count': ('10_IPO_CA!B7:B18 (FY26 count block)', 'count', 'FY26 main-board IPO count'),
     'ipo_appetite': ('10_IPO_CA!C25:F25', 'x', 'Appetite multiplier on IPO income per FY (1.0 = fitted level)'),
+    'residual_growth': ('not a workbook cell: aic_m1.RESIDUAL_GROWTH', 'fraction a year',
+                        'Growth of the AIC residual from the FY28 bill under switch residual_growth (AB, 11 Dec 2026)'),
     'share_step': ('not a workbook cell: aic_m1.SHARE_STEP', 'fraction',
                    'First-year rise in the CDSL share used for the AIC bills under switch share_decay (AB, 11 Dec 2026)'),
     'share_step_decay': ('not a workbook cell: aic_m1.SHARE_STEP_DECAY', 'x',
@@ -116,7 +118,7 @@ def build():
     rows = collect()
     h = ['-- CDSL model levers into sb_cdsl_assumptions (seed/build_cdsl_assumptions_sql.py). DRAFT. NOT YET APPLIED.',
          "-- Needs migrations/20261204_sb_cdsl_tables.sql applied first, and AB's OK (CLAUDE.md rule 7).",
-         "-- %d rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the ipo_runrate and share_decay levers set_by 'AB'). Upsert on (key, effective_from)." % len(rows)]
+         "-- %d rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the ipo_runrate, share_decay and residual_growth levers set_by 'AB'). Upsert on (key, effective_from)." % len(rows)]
     s = '\n'.join(h) + '\n\nbegin;\n\n'
     s += 'insert into public.sb_cdsl_assumptions (key, effective_from, value, unit, rationale, set_by, set_on) values\n'
     s += ',\n'.join("  (%s, '%s'::date, %s, %s, %s, %s, '%s'::date)" % (lit(r['key']), r['effective_from'], lit(r['value']),

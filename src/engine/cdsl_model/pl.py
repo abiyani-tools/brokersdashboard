@@ -25,7 +25,7 @@ from .periods import (QUARTERS, FYS, N_ACTUAL, fy_of, quarters_of_fy, quarter_en
 
 DEFAULT_SWITCHES = {'aic_source': 'm1', 'm2_k_choice': 'last', 'm2_basis': 'monthly',
                     'costs_mode': 'workbook', 'txn_nowcast_source': 'typed', 'ipo_mode': 'workbook',
-                    'share_mode': 'flat'}
+                    'share_mode': 'flat', 'residual_mode': 'flat'}
 
 SUM_ROWS = (23, 24, 25, 26, 27, 30, 31, 36, 37, 38, 39, 40, 45, 46, 47, 50)
 SUM_ROWS_EST_ONLY = (28, 29)          # FY27..FY30 only
@@ -62,7 +62,8 @@ def run(inputs, levers=None, switches=None, v2_evidence=None):
         rows[r].update(cells)
 
     # ---- rows 10-15, 17-21, 23 (method 1) ----
-    m1 = aic_m1.build_rows(inputs, L, L['nifty_view'], sw['share_mode'])
+    m1 = aic_m1.build_rows(inputs, L, L['nifty_view'], sw['share_mode'], sw['residual_mode'])
+    rp = aic_m1.residual_path(L, sw['residual_mode'])
     for r, cells in m1.items():
         rows[r].update(cells)
 
@@ -87,7 +88,7 @@ def run(inputs, levers=None, switches=None, v2_evidence=None):
     aic_alt = None
     if sw['aic_source'] != 'm1':
         qe = {quarter_end_date(q): rows[62][q] for q in est}
-        m2 = aic_m2.project_bills(inputs['m2_inputs'], qe, L['tariff'], L['residual'], sw['m2_k_choice'])
+        m2 = aic_m2.project_bills(inputs['m2_inputs'], qe, L['tariff'], rp, sw['m2_k_choice'])
         m1_by_fy = {fy: {'folios': rows[17][quarters_of_fy(fy)[0]], 'aic': rows[20][quarters_of_fy(fy)[0]]}
                     for fy in ('FY28', 'FY29', 'FY30')}
         aic_alt = aic_m2.aic_by_source(sw['aic_source'], m1_by_fy, m2)
@@ -95,7 +96,7 @@ def run(inputs, levers=None, switches=None, v2_evidence=None):
             for q in quarters_of_fy(fy):
                 rows[17][q] = v['folios']
                 rows[18][q] = v['folios'] * L['tariff']
-                rows[19][q] = L['residual']
+                rows[19][q] = rp[fy]
                 rows[20][q] = rows[18][q] + rows[19][q]
                 rows[23][q] = rows[20][q] / 4
         aic_alt = {'m2': m2, 'm1': m1_by_fy, 'chosen': aic_alt}
@@ -188,7 +189,7 @@ def run(inputs, levers=None, switches=None, v2_evidence=None):
     rows = {r: v for r, v in rows.items() if v}
     out = {'rows': rows, 'tag': tag, 'levers': L, 'switches': sw,
            'aux': {'online': on, 'txn': tx, 'ipo': ip, 'cas': cas, 'treasury': tre, 'aic_alt': aic_alt,
-                   'aic_share': aic_m1.share_path(L, sw['share_mode'])}}
+                   'aic_share': aic_m1.share_path(L, sw['share_mode']), 'aic_residual': rp}}
     if v2on:
         lines = costs_v2.component_lines(v2q, S, V, ev, tag, v2cap, v2start)
         out['v2'] = {'levers': V, 'components': v2q, 'lines': lines, 'state': S, 'evidence': ev}

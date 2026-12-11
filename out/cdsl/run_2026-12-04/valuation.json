@@ -13636,16 +13636,16 @@
   "close_latest": 1434.0,
   "date_latest": "2026-12-04",
   "fy27_eps": 26.1038695118,
-  "fy28_eps": 26.9358687477,
+  "fy28_eps": 27.2158874993,
   "fwd_pe_fy27": 54.93438432,
-  "fwd_pe_fy28": 53.2375626505
+  "fwd_pe_fy28": 52.6898121561
  },
  "implied_price_fy28": {
-  "minus2": 1228.50488135,
-  "minus1": 1415.15788881,
-  "mean": 1601.81089628,
-  "plus1": 1788.46390375,
-  "plus2": 1975.11691122
+  "minus2": 1241.27611982,
+  "minus1": 1429.86952663,
+  "mean": 1618.46293345,
+  "plus1": 1807.05634026,
+  "plus2": 1995.64974707
  },
  "notes": [
   "No historical forward-P/E bands: no non-sell-side record of past forward EPS.",

@@ -208,7 +208,8 @@ def project_bills(m2, quarter_end_accounts, tariff, residual, choice='last'):
         t = 'FY%d' % (_n(b) - 1)
         a = avg_monthly(bo, t)
         f = a * ks[b] / 100
-        out[b] = {'avg_accounts': a, 'k': ks[b], 'folios': f, 'aic': f * tariff + residual}
+        r = residual[b] if isinstance(residual, dict) else residual      # {bill FY: residual} (residual_mode) or one value
+        out[b] = {'avg_accounts': a, 'k': ks[b], 'folios': f, 'aic': f * tariff + r}
     return out
 
 

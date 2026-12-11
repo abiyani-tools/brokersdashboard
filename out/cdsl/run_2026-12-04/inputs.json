@@ -2279,6 +2279,7 @@
   "billed_folios_fy27": 38.73,
   "share_step": 0.0215,
   "share_step_decay": 0.95,
+  "residual_growth": 0.1,
   "nifty_view": {
    "Q3FY27": 0.035,
    "Q4FY27": 0.035,
@@ -2368,7 +2369,8 @@
   "costs_mode": "v2",
   "txn_nowcast_source": "typed",
   "ipo_mode": "runrate",
-  "share_mode": "decay"
+  "share_mode": "decay",
+  "residual_mode": "grow"
  },
  "costs_v2": {
   "evidence": {
