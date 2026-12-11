@@ -1,6 +1,6 @@
 {
  "broker": "CDSL",
- "engine_version": "b57eee9",
+ "engine_version": "5737994",
  "parity_pass": true,
  "parity_cells": 438,
  "parity_mismatches": 0,
@@ -10,10 +10,11 @@
   "m2_basis": "monthly",
   "costs_mode": "v2",
   "txn_nowcast_source": "typed",
-  "ipo_mode": "runrate"
+  "ipo_mode": "runrate",
+  "share_mode": "decay"
  },
  "as_of": "2026-12-04",
- "notes": "CDSL model (workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026 + ipo_runrate, approved by AB 9 Dec 2026)",
+ "notes": "CDSL model (workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026 + ipo_runrate, approved by AB 9 Dec 2026 + share_decay, approved by AB 11 Dec 2026)",
  "workbook_sha256": "2ede2ec8d62c4ac1845d3f3d119893ac50eb64b4dada485d9590a23cd06e36f6",
  "valuation_note": "valuation.json is built from the NSE closes and published daily as one sb_cdsl_valuation row per as-of date; the model run itself carries no valuation rows",
  "counts": {
@@ -23,7 +24,8 @@
  },
  "switches_named": [
   "costs_v2",
-  "ipo_runrate"
+  "ipo_runrate",
+  "share_decay"
  ],
- "parity_scope": "actual periods only (estimates differ by design under costs_v2, ipo_runrate)"
+ "parity_scope": "actual periods only (estimates differ by design under costs_v2, ipo_runrate, share_decay)"
 }

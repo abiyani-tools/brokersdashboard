@@ -2277,6 +2277,8 @@
   "tariff": 11,
   "residual": 87.97,
   "billed_folios_fy27": 38.73,
+  "share_step": 0.0215,
+  "share_step_decay": 0.95,
   "nifty_view": {
    "Q3FY27": 0.035,
    "Q4FY27": 0.035,
@@ -2365,7 +2367,8 @@
   "m2_basis": "monthly",
   "costs_mode": "workbook",
   "txn_nowcast_source": "typed",
-  "ipo_mode": "workbook"
+  "ipo_mode": "workbook",
+  "share_mode": "flat"
  },
  "costs_v2": {
   "evidence": {

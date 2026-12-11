@@ -52,6 +52,10 @@ META = {
     'ipo_h1_actual': ('10_IPO_CA!B7:B18 (H1 count block)', 'count', 'Main-board IPOs actually listed in H1 FY27 (Q1 + Q2), from SUMIFS over the monthly list'),
     'ipo_fy26_count': ('10_IPO_CA!B7:B18 (FY26 count block)', 'count', 'FY26 main-board IPO count'),
     'ipo_appetite': ('10_IPO_CA!C25:F25', 'x', 'Appetite multiplier on IPO income per FY (1.0 = fitted level)'),
+    'share_step': ('not a workbook cell: aic_m1.SHARE_STEP', 'fraction',
+                   'First-year rise in the CDSL share used for the AIC bills under switch share_decay (AB, 11 Dec 2026)'),
+    'share_step_decay': ('not a workbook cell: aic_m1.SHARE_STEP_DECAY', 'x',
+                         'Each later year\'s share rise = previous rise x this, under switch share_decay (AB, 11 Dec 2026)'),
     'ipo_q3fy27_count': ('not a workbook cell: data/extracted/cdsl_ipo_listings_q3fy27.json', 'count',
                          'Q3FY27 main-board IPOs listed + scheduled (StockScans, 9 Dec 2026); used only by switch ipo_runrate'),
     'ipo_runrate_growth_after': ('not a workbook cell: ipo_ca.RUNRATE_GROWTH_AFTER', 'fraction a year',
@@ -97,7 +101,7 @@ def collect():
     rows = []
     for key, base, val in flatten(levers):
         cell, unit, rule = META[base]
-        if cell.startswith('not a workbook cell'):        # ipo_runrate levers (AB, 9 Dec 2026)
+        if cell.startswith('not a workbook cell'):        # ipo_runrate / share_decay levers (AB)
             rationale, set_by = '%s. Rule: %s.' % (cell, rule), 'AB'
         else:
             rationale = '%s. Rule: %s. Workbook %s, saved %s.' % (cell, rule, fx['meta']['workbook'].rsplit('/', 1)[-1],
@@ -112,7 +116,7 @@ def build():
     rows = collect()
     h = ['-- CDSL model levers into sb_cdsl_assumptions (seed/build_cdsl_assumptions_sql.py). DRAFT. NOT YET APPLIED.',
          "-- Needs migrations/20261204_sb_cdsl_tables.sql applied first, and AB's OK (CLAUDE.md rule 7).",
-         "-- %d rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the two ipo_runrate levers set_by 'AB'). Upsert on (key, effective_from)." % len(rows)]
+         "-- %d rows: the workbook's values on 4 Dec 2026 (set_by 'workbook'; the ipo_runrate and share_decay levers set_by 'AB'). Upsert on (key, effective_from)." % len(rows)]
     s = '\n'.join(h) + '\n\nbegin;\n\n'
     s += 'insert into public.sb_cdsl_assumptions (key, effective_from, value, unit, rationale, set_by, set_on) values\n'
     s += ',\n'.join("  (%s, '%s'::date, %s, %s, %s, %s, '%s'::date)" % (lit(r['key']), r['effective_from'], lit(r['value']),

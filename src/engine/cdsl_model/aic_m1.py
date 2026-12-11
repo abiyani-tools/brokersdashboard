@@ -26,12 +26,25 @@ Parity quirks (each is named so a later switch can replace it)
   QUIRK_ROW17_ANCHORS      FY28 bill uses the FY27 average held in column O (Q4FY27), FY29 uses S, FY30 uses W.
   QUIRK_FY27_AVG_SHAPE     6_Method2!G13 = (0.5*Mar + Jun + 0.5*Sep)/2 (two intervals, not four).
   QUIRK_K_ADDITIVE_SHEET7  7_FY28_Estimate!F21 trended k is additive, the P&L is multiplicative (not ported).
+
+Switch share_mode 'decay' (named switch `share_decay`, not in the workbook; AB approved 11 Dec 2026)
+  The workbook holds the CDSL share at the FY27-to-date average for every projected bill.  Under 'decay' the share of
+  each projected holder year rises by share_step (2.15 pp, AB: the average of the FY24..FY27 rises on the table's
+  one-decimal figures 2.8 / 4.0 / 1.4 / 0.4) decaying by share_step_decay (0.95) a year:
+    holder FY27 = share (to date, actual)        -> FY28 bill
+    holder FY28 = share + step                   -> FY29 bill
+    holder FY29 = share + step x (1 + 0.95)      -> FY30 bill
+    holder FY30 = share + step x (1 + 0.95 + 0.95^2)   (no bill inside the model)
+  Only the AIC bills use this path; the `share` lever elsewhere (accounts, online data, demerger fees) is unchanged.
 """
 from __future__ import annotations
 
 from .periods import QUARTERS, QCOLS, N_ACTUAL, quarter_end_date, quarters_of_fy
 from .stats import ols
 
+SHARE_STEP = 0.0215          # share_mode 'decay': first-year rise in the CDSL share (AB, 11 Dec 2026)
+SHARE_STEP_DECAY = 0.95      # each later year's rise = previous rise x 0.95
+SHARE_MODES = ('flat', 'decay')
 BILL_YEARS = ['FY24', 'FY25', 'FY26', 'FY27']      # 1_Inputs rows 6-9 / 21-24
 AVG_YEARS = ['FY23', 'FY24', 'FY25', 'FY26']        # 6_Method2 columns C..F (year averaged over)
 
@@ -226,21 +239,36 @@ def levers(inputs, overrides=None):
          'share': cal['share']['FY27'], 'k': cal['k']['FY26'],
          'k_growth': cal['k']['FY26'] / cal['k']['FY25'] - 1,
          'tariff': inputs['tariff_rs_per_folio'], 'residual': ar['residual']['FY27'],
-         'billed_folios_fy27': inputs['billed_folios_cr']['FY27']}
+         'billed_folios_fy27': inputs['billed_folios_cr']['FY27'],
+         'share_step': SHARE_STEP, 'share_step_decay': SHARE_STEP_DECAY}      # share_mode 'decay' only
     for key in list(L):
         if key in ov:
             L[key] = ov[key]
     return L
 
 
+def share_path(L, mode='flat'):
+    """CDSL share by HOLDER year FY27..FY30 (the FY27 holder year feeds the FY28 bill). 'flat' = the workbook."""
+    if mode not in SHARE_MODES:
+        raise NotImplementedError("share_mode '%s' (known: %s)" % (mode, ', '.join(SHARE_MODES)))
+    out, s, step = {'FY27': L['share']}, L['share'], L['share_step']
+    for fy in ('FY28', 'FY29', 'FY30'):
+        if mode == 'decay':
+            s = s + step
+            step = step * L['share_step_decay']
+        out[fy] = s
+    return out
+
+
 # ---------------------------------------------------------------- 9_PL_Model rows 10-15, 17-21, 23
-def build_rows(inputs, L, nifty_view=None):
+def build_rows(inputs, L, nifty_view=None, share_mode='flat'):
     """Rows 10-15, 17-21 and 23 (method-1 AIC) for all 24 quarters: {row: {qkey: value}}.
 
     L = levers dict (names as in `levers`).  nifty_view = {qkey: QoQ} for the 14 estimate quarters
     (default inputs['nifty_view']).  Estimates follow the 9_PL_Model formulas column by column.
     """
     view = nifty_view if nifty_view is not None else inputs['nifty_view']
+    shp = share_path(L, share_mode)
     ar = aic_and_residual(inputs)
     cal = calibration(inputs)
     rows = {r: {} for r in (10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 23)}
@@ -288,7 +316,7 @@ def build_rows(inputs, L, nifty_view=None):
             prev_q4 = 'Q4FY%d' % (int(fy[2:]) - 1)       # QUIRK_ROW17_ANCHORS: O15, S15, W15
             expo = inputs['typed_in_formula']['k_growth_exponent_by_fy'][fy]   # QUIRK_K_EXPONENT_TYPED
             rows[21][k] = L['k'] * (1 + L['k_growth']) ** expo
-            rows[17][k] = rows[15][prev_q4] * L['share'] * rows[21][k]
+            rows[17][k] = rows[15][prev_q4] * shp[prev_q4[2:]] * rows[21][k]   # holder year = FY before the bill
             rows[19][k] = L['residual']
         rows[18][k] = rows[17][k] * tariff
         if fy != 'FY27':

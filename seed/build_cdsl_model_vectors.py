@@ -5,7 +5,7 @@
 Writes: the workbook inputs (plain JSON), the default levers, the base run's `rows` (every row x period), five
 scenarios (seeded random lever overrides, random.Random(20261204); every one varies the Nifty view, a, b, share,
 k growth, residual, employee/IT levers, IPO growth, IPO appetite, the txn drift, the AIC source and the m2 k choice)
-each with its full `rows`, the back-tests of both AIC methods, the costs_v2 case (evidence + four runs, two of them with the ipo_runrate switch), and SYNTHETIC valuation unit vectors (made-up
+each with its full `rows`, the back-tests of both AIC methods, the costs_v2 case (evidence + six runs: with ipo_runrate, and the published costs_v2 + ipo_runrate + share_decay), and SYNTHETIC valuation unit vectors (made-up
 prices and EPS, not market data).  Tuple keys of the Python back-tests are written as 'rule|FY'.
 """
 from __future__ import annotations
@@ -116,8 +116,16 @@ def costs_v2_cases(inputs):
                                # the published run (costs_v2 + ipo_runrate), and ipo_runrate with its own levers moved
                                ('costs_v2_ipo_runrate', {}, 'runrate'),
                                ('costs_v2_ipo_runrate_overrides', {'ipo_q3fy27_count': 35, 'ipo_runrate_growth_after': 0.15},
-                                'runrate')):
-        sw = {'costs_mode': 'v2'} if ipo_mode == 'workbook' else {'costs_mode': 'v2', 'ipo_mode': ipo_mode}
+                                'runrate'),
+                               # the published run since 11 Dec 2026 (+ share_decay), and share_decay with its levers moved
+                               ('costs_v2_published', {}, 'runrate+decay'),
+                               ('costs_v2_share_decay_overrides', {'share_step': 0.01, 'share_step_decay': 0.8},
+                                'runrate+decay')):
+        sw = {'costs_mode': 'v2'}
+        if ipo_mode != 'workbook':
+            sw['ipo_mode'] = 'runrate'
+        if ipo_mode.endswith('+decay'):
+            sw['share_mode'] = 'decay'
         res = run_model(inputs, ov or None, sw, ev)
         v2 = res['v2']
         cases.append({'name': name, 'levers': plain(ov), 'switches': res['switches'], 'rows': plain(res['rows']),
@@ -128,10 +136,10 @@ def costs_v2_cases(inputs):
             'evidence': plain(ev), 'cases': cases}
 
 
-def ipo_runrate_case(inputs):
-    """Workbook costs + the ipo_runrate switch: the dashboard's 'Cost mode: Workbook' run once the published base is
-    costs_v2 + ipo_runrate (the cost bridge keeps the IPO switch)."""
-    sw = {'ipo_mode': 'runrate'}
+def wb_costs_published_case(inputs):
+    """Workbook costs + every other published switch (ipo_runrate, share_decay): the dashboard's 'Cost mode: Workbook'
+    run on the published base (the cost bridge keeps the other switches)."""
+    sw = {'ipo_mode': 'runrate', 'share_mode': 'decay'}
     res = run_model(inputs, None, sw)
     return {'switches': res['switches'], 'rows': plain(res['rows']), 'tag': res['tag']}
 
@@ -145,7 +153,7 @@ def build():
             'inputs': plain(inputs), 'levers': plain(levers), 'switches': base['switches'],
             'base': {'rows': plain(base['rows']), 'tag': base['tag']},
             'scenarios': scenarios(inputs, levers), 'backtests': backtests(inputs),
-            'valuation': valuation_vectors(), 'costs_v2': costs_v2_cases(inputs), 'ipo_runrate': ipo_runrate_case(inputs)}
+            'valuation': valuation_vectors(), 'costs_v2': costs_v2_cases(inputs), 'wb_costs_published': wb_costs_published_case(inputs)}
 
 
 def main(dst=OUT):

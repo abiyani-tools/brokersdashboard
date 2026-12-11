@@ -8,6 +8,7 @@ Scenarios are overrides.  Names (workbook cell in brackets):
   a, b, r2, n_regression_points        [9a B7, B8, B9]            holder equation
   share, k, k_growth                   [9a B10, B11, B12]         FY27-to-date CDSL share, k FY26, last growth in k
   tariff, residual, billed_folios_fy27 [9a B14, B15, B16]
+  share_step, share_step_decay         (share_mode 'decay' only; not workbook cells)
   nifty_view                           [9_PL_Model N10:AA10]      {qkey: QoQ}; override with a number (all 14 quarters),
                                                                    a list of 14, or a partial dict
   txn_nowcast_avg_session, txn_q3fy27_nowcast, txn_rs_per_debit, txn_drift_raw, txn_drift   [9a B22, B24; 12 B7, B8, B9]

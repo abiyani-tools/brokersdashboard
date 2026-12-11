@@ -186,9 +186,10 @@ def test_publish_refuses_when_parity_fails_and_writes_nothing():
     assert counts == {'sb_cdsl_model_lines': 1044, 'sb_cdsl_evidence': 31}  # 11 panels + 17 evidence panels (16 spec-listed + pl_history) + costs_v2 + inputs_doc + run_doc
 
 
-def test_published_run_is_costs_v2_ipo_runrate_and_goes_to_sb_runs_as_parity_mode():
+def test_published_run_is_costs_v2_ipo_runrate_share_decay_and_goes_to_sb_runs_as_parity_mode():
     pub = P.build_run(named_switches=P.PUBLISHED_SWITCHES)
-    assert P.PUBLISHED_SWITCHES == ('costs_v2', 'ipo_runrate') and pub['run']['switches_named'] == ['costs_v2', 'ipo_runrate']
+    assert P.PUBLISHED_SWITCHES == ('costs_v2', 'ipo_runrate', 'share_decay')
+    assert pub['run']['switches_named'] == ['costs_v2', 'ipo_runrate', 'share_decay']
     assert pub['run']['parity_pass'] and pub['run']['parity_cells'] == 438   # actual periods only
     rows = {}
 
@@ -202,7 +203,7 @@ def test_published_run_is_costs_v2_ipo_runrate_and_goes_to_sb_runs_as_parity_mod
 
     P.publish(pub, Writer(), 'rid')
     rec = rows['sb_runs'][0]
-    assert rec['mode'] == 'parity' and 'costs_v2' in rec['notes'] and 'ipo_runrate' in rec['notes'] and rec['code_version'].endswith('costs_v2 ipo_runrate')
+    assert rec['mode'] == 'parity' and 'costs_v2' in rec['notes'] and 'share_decay' in rec['notes'] and rec['code_version'].endswith('costs_v2 ipo_runrate share_decay')
     assert len(rows['sb_cdsl_model_lines']) == 1379
 
 
@@ -265,9 +266,9 @@ def test_assumptions_sql_covers_every_lever():
     lev = CM.default_levers(CM.load_workbook_inputs(P.FIXTURE))
     assert set(lev) <= set(ASSUME.META)
     keys = {r[0] for r in _tuples(sql)}
-    assert len(keys) == n == 79 and {'a', 'b', 'share', 'k', 'tax_rate', 'nifty_view.Q3FY27', 'ipo_seasonality.Q4',
+    assert len(keys) == n == 81 and {'a', 'b', 'share', 'k', 'tax_rate', 'nifty_view.Q3FY27', 'ipo_seasonality.Q4',
                                      'employee_growth.FY28'} <= keys
-    assert all(r[3] and r[4] and r[5] == ('AB' if r[0].startswith(('ipo_q3fy27', 'ipo_runrate')) else 'workbook')
+    assert all(r[3] and r[4] and r[5] == ('AB' if r[0].startswith(('ipo_q3fy27', 'ipo_runrate', 'share_step')) else 'workbook')
                for r in _tuples(sql))
     assert not SECRET.search(sql)
 
