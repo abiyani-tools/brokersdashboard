@@ -2,7 +2,7 @@
 
 Pure builders (no I/O except reading the fixture and `git`), used by run_cdsl_model.py (JSON dry run and DB publish)
 and by tests/test_cdsl_publish.py.  The published run = PUBLISHED_SWITCHES (costs_v2, AB 4 Dec 2026; ipo_runrate, AB 9 Dec 2026;
-share_decay, AB 11 Dec 2026); the pure
+share_decay and residual_growth, AB 11 Dec 2026); the pure
 workbook run (no switches) is the parity run.  Inputs come from the 4 Dec 2026 workbook fixture; a later live loader
 replaces `load_workbook_inputs`.  Stdlib only.
 
@@ -38,7 +38,7 @@ BROKER = 'CDSL'
 FIXTURE = os.path.join(os.path.dirname(__file__), '..', '..', 'tests', 'fixtures', 'cdsl_model_wb_20261204.json')
 NOTES = 'CDSL model (parity, workbook 4 Dec 2026)'
 PUBLISHED_NOTES = ('CDSL model (workbook 4 Dec 2026 + costs_v2, approved by AB 4 Dec 2026 + ipo_runrate, approved by AB '
-                   '9 Dec 2026 + share_decay, approved by AB 11 Dec 2026)')
+                   '9 Dec 2026 + share_decay and residual_growth, approved by AB 11 Dec 2026)')
 AIC_ROWS = (17, 18, 19, 20, 21, 23)
 VALUATION_NOTE = ('valuation.json is built from the NSE closes and published daily as one sb_cdsl_valuation row per '
                   'as-of date; the model run itself carries no valuation rows')
@@ -274,9 +274,10 @@ def evidence_rows(inputs, model, fx):
 
 
 # ---------------------------------------------------------------- whole run
-SWITCHES = {'costs_v2': {'costs_mode': 'v2'}, 'ipo_runrate': {'ipo_mode': 'runrate'}, 'share_decay': {'share_mode': 'decay'}}
-PUBLISHED_SWITCHES = ('costs_v2', 'ipo_runrate', 'share_decay')   # AB approved costs_v2 4 Dec, ipo_runrate 9 Dec,
-                                                                  # share_decay 11 Dec 2026
+SWITCHES = {'costs_v2': {'costs_mode': 'v2'}, 'ipo_runrate': {'ipo_mode': 'runrate'}, 'share_decay': {'share_mode': 'decay'},
+            'residual_growth': {'residual_mode': 'grow'}}
+PUBLISHED_SWITCHES = ('costs_v2', 'ipo_runrate', 'share_decay', 'residual_growth')   # AB approved costs_v2 4 Dec,
+                                                                  # ipo_runrate 9 Dec, share_decay and residual_growth 11 Dec 2026
 
 
 def stable_float(x):

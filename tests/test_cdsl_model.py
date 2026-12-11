@@ -588,3 +588,29 @@ def test_share_decay_path_and_bills():
     import pytest
     with pytest.raises(NotImplementedError):
         aic_m1.share_path(flat['levers'], 'linear')
+
+
+# ---------------------------------------------------------------- residual_growth (AB, 11 Dec 2026)
+def test_residual_growth_path_feeds_both_aic_methods():
+    from src.engine.cdsl_model import aic_m1, load_workbook_inputs, run_model
+    from src.live import cdsl_model_publish as P
+    inp = load_workbook_inputs(P.FIXTURE)
+    flat = run_model(inp, None, {'residual_mode': 'flat'})
+    grow = run_model(inp, None, {'residual_mode': 'grow'})
+    r0 = flat['levers']['residual']
+    rp = grow['aux']['aic_residual']
+    for n, fy in enumerate(('FY28', 'FY29', 'FY30'), 1):
+        assert abs(rp[fy] - r0 * 1.1 ** n) < 1e-9
+        q = 'Q4' + fy
+        assert abs(grow['rows'][19][q] - rp[fy]) < 1e-12
+        assert abs((grow['rows'][20][q] - flat['rows'][20][q]) - (rp[fy] - r0)) < 1e-9   # folios unchanged
+    assert grow['rows'][19]['Q4FY27'] == flat['rows'][19]['Q4FY27'] == r0                 # FY27 bill untouched
+    assert run_model(inp)['rows'] == flat['rows']
+    # the BO-accounts method gets the same path
+    m2f = run_model(inp, None, {'aic_source': 'm2'})['aux']['aic_alt']['m2']
+    m2g = run_model(inp, None, {'aic_source': 'm2', 'residual_mode': 'grow'})['aux']['aic_alt']['m2']
+    for fy in ('FY28', 'FY29', 'FY30'):
+        assert abs((m2g[fy]['aic'] - m2f[fy]['aic']) - (rp[fy] - r0)) < 1e-9
+    import pytest
+    with pytest.raises(NotImplementedError):
+        aic_m1.residual_path(flat['levers'], 'linear')

@@ -36,6 +36,11 @@ Switch share_mode 'decay' (named switch `share_decay`, not in the workbook; AB a
     holder FY29 = share + step x (1 + 0.95)      -> FY30 bill
     holder FY30 = share + step x (1 + 0.95 + 0.95^2)   (no bill inside the model)
   Only the AIC bills use this path; the `share` lever elsewhere (accounts, online data, demerger fees) is unchanged.
+
+Switch residual_mode 'grow' (named switch `residual_growth`, not in the workbook; AB approved 11 Dec 2026)
+  The workbook holds the residual (AIC beyond folios x Rs 11) at the FY27 value for every projected bill.  Under 'grow'
+  it rises residual_growth (10%) a year from the FY28 bill: FY28 = FY27 x 1.10, FY29 = x 1.10^2, FY30 = x 1.10^3.
+  Both AIC methods (market holders and BO accounts) use the same path.
 """
 from __future__ import annotations
 
@@ -45,6 +50,8 @@ from .stats import ols
 SHARE_STEP = 0.0215          # share_mode 'decay': first-year rise in the CDSL share (AB, 11 Dec 2026)
 SHARE_STEP_DECAY = 0.95      # each later year's rise = previous rise x 0.95
 SHARE_MODES = ('flat', 'decay')
+RESIDUAL_GROWTH = 0.10       # residual_mode 'grow': yearly growth of the residual from the FY28 bill (AB, 11 Dec 2026)
+RESIDUAL_MODES = ('flat', 'grow')
 BILL_YEARS = ['FY24', 'FY25', 'FY26', 'FY27']      # 1_Inputs rows 6-9 / 21-24
 AVG_YEARS = ['FY23', 'FY24', 'FY25', 'FY26']        # 6_Method2 columns C..F (year averaged over)
 
@@ -240,7 +247,8 @@ def levers(inputs, overrides=None):
          'k_growth': cal['k']['FY26'] / cal['k']['FY25'] - 1,
          'tariff': inputs['tariff_rs_per_folio'], 'residual': ar['residual']['FY27'],
          'billed_folios_fy27': inputs['billed_folios_cr']['FY27'],
-         'share_step': SHARE_STEP, 'share_step_decay': SHARE_STEP_DECAY}      # share_mode 'decay' only
+         'share_step': SHARE_STEP, 'share_step_decay': SHARE_STEP_DECAY,      # share_mode 'decay' only
+         'residual_growth': RESIDUAL_GROWTH}                                 # residual_mode 'grow' only
     for key in list(L):
         if key in ov:
             L[key] = ov[key]
@@ -260,8 +268,16 @@ def share_path(L, mode='flat'):
     return out
 
 
+def residual_path(L, mode='flat'):
+    """Residual (Rs crore) by BILL year FY28..FY30. 'flat' = the workbook (the FY27 residual every year)."""
+    if mode not in RESIDUAL_MODES:
+        raise NotImplementedError("residual_mode '%s' (known: %s)" % (mode, ', '.join(RESIDUAL_MODES)))
+    g = L['residual_growth'] if mode == 'grow' else 0.0
+    return {fy: L['residual'] * (1 + g) ** n for n, fy in enumerate(('FY28', 'FY29', 'FY30'), 1)}
+
+
 # ---------------------------------------------------------------- 9_PL_Model rows 10-15, 17-21, 23
-def build_rows(inputs, L, nifty_view=None, share_mode='flat'):
+def build_rows(inputs, L, nifty_view=None, share_mode='flat', residual_mode='flat'):
     """Rows 10-15, 17-21 and 23 (method-1 AIC) for all 24 quarters: {row: {qkey: value}}.
 
     L = levers dict (names as in `levers`).  nifty_view = {qkey: QoQ} for the 14 estimate quarters
@@ -269,6 +285,7 @@ def build_rows(inputs, L, nifty_view=None, share_mode='flat'):
     """
     view = nifty_view if nifty_view is not None else inputs['nifty_view']
     shp = share_path(L, share_mode)
+    rp = residual_path(L, residual_mode)
     ar = aic_and_residual(inputs)
     cal = calibration(inputs)
     rows = {r: {} for r in (10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 23)}
@@ -317,7 +334,7 @@ def build_rows(inputs, L, nifty_view=None, share_mode='flat'):
             expo = inputs['typed_in_formula']['k_growth_exponent_by_fy'][fy]   # QUIRK_K_EXPONENT_TYPED
             rows[21][k] = L['k'] * (1 + L['k_growth']) ** expo
             rows[17][k] = rows[15][prev_q4] * shp[prev_q4[2:]] * rows[21][k]   # holder year = FY before the bill
-            rows[19][k] = L['residual']
+            rows[19][k] = rp[fy]
         rows[18][k] = rows[17][k] * tariff
         if fy != 'FY27':
             rows[20][k] = rows[18][k] + rows[19][k]
