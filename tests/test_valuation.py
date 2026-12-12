@@ -30,12 +30,20 @@ class TestAgainstWorkbook(unittest.TestCase):
                 continue
             self.assertAlmostEqual(mine['dma'], theirs['dma45'], places=9, msg=mine['date'])
             self.assertAlmostEqual(mine['ratio'], theirs['ratio'], places=9, msg=mine['date'])
-        reg = V.regression(rows, c['adr_now'], c['band'])
+        reg = V.regression(rows, c['adr_now'])
         self.assertAlmostEqual(reg['slope'], c['slope'], places=9)
         self.assertAlmostEqual(reg['intercept'], c['intercept'], places=7)
         self.assertAlmostEqual(reg['r2'], c['r2'], places=9)
-        for s in V.SCENARIOS:
-            self.assertAlmostEqual(reg['values'][s], c[f'reg_{s}'], places=7, msg=s)
+        self.assertAlmostEqual(reg['values']['base'], c['reg_base'], places=7)
+        # AB, 10 Dec 2026: bear / bull = base ∓ 1 standard error of estimate (STEYX), not the sheet's slope term ∓ 10 %
+        fit = [r for r in rows if r['dma'] is not None and r['price']]
+        se = (sum((r['price'] - reg['intercept'] - reg['slope'] * r['dma']) ** 2 for r in fit) / (len(fit) - 2)) ** 0.5
+        self.assertAlmostEqual(reg['se'], se, places=9)
+        self.assertAlmostEqual(reg['values']['bear'], c['reg_base'] - se, places=7)
+        self.assertAlmostEqual(reg['values']['bull'], c['reg_base'] + se, places=7)
+        # the sheet's band: its bear / bull cells are still slope × ADR × (1 ∓ band) + intercept on this fit
+        for s, k in (('bear', -1), ('bull', 1)):
+            self.assertAlmostEqual(reg['slope'] * c['adr_now'] * (1 + k * c['band']) + reg['intercept'], c[f'reg_{s}'], places=7)
         for mine, theirs in zip(rows, b['daily']):
             if theirs['implied'] not in (None, ''):
                 self.assertAlmostEqual(reg['slope'] * mine['dma'] + reg['intercept'], theirs['implied'], places=7)
@@ -53,7 +61,7 @@ class TestAgainstWorkbook(unittest.TestCase):
             self.assertAlmostEqual(rat['values'][s], c[f'ratio_{s}'], places=7)
         # AB, 9 Nov (point 1): 20 / 30 / 50 weights; the sheet's plain AVERAGE is replaced.
         # Base: 0.2 × 316.527 + 0.3 × 354.053 + 0.5 × 349.774 = 344.408
-        vals = dict(regression=reg['values'], ratio=rat['values'], adr={s: c[f'adr_{s}'] for s in V.SCENARIOS})
+        vals = dict(regression={s: c[f'reg_{s}'] for s in V.SCENARIOS}, ratio=rat['values'], adr={s: c[f'adr_{s}'] for s in V.SCENARIOS})
         net = V.triangulate(vals, W)
         self.assertAlmostEqual(net['base'], 0.2 * 316.5268994920784 + 0.3 * 354.053233403514 + 0.5 * 349.77358306406893, places=9)
         self.assertAlmostEqual(net['base'], 344.408, places=3)
@@ -61,7 +69,8 @@ class TestAgainstWorkbook(unittest.TestCase):
 
     def test_groww(self):
         reg, rat, c = self.check('GROWW')
-        vals = dict(regression=reg['values'], ratio=rat['values'], adr={s: c[f'adr_{s}'] for s in V.SCENARIOS})
+        # the sheet's regression cells (its ∓ 10 % band), so the weighted net is still checked against E74:G74
+        vals = dict(regression={s: c[f'reg_{s}'] for s in V.SCENARIOS}, ratio=rat['values'], adr={s: c[f'adr_{s}'] for s in V.SCENARIOS})
         net = V.triangulate(vals, W)
         for s in V.SCENARIOS:   # Groww - ADR Model!E74:G74 (SUMPRODUCT with H71:H73)
             self.assertAlmostEqual(rat['values'][s], c[f'ratio_{s}'], places=7)
@@ -134,13 +143,23 @@ class TestWindows(unittest.TestCase):
         self.assertAlmostEqual(m['windows']['all']['ratio']['mean'], c['ratio_mean'], places=9)
         self.assertEqual(set(m['windows']), {'all', '3m', '6m', '1y', 'apr25'})   # ADR from 2025-01-01: no 2y / 3y
         rows = [r for r in V.build_daily(adr, prices) if r['date'] >= V.months_back(m['as_of'], 6)]
-        self.assertAlmostEqual(m['windows']['6m']['regression']['slope'], V.regression(rows, m['adr_now'], 0.1)['slope'], places=9)
+        self.assertAlmostEqual(m['windows']['6m']['regression']['slope'], V.regression(rows, m['adr_now'])['slope'], places=9)
         self.assertEqual(m['windows']['3m']['values']['adr'], targets)
         net = m['windows']['3m']['net']['base']
         w = m['windows']['3m']['values']
         self.assertAlmostEqual(net, 0.2 * w['regression']['base'] + 0.3 * w['ratio']['base'] + 0.5 * w['adr']['base'], places=9)
         keys = {(r['section'], r['period_key'], r['line'], r['scenario']) for r in V.lines(m, 'run')}
         self.assertEqual(len(keys), len(V.lines(m, 'run')))                  # the table's primary key holds
+        # AB, 10 Dec 2026: each window publishes its standard error, and its regression bear / bull are base ∓ it
+        L = V.lines(m, 'run')
+        get = lambda sec, line, wk, sc='': next(r['value'] for r in L if (r['section'], r['line'], r['period_key'], r['scenario']) == (sec, line, wk, sc))
+        for wk, W in m['windows'].items():
+            se = get('inputs', 'se', wk)
+            self.assertAlmostEqual(se, W['regression']['se'], places=12)
+            base = get('summary', 'regression', wk, 'base')
+            self.assertAlmostEqual(get('summary', 'regression', wk, 'bear'), base - se, places=9)
+            self.assertAlmostEqual(get('summary', 'regression', wk, 'bull'), base + se, places=9)
+        self.assertFalse([r for r in L if r['section'] == 'common' and r['line'] == 'band'])   # no band any more
 
     def test_groww_pe_from_its_results_dates(self):
         """Groww's TTM P/E: the pre-listing quarters count from the listing day, each later quarter from its results
