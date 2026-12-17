@@ -17,7 +17,7 @@
    "value_text": null,
    "unit": "fraction",
    "source_ref": "excel[New Model - 09.11.26/20260714_brokers dashboard v2.xlsx]:Angel One - ADR model (A+B)!B70; Groww - ADR Model!C71",
-   "note": "Bear / bull = slope × ADR × (1 ∓ band) + intercept"
+   "note": "Not read since 10 Dec 2026 (AB): regression bear / bull = base ∓ 1 standard error of estimate. Was: slope × ADR × (1 ∓ band) + intercept"
   },
   {
    "broker_id": "*",

@@ -5,7 +5,9 @@ Built on the 09.11 workbook (New Model - 09.11.26/20260714_brokers dashboard v2.
 
   1. Regression: share price = intercept + slope × 45-day average ADR, a plain least-squares fit (Excel SLOPE /
      INTERCEPT / RSQ) over every day that has both a 45-day average and a close, from the broker's series start.
-     Base = slope × current ADR + intercept; bear / bull move the slope term by ∓ the band (10%).
+     Base = slope × current ADR + intercept; bear / bull = base ∓ 1 standard error of estimate, √(Σ residual² ÷
+     (n − 2)) (AB, 10 Dec 2026, so the dashboard's SD levels match at their default; it was the workbook's ∓ 10 % on
+     the slope term, the val_regression_band assumption, no longer read).
   2. Ratio: price ÷ 45-day average ADR on the same days; its mean and population standard deviation (STDEV.P).
      Bear / base / bull = (mean − 1 SD, mean, mean + 1 SD) × current ADR. A current value, not discounted (AB, point 2).
   3. ADR: the PAT model's FY 2028 "target price today" (src/engine/pat.py, sb_pat_lines) for each scenario.
@@ -38,7 +40,7 @@ LABELS = {
     'upside': 'Upside vs close', 'weight': 'Weight', 'adr_now': 'Current ADR (quarter to date)',
     'slope': 'Slope', 'intercept': 'Intercept', 'r2': 'R²', 'fit_days': 'Days in the fit', 'fit_from': 'Fit from',
     'ratio_mean': 'Price ÷ 45-day ADR: mean', 'ratio_sd': 'Price ÷ 45-day ADR: SD', 'close': 'Share price (close)',
-    'band': 'Regression bear / bull band', 'pe_mean': 'P/E mean', 'pe_sd': 'P/E SD', 'pe_current': 'P/E current',
+    'se': 'Regression: standard error of estimate', 'pe_mean': 'P/E mean', 'pe_sd': 'P/E SD', 'pe_current': 'P/E current',
 }
 
 
@@ -122,13 +124,16 @@ def current_adr(adr):
 
 
 # ── the three methods ────────────────────────────────────────────────────────
-def regression(rows, adr_now, band):
+def regression(rows, adr_now):
     fit = [r for r in rows if r['dma'] is not None and r['price']]
     if len(fit) < 30:
         raise ValuationInputMissing(f'only {len(fit)} days with a 45-day ADR and a close')
     slope, icpt, r2 = ols([r['dma'] for r in fit], [r['price'] for r in fit])
-    vals = dict(bear=slope * adr_now * (1 - band) + icpt, base=slope * adr_now + icpt, bull=slope * adr_now * (1 + band) + icpt)
-    return dict(slope=slope, intercept=icpt, r2=r2, n=len(fit), fit_from=fit[0]['date'], fit_to=fit[-1]['date'], values=vals)
+    # standard error of estimate (Excel STEYX): the regression's SD, the dashboard's 1 SD
+    se = math.sqrt(sum((r['price'] - (icpt + slope * r['dma'])) ** 2 for r in fit) / (len(fit) - 2))
+    base = slope * adr_now + icpt
+    vals = dict(bear=base - se, base=base, bull=base + se)
+    return dict(slope=slope, intercept=icpt, r2=r2, se=se, n=len(fit), fit_from=fit[0]['date'], fit_to=fit[-1]['date'], values=vals)
 
 
 def ratio(rows, adr_now):
@@ -330,7 +335,6 @@ def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=Non
     price today} from the PAT model. Returns the model dict that lines() flattens: one valuation per covered window."""
     start = str(A('val_series_start'))
     dma_days = int(A('val_dma_days'))
-    band = float(A('val_regression_band'))
     pe_since = str(A('val_pe_since'))
     w = {m: float(x) for m, x in zip(METHODS, str(A('val_weights')).split(','))}
     adr = adr_series(daily, start)
@@ -351,7 +355,7 @@ def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=Non
         if key != 'all' and (not fitted or not covered(fitted[0]['date'], starts[key])):
             continue   # the data start after the window does: it would repeat 'all'
         try:
-            reg, rat = regression(sub, adr_now, band), ratio(sub, adr_now)
+            reg, rat = regression(sub, adr_now), ratio(sub, adr_now)
         except ValuationInputMissing:
             if key == 'all':
                 raise
@@ -378,7 +382,7 @@ def build(broker, daily, prices, pat_targets, A, pe_quarters=None, shares_cr=Non
                 if b:
                     bands[key] = b
             pe = dict(series=series, windows=bands)
-    return dict(broker=broker, as_of=as_of, adr_now=adr_now, target_fy=target_fy, adr_quarter=q, adr_quarter_days=qdays, band=band,
+    return dict(broker=broker, as_of=as_of, adr_now=adr_now, target_fy=target_fy, adr_quarter=q, adr_quarter_days=qdays,
                 weights=w, close=close, windows=windows, rows=rows, pe=pe, start=start, dma_days=dma_days,
                 # the workbook window, flat, for the report and callers that want one answer
                 regression=base['regression'], ratio=base['ratio'], values=base['values'], net=base['net'],
@@ -401,16 +405,15 @@ def lines(model, run_id):
     add('common', 'close', model['close']['price'], 'Rs', rule=f"close on {model['close']['date']} (sb_share_prices)")
     add('common', 'adr_now', a, 'Rs Cr / day',
         rule=f"mean daily ADR (broking + MTF) over {model['adr_quarter_days']} days of {model['adr_quarter']}")
-    add('common', 'band', model['band'], 'fraction', rule='bear / bull move slope × ADR by this')
     for m in METHODS:
         add('weights', 'weight', model['weights'][m], 'fraction', period_key=m, label=f"Weight: {LABELS[m]}")
     for wk, W in model['windows'].items():
         reg, rat = W['regression'], W['ratio']
         rules = {
             'regression': {
-                'bear': f"{reg['slope']:.3f} × {a:.2f} × (1 − {model['band']:.0%}) + {reg['intercept']:.2f}",
+                'bear': f"{reg['slope']:.3f} × {a:.2f} + {reg['intercept']:.2f} − SE {reg['se']:.2f}",
                 'base': f"{reg['slope']:.3f} × {a:.2f} + {reg['intercept']:.2f}",
-                'bull': f"{reg['slope']:.3f} × {a:.2f} × (1 + {model['band']:.0%}) + {reg['intercept']:.2f}"},
+                'bull': f"{reg['slope']:.3f} × {a:.2f} + {reg['intercept']:.2f} + SE {reg['se']:.2f}"},
             'ratio': {
                 'bear': f"({rat['mean']:.3f} − {rat['sd']:.3f}) × {a:.2f}", 'base': f"{rat['mean']:.3f} × {a:.2f}",
                 'bull': f"({rat['mean']:.3f} + {rat['sd']:.3f}) × {a:.2f}"},
@@ -428,6 +431,7 @@ def lines(model, run_id):
         add('inputs', 'slope', reg['slope'], 'Rs per Rs Cr / day', period_key=wk, rule=f"SLOPE(price, {model['dma_days']}-day ADR), {span}")
         add('inputs', 'intercept', reg['intercept'], 'Rs', period_key=wk, rule=f'INTERCEPT(price, 45-day ADR), {span}')
         add('inputs', 'r2', reg['r2'], 'fraction', period_key=wk, rule=f'RSQ(price, 45-day ADR), {span}')
+        add('inputs', 'se', reg['se'], 'Rs', period_key=wk, rule=f'STEYX(price, 45-day ADR), {span}: bear / bull = base ∓ this')
         add('inputs', 'fit_days', reg['n'], 'days', period_key=wk, rule=f"{span} ({W['label']}; window from {W['start']})")
         add('inputs', 'ratio_mean', rat['mean'], 'x', period_key=wk, rule=f"AVERAGE over {rat['n']} days, {span}")
         add('inputs', 'ratio_sd', rat['sd'], 'x', period_key=wk, rule=f'STDEV.P, {span}')
