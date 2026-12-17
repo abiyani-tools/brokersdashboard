@@ -1,5 +1,5 @@
 -- "Save as default" for the CDSL model's target price settings (depository-tracking site, Valuation tab; AB, 17 Dec 2026).
--- NOT YET APPLIED. Needs AB's OK (CLAUDE.md rule 7).
+-- APPLIED 17 Dec 2026 (AB: "Yes, do all four") as migration sb_cdsl_val_defaults, without this file's begin / commit.
 --
 -- AB's choices (17 Dec 2026): one Save button for the target price settings: the P/E discount rate, the SD levels
 -- (Base and Bear / Bull per method), the method weights and the band period. The saved values are the default everyone
