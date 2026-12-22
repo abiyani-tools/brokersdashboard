@@ -68,10 +68,10 @@
   {
    "broker_id": "ANGELONE",
    "key": "pat_mtf_qoq_growth_fy29",
-   "value": 0.07,
+   "value": 0.04,
    "unit": "per quarter",
-   "source_ref": "AB instruction, 22 Dec 2026: PAT page inputs saved as default (FY29 MTF 7% QoQ)",
-   "note": "MTF ADR grows by this each quarter of FY29, from Q4 FY28 (AB, 22 Dec 2026; before, FY29 used the FY28 MTF rate). Default of the PAT Predictor page's FY29 MTF input (in_mtf_qoq_growth_fy29)."
+   "source_ref": "AB instruction, 22 Dec 2026: MTF 4% QoQ in FY28 and FY29",
+   "note": "MTF ADR grows by this each quarter of FY29, from Q4 FY28 (AB, 22 Dec 2026: 4%, the same as FY28; briefly 7% earlier that day, the FY28 MTF rate before). Default of the PAT Predictor page's FY29 MTF input (in_mtf_qoq_growth_fy29)."
   },
   {
    "broker_id": "ANGELONE",
