@@ -94,10 +94,8 @@ class TestPatKit(unittest.TestCase):
         for b, m in self.m.items():
             kit = K.kit_from_rows(P.rows(m, 'run-x'))
             d = kit['defaults']
-            if b == 'ANGELONE':                      # no pat_mtf_qoq_growth row: MTF at the broking rate
-                self.assertAlmostEqual(d['gm'], d['g'], delta=1e-12)
-            else:                                    # Groww's own row (seed/pat_assumptions.json)
-                self.assertAlmostEqual(d['gm'], 0.12, delta=1e-12)
+            # each broker's own pat_mtf_qoq_growth row (seed/pat_assumptions.json; AB, 22 Dec 2026)
+            self.assertAlmostEqual(d['gm'], {'ANGELONE': 0.04, 'GROWW': 0.12}[b], delta=1e-12)
             for gm in (0.0, 0.07):
                 rebuilt = self.build(b, pat_mtf_qoq_growth=gm)
                 rows = P.rows(rebuilt, 'run-x')
@@ -241,7 +239,7 @@ class TestPatKit(unittest.TestCase):
 
     def test_fy29_own_growth_equals_rebuild(self):
         """AB, 8 Dec 2026: FY29 has its own broking and MTF QoQ rates, compounding from Q4 FY28's ADR. Without the rows
-        (Angel One; Groww's broking) they are FY28's (published as the defaults); with them, recompute at those rates equals a rebuild, and nothing
+        (broking, both brokers) they are FY28's (published as the defaults); with them, recompute at those rates equals a rebuild, and nothing
         up to FY28 moves."""
         cal = json.load(open(ROOT / 'seed/nse_holidays.json'))
         for b in self.facts:

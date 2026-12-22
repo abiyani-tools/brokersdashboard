@@ -55,7 +55,23 @@
    "value": 0.03,
    "unit": "per quarter",
    "source_ref": "AB instruction, 5 Nov 2026; same value in excel[New model - 06.11.26/20260714_brokers dashboard v2 - new.xlsx]:Angel One - ADR model (A+B)!E57 (3%)",
-   "note": "Broking and MTF ADR grow by this each quarter from the start ADR (the current quarter's QTD ADR; the previous quarter's full-quarter ADR under 5 engine days): the current quarter's remaining days at the start ADR, the next quarter × (1+g), and so on through Q4 FY28. Default of the PAT Predictor page's input (in_qoq_growth). Input: edit in sb_assumptions."
+   "note": "Broking (and cash) ADR grows by this each quarter from the start ADR (the current quarter's QTD ADR; the previous quarter's full-quarter ADR under 5 engine days): the current quarter's remaining days at the start ADR, the next quarter × (1+g), and so on through Q4 FY28. MTF has its own rate since 22 Dec 2026 (pat_mtf_qoq_growth). Default of the PAT Predictor page's input (in_qoq_growth). Input: edit in sb_assumptions."
+  },
+  {
+   "broker_id": "ANGELONE",
+   "key": "pat_mtf_qoq_growth",
+   "value": 0.04,
+   "unit": "per quarter",
+   "source_ref": "AB instruction, 22 Dec 2026: PAT page inputs saved as default (MTF 4% QoQ)",
+   "note": "MTF ADR grows by this each quarter to Q4 FY28 from the start MTF ADR, like broking at pat_adr_qoq_growth (AB, 22 Dec 2026; before, MTF grew at the broking rate, 3%). FY29 has its own rate, pat_mtf_qoq_growth_fy29. Default of the PAT Predictor page's MTF input (in_mtf_qoq_growth)."
+  },
+  {
+   "broker_id": "ANGELONE",
+   "key": "pat_mtf_qoq_growth_fy29",
+   "value": 0.07,
+   "unit": "per quarter",
+   "source_ref": "AB instruction, 22 Dec 2026: PAT page inputs saved as default (FY29 MTF 7% QoQ)",
+   "note": "MTF ADR grows by this each quarter of FY29, from Q4 FY28 (AB, 22 Dec 2026; before, FY29 used the FY28 MTF rate). Default of the PAT Predictor page's FY29 MTF input (in_mtf_qoq_growth_fy29)."
   },
   {
    "broker_id": "ANGELONE",
@@ -181,10 +197,10 @@
   {
    "broker_id": "ANGELONE",
    "key": "pat_discount_today",
-   "value": 0.05,
+   "value": 0.0,
    "unit": "fraction",
-   "source_ref": "excel[New model - 06.11.26/20260714_brokers dashboard v2 - new.xlsx]:Angel One - ADR model (A+B)!G34 (10%)",
-   "note": "Second discount from the FY27 price to today: 5% (AB, 8 Dec 2026; was 10% from the 06.11 workbook, 9% before)"
+   "source_ref": "AB instruction, 22 Dec 2026: discount to today 0% as default",
+   "note": "Second discount from the FY27 price to today: 0% (AB, 22 Dec 2026; was 5% from 8 Dec, 10% before)"
   },
   {
    "broker_id": "GROWW",
