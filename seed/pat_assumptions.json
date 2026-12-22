@@ -205,10 +205,18 @@
   {
    "broker_id": "GROWW",
    "key": "pat_mtf_qoq_growth",
-   "value": 0.127,
+   "value": 0.12,
    "unit": "per quarter",
-   "source_ref": "AB instruction, 13 Nov 2026: add about Rs 500 Cr of MTF book a quarter",
-   "note": "MTF ADR grows by this each quarter from the start MTF ADR, like broking at pat_adr_qoq_growth. 12.7% = Rs 500 Cr ÷ the start book Rs 3,939 Cr (start MTF ADR Rs 2.3903 Cr/day × 247 days ÷ 14.99% yield, run of 11 Nov 2026), so the first projected quarter adds about Rs 500 Cr and later ones compound. Default of the PAT Predictor page's MTF input (in_mtf_qoq_growth). Input: edit on the page and Save, or in sb_assumptions."
+   "source_ref": "AB instruction, 22 Dec 2026: PAT page inputs saved as default (MTF 12% QoQ)",
+   "note": "MTF ADR grows by this each quarter to Q4 FY28 from the start MTF ADR, like broking at pat_adr_qoq_growth (AB, 22 Dec 2026; was 12.7%, about Rs 500 Cr of book a quarter). FY29 has its own rate, pat_mtf_qoq_growth_fy29. Default of the PAT Predictor page's MTF input (in_mtf_qoq_growth)."
+  },
+  {
+   "broker_id": "GROWW",
+   "key": "pat_mtf_qoq_growth_fy29",
+   "value": 0.09,
+   "unit": "per quarter",
+   "source_ref": "AB instruction, 22 Dec 2026: PAT page inputs saved as default (FY29 MTF 9% QoQ)",
+   "note": "MTF ADR grows by this each quarter of FY29, from Q4 FY28 (AB, 22 Dec 2026; before, FY29 used the FY28 MTF rate). Default of the PAT Predictor page's FY29 MTF input (in_mtf_qoq_growth_fy29)."
   },
   {
    "broker_id": "GROWW",
@@ -312,10 +320,10 @@
   {
    "broker_id": "GROWW",
    "key": "pat_discount_today",
-   "value": 0.05,
+   "value": 0.0,
    "unit": "fraction",
-   "source_ref": "excel[New model - 06.11.26/20260714_brokers dashboard v2 - new.xlsx]:Groww - ADR Model!G35 (10%, unchanged)",
-   "note": "Second discount from the FY27 price to today: 5% (AB, 8 Dec 2026; was 10%, the workbook's G35)"
+   "source_ref": "AB instruction, 22 Dec 2026: PAT page inputs saved as default (discount to today 0%)",
+   "note": "Second discount from the FY27 price to today: 0% (AB, 22 Dec 2026; was 5% from 8 Dec, 10% before)"
   }
  ]
 }

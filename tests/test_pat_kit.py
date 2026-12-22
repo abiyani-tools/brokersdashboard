@@ -59,6 +59,12 @@ class TestPatKit(unittest.TestCase):
         return P.build(b, facts, daily or moving_daily(), assume, dict(price=300.0, date='2026-11-04'), shares,
                        holidays=holidays)
 
+    @classmethod
+    def own29(cls, b):
+        """The broker's own FY29 rates (g29, gm29) in seed/pat_assumptions.json; None = FY29 at the FY28 rate."""
+        A = P.Assume(cls.assume, b)
+        return tuple(A(k) if k in A.rows else None for k in ('pat_adr_qoq_growth_fy29', 'pat_mtf_qoq_growth_fy29'))
+
     def check_same(self, got, rows, msg):
         want = model_lines(rows)
         self.assertEqual(set(got), set(want), msg)
@@ -71,7 +77,7 @@ class TestPatKit(unittest.TestCase):
             kit = K.kit_from_rows(rows)
             self.assertEqual(kit['broker'], b)
             d = kit['defaults']
-            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, b)
+            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), rows, b)
 
     def test_other_growth_equals_rebuild(self):
         for b, m in self.m.items():
@@ -80,7 +86,7 @@ class TestPatKit(unittest.TestCase):
             for dg in (-0.01, 0.01):
                 g = d['g'] + dg                      # broking only: MTF stays at its published rate
                 rows = P.rows(self.build(b, pat_adr_qoq_growth=g, pat_mtf_qoq_growth=d['gm']), 'run-x')
-                self.check_same(K.recompute(kit, g, d['pe'], d['disc'], d['today']), rows, (b, g))
+                self.check_same(K.recompute(kit, g, d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), rows, (b, g))
 
     def test_separate_mtf_growth_equals_rebuild(self):
         """Broking and MTF at their own QoQ growth (AB, 13 Nov 2026): recompute(g, gm) = build() with
@@ -91,11 +97,11 @@ class TestPatKit(unittest.TestCase):
             if b == 'ANGELONE':                      # no pat_mtf_qoq_growth row: MTF at the broking rate
                 self.assertAlmostEqual(d['gm'], d['g'], delta=1e-12)
             else:                                    # Groww's own row (seed/pat_assumptions.json)
-                self.assertAlmostEqual(d['gm'], 0.127, delta=1e-12)
+                self.assertAlmostEqual(d['gm'], 0.12, delta=1e-12)
             for gm in (0.0, 0.07):
                 rebuilt = self.build(b, pat_mtf_qoq_growth=gm)
                 rows = P.rows(rebuilt, 'run-x')
-                got = K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], gm)
+                got = K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], gm, *self.own29(b))
                 self.check_same(got, rows, (b, gm))
                 self.assertAlmostEqual(K.kit_from_rows(rows)['defaults']['gm'], gm, delta=1e-12)
                 self.assertAlmostEqual(got[('FY 2028', 'broking', '')], m['fy28']['broking'], delta=TOL)
@@ -110,7 +116,8 @@ class TestPatKit(unittest.TestCase):
             rebuilt = self.build(b, pat_discount_fwd=0.15, pat_discount_today=0.08, pat_pe=None)  # P/E 20,25,30
             self.assertEqual(rebuilt['kit']['pe'], [20.0, 25.0, 30.0])
             rows = P.rows(rebuilt, 'run-x')
-            self.check_same(K.recompute(kit, kit['defaults']['g'], [20.0, 25.0, 30.0], 0.15, 0.08), rows, b)
+            self.check_same(K.recompute(kit, kit['defaults']['g'], [20.0, 25.0, 30.0], 0.15, 0.08,
+                                        kit['defaults']['gm'], *self.own29(b)), rows, b)
 
     def test_top_block_adds_up(self):
         for b, m in self.m.items():
@@ -154,7 +161,7 @@ class TestPatKit(unittest.TestCase):
             self.assertIn('fewer than 5 engine days', {key(r): r for r in rows}[('inputs', 'k_adr_broking0', '')]['rule'])
             kit = K.kit_from_rows(rows)
             d = kit['defaults']
-            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, (b, 'fallback'))
+            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), rows, (b, 'fallback'))
 
     def test_groww_finance_floor(self):
         """AB, 14 Nov 2026: Groww's finance cost never falls below its latest filed quarter (Q2 FY27, 4.71), and FY28
@@ -169,7 +176,7 @@ class TestPatKit(unittest.TestCase):
         kit = K.kit_from_rows(rows)
         self.assertAlmostEqual(kit['inputs']['k_finance_base'], 4.71)
         d = kit['defaults']
-        self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, 'GROWW low MTF')
+        self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], d['gm'], *self.own29('GROWW')), rows, 'GROWW low MTF')
         # the growth path (moving_daily's MTF is about twice Groww's): above the floor, by the borrowing rule
         hi = self.m['GROWW']
         self.assertGreater(hi['quarters']['Q3 FY 2027']['finance'], 4.71)
@@ -187,10 +194,10 @@ class TestPatKit(unittest.TestCase):
             kit = K.kit_from_rows(rows)
             self.assertIn('NSE trading days', {key(r): r for r in rows}[('inputs', 'k_fy28_days', '')]['rule'])
             d = kit['defaults']
-            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, (b, 'calendar'))
+            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), rows, (b, 'calendar'))
             g = d['g'] + 0.01
             rebuilt = P.rows(self.build(b, holidays=cal, pat_adr_qoq_growth=g, pat_mtf_qoq_growth=d['gm']), 'run-x')
-            self.check_same(K.recompute(kit, g, d['pe'], d['disc'], d['today']), rebuilt, (b, 'calendar', g))
+            self.check_same(K.recompute(kit, g, d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), rebuilt, (b, 'calendar', g))
 
 
     def test_fy29_follows_fy28(self):
@@ -228,13 +235,13 @@ class TestPatKit(unittest.TestCase):
                 self.assertAlmostEqual(v28['target_today'], x * v28['eps'] / (1 + d_) / (1 + t_), delta=TOL, msg=b)
             kit = K.kit_from_rows(rows)
             d = kit['defaults']
-            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today']), rows, (b, 'FY29'))
+            self.check_same(K.recompute(kit, d['g'], d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), rows, (b, 'FY29'))
             old = [r for r in rows if 'FY 2029' not in r['period_key'] and r['line'] != 'k_fy29_days']
-            self.check_same(K.recompute(K.kit_from_rows(old), d['g'], d['pe'], d['disc'], d['today']), old, (b, 'pre-FY29 run'))
+            self.check_same(K.recompute(K.kit_from_rows(old), d['g'], d['pe'], d['disc'], d['today'], d['gm'], *self.own29(b)), old, (b, 'pre-FY29 run'))
 
     def test_fy29_own_growth_equals_rebuild(self):
         """AB, 8 Dec 2026: FY29 has its own broking and MTF QoQ rates, compounding from Q4 FY28's ADR. Without the rows
-        they are FY28's (published as the defaults); with them, recompute at those rates equals a rebuild, and nothing
+        (Angel One; Groww's broking) they are FY28's (published as the defaults); with them, recompute at those rates equals a rebuild, and nothing
         up to FY28 moves."""
         cal = json.load(open(ROOT / 'seed/nse_holidays.json'))
         for b in self.facts:
@@ -242,7 +249,7 @@ class TestPatKit(unittest.TestCase):
             rows = P.rows(m, 'run-x')
             kit = K.kit_from_rows(rows)
             d = kit['defaults']
-            self.assertEqual((d['g29'], d['gm29']), (d['g'], d['gm']), b)
+            self.assertEqual((d['g29'], d['gm29']), tuple(o if o is not None else x for o, x in zip(self.own29(b), (d['g'], d['gm']))), b)
             g29, gm29 = 0.02, 0.05
             rebuilt_m = self.build(b, holidays=cal, pat_adr_qoq_growth=d['g'], pat_mtf_qoq_growth=d['gm'],
                                    pat_adr_qoq_growth_fy29=g29, pat_mtf_qoq_growth_fy29=gm29)
